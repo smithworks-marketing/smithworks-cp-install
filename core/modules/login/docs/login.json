@@ -1,0 +1,27 @@
+{
+  "owner": "module:login",
+  "id": "login",
+  "title": "Login",
+  "place": "content",
+  "order": 121,
+  "routing": [
+    [
+      "The login module",
+      "Login"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Login module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Login exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The login module holds the sign-in form. It has one heading and no button repeater, so it has no button row and no 15 pixel gap. The email and password fields stay, and they use the public form standard: 0.35rem under the label and 1rem under the field. Forgot password and Request an account use that same field spacing. Request an account and Forgot username or password start on. Each one stays on this page. The module cannot be turned off. The switches on the primary login page are the system switches. A login module on another page can stay off, and it cannot turn a function on after the primary page turned it off.",
+        "The Layout tab starts with one layout, named Default. Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 40 above, 0 on the right, 40 below, and 0 on the left.",
+        "Style holds Module outer, Module inner, and Content styles. Content styles color the heading and the form labels."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "owner": "module:footer",
+  "id": "footer",
+  "title": "Footer",
+  "place": "content",
+  "order": 119,
+  "routing": [
+    [
+      "The public footer module",
+      "Footer"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Footer module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Footer exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The footer is on every public page that shows the footer module. Content holds four rows: Brand Kit Icon 1, the copyright line, a menu, and Powered by Smithworks. The picture is 75 by 75. An empty Icon 1 leaves that row out. Alt text starts as the site name. The copyright line is the symbol, the current year in the site timezone, and a name. A blank name uses the site name. The menu starts as Main. Dropdown items starts at None, so the footer shows the top row only. A number shows that many child links, and that dropdown opens upward when there is not enough room below. Powered by Smithworks links to smithworks.marketing. That line is not a field. The word login sits to the right of that line, or logout when someone is signed in. The dot space matches the menu.",
+        "The Layout tab starts with one layout, named Stacked. Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 40 above, 0 on the right, 40 below, and 0 on the left. Module height starts as Default, so the footer is only as tall as the rows. The choices are Default and Custom Height. The footer does not include Full Screen.",
+        "Style holds Module outer, Module inner, Content styles, and Menu. Content styles color the rows and set the alignment. Center is the start. Left is the start on other modules. This is the footer exception. Menu holds a dot divider and an override for this menu. The dot sits between the top links when Dropdown items is None. That same dot space sits between Powered by Smithworks and login. The override sets the color and the hover color of this menu. The copyright line and the Smithworks link keep the content color."
+      ]
+    }
+  ]
+}

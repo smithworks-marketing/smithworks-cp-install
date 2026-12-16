@@ -1,0 +1,12 @@
+{
+  "id": "people",
+  "name": "People",
+  "summary": "People, invitations, and presets on a person.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/people"
+  ],
+  "order": 30,
+  "configureHref": "/admin/people/list"
+}

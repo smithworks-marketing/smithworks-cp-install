@@ -1,0 +1,31 @@
+{
+  "owner": "extension:development",
+  "id": "development",
+  "title": "Development",
+  "place": "settings",
+  "order": 281,
+  "routing": [
+    [
+      "A development release, or trying work before it is published",
+      "Development"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section on the development site when the question is what is published and what is still being tested."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Development. The screen is on cp.smithworks.marketing only. A staff account can open it. Another site does not have the screen.",
+        "The published release is the version other sites can be offered. The table lists this extension, then each item named in releases/held. A change that is not a theme, a module, or an extension is a core item in that file. While this server is ahead of the published release and that file has no core item, the screen says the application changes are not registered. Other sites do not read that folder. The Development extension is not offered to them.",
+        "While a core update is in development, admin pages on this site show that update so it can be tested. The installed version stays put. Use the installed version leaves the update in development and shows the installed core, so the two can be compared. Using the development update shows it again. After the update is published, it leaves this list, and this site shows the installed core until Update on Status.",
+        "Unpublish is on a published core release when the installed core on this site is older than that release. It puts the release back in development. A core release that this site has installed does not offer Unpublish.",
+        "Try keeps the recorded installed version where it is and saves the published files so they can be put back. A change that needs a new application build is not tried from this screen. A client site receives that build by deploying the client branch.",
+        "A release that changes the database is not tried from this screen. Save a database copy first. Putting that copy back returns saved content to that moment.",
+        "Publish appears on a row when this server can read the repository. A major release stays hidden while testing is on. Publish checks that the version tag exists and that the tag matches the files tested here. After a publish, Status on every site that reads the catalog shows the update. Applying it is still done from Status. Publishing an update is the checklist for a module, a theme, an extension, and core. Importance on a row is Optional, Recommended, or Critical. A critical row names what to review."
+      ]
+    }
+  ]
+}

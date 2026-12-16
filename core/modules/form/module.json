@@ -1,0 +1,12 @@
+{
+  "id": "form",
+  "name": "Form",
+  "version": "0.1.0",
+  "defaultLayout": "default",
+  "layouts": [
+    {
+      "id": "default",
+      "name": "Default"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "smithworks-cp",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/write-build.mjs && node scripts/scope-bootstrap.mjs && next build --webpack && mkdir -p .next/standalone/migrations .next/standalone/install .next/standalone/themes .next/standalone/core .next/standalone/packages .next/standalone/releases && cp -R migrations/. .next/standalone/migrations/ && cp -R install/. .next/standalone/install/ && cp -R themes/. .next/standalone/themes/ && cp -R core/. .next/standalone/core/ && cp -R packages/. .next/standalone/packages/ && cp -R releases/. .next/standalone/releases/ && node scripts/stage-release-files.mjs",
+    "start": "next start -H 0.0.0.0",
+    "migrate": "tsx lib/data/migrate.ts",
+    "seed": "tsx lib/data/seed.ts",
+    "test": "DATABASE_ENV_FILE=/Users/coreysmith/.config/smithworks-cp/local-database.env tsx --test --test-concurrency=1 tests/status.test.ts tests/emails.test.ts tests/account-approval.test.ts tests/crm.test.ts tests/contact-scope.test.ts tests/instances.test.ts tests/dashboards.test.ts tests/page-scripts.test.ts tests/roles.test.ts tests/privacy.test.ts tests/resend.test.ts tests/extension-access.test.ts tests/api-keys.test.ts tests/organization-list.test.ts tests/organization-sending.test.ts tests/hubspot.test.ts tests/site-backup.test.ts tests/setup.test.ts tests/restore-code.test.ts tests/reports.test.ts tests/theme-custom-css.test.ts tests/missed-paths.test.ts tests/visit-source.test.ts tests/data.test.ts tests/blog-posts.test.ts tests/removal.test.ts tests/ai.test.ts"
+  },
+  "dependencies": {
+    "@auth0/nextjs-auth0": "^4.33.0",
+    "@codemirror/lang-css": "^6.3.1",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@fortawesome/fontawesome-svg-core": "^6.7.2",
+    "@fortawesome/free-solid-svg-icons": "^6.7.2",
+    "bootstrap": "^5.3.9",
+    "codemirror": "^6.0.2",
+    "fontkit": "^2.0.4",
+    "mysql2": "^3.26.5",
+    "next": "16.5.2",
+    "nodemailer": "^10.6.7",
+    "postcss": "^8.5.34",
+    "postcss-prefixwrap": "^1.60.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "sanitize-html": "^2.17.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/sanitize-html": "^2.16.0",
+    "tsx": "^4.21.0",
+    "typescript": "5.9.3"
+  }
+}

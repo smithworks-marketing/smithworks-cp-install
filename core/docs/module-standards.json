@@ -1,0 +1,159 @@
+{
+  "owner": "core",
+  "id": "module-standards",
+  "title": "Module standards",
+  "place": "content",
+  "order": 110,
+  "routing": [
+    [
+      "Building a module, or module outer, inner, borders, or repeaters",
+      "Module standards"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section before building or changing a module. These are the shared rules. A rule that belongs to one module is written in that module's own section: Hero, Cards, Media, Rich text, Listing, Form module, Header, Footer, Login, Author, Headlines, or Unsubscribe. Do not add a module's layouts or fields to this file. A module update replaces that module's file and leaves this file. Do not invent a second way to set width, spacing, a picture, a color, a border, a heading, or a button. The page editor stage prints the same module the public page prints. A change to what a module shows on the page includes that stage. A box with only the module name is for a module that is off or has nothing to print."
+    },
+    {
+      "kind": "p",
+      "text": "Panel"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The panel opens on the module. Module options sits above the tabs and starts closed. The other groups start open. Closing or opening a group is remembered in that browser.",
+        "The tabs are Content, Layout, and Style, in that order. The selected tab is white with a blue line under the word. The tabs do not have their own help marks. The groups under them do.",
+        "Content starts with a headings repeater, then the text group, then that module's own groups, then a button repeater. Leave a repeater out only when that module's own section says it has none. Layout holds the layout menu, then Module outer, Module inner, and Module height. A group that belongs only to this module comes after Module height. That includes a spacing group. Style holds Module outer, Module inner, one group for each content box, and Content styles.",
+        "A main group has a 10 pixel indent and a 2 pixel blue line down its side. The blue is the same blue as the admin menu hover. The line runs the height of that group only. A subgroup sits inside that line and does not get a second line. Every studio uses this one group, including the theme screen and the page editor. The page editor Meta tab groups are Meta, Publishing, and Menu, in that order, under the page title and the URL. The theme screen uses it for each group inside a section, such as Black Button Override. The markup and the styles are shared. Do not give a studio its own group style.",
+        "Style subgroups for the module outer and the module inner are Background Image, Background color, and Border, in that order. A content box uses Background and Border. Blur lives in the content box Background group. The module inner does not have blur. The module outer does not have blur.",
+        "Every group has a help mark, and every main setting has a help mark. The mark is a circle with a question mark. The tip stays inside the editor panel at any panel width. The tip stays short. It says what the control does and where it applies, in words an eighth grader can follow. More marks is better than a missing mark. Do not write a tip that needs a tall box.",
+        "A group name is sentence case, such as Module outer, Background color, Content box, and Content styles."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Module options"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Enabled. On shows the module on the page. Off hides it and keeps what was typed.",
+        "Custom ID. One name so a link can jump to this module. It starts with a letter and uses letters, numbers, hyphens, and underscores.",
+        "Custom classes. Style names, separated by spaces, for use in the site styles.",
+        "Reset to defaults sits under Custom classes. It asks first. Cancel leaves the draft alone. Reset clears the headings, the text, and the buttons, and returns every setting to its start, including the layout, the spacing, the pictures, the colors, and the borders. The preview updates. The live page does not change until the page is saved."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Headings and buttons"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "A heading repeater and a button repeater use the same pattern wherever they appear, including inside a card. The group head has the name, the help mark, and Add. Each row has a dotted grip, the item name, Edit, Duplicate, and Remove. Drag a row to reorder it.",
+        "Edit opens a dialog. Cancel stays on screen. Save stays gray until something in the dialog changes, then it turns blue. A down caret shows when more of the dialog is below, and an up caret shows when something is above. Clicking off a changed dialog pulses Save.",
+        "A heading has the words, a size from H1 through H6 or Paragraph, a display size, a color, and an alignment. Display size can differ from the heading size. Auto on the display size uses the heading size. Auto on the color uses the content color on the Style tab. Auto on the alignment follows the module alignment. Left, center, and right stay on that heading. A heading can override the alignment and the display size on a tablet, and again on a phone. Text shadow adds a soft shadow. Override padding adds space inside that heading, in pixels. Custom Classes are names separated by spaces. A blank heading does not show.",
+        "A button has the words, a link, a style, and a size. Link to is a web address, a page on this site, an email, or a phone number. Page stores the page so a later delete question can name this page. The list shows the page name and its address. An unpublished page is marked Unpublished. Archived pages are left out. A typed web address does not. Open in a new tab opens a new browser tab. No follow asks search engines not to count the link, and it stays off for a normal link. Style uses that theme button's look. Simple link is the last choice. It uses the theme link color, hover color, and underline, including the dark-background link colors when the content link color is dark. The Simple Link Override font applies only when that switch is on. A simple link uses the theme text size. Size is Small, Default, or Large for the other styles. Add icon puts a small picture on the button. Position is left or right of the words. Purpose is Decorative, or Read the icon name so a screen reader says it. Icon spacing is the gap, in pixels. Override margins adds space around that button. A blank button does not show.",
+        "Align sits under the button list and moves the buttons together. Auto uses the text alignment on the Style tab. Left, center, and right move the whole row. A tablet override and a phone override can replace that alignment."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Text"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The text group is the writing under the headings. The rich text editor is the same editor used by the Rich text module.",
+        "Content style sits under the text, on the same line as its menu. The choices are Default, Large (text balanced), Large (text full-width), and Small. Large uses the lead paragraph settings. Small uses the small settings.",
+        "The text box alignment sits with that text. Auto uses the Style tab. Left, center, and right move this text box. A picture keeps the alignment set in the image dialog. The layout does not move the words.",
+        "The text box has 15 pixels of padding under it, and the button row has no extra margin. Those two numbers are fixed. They are not settings. Every module that has text and then buttons copies them."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Layout"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The layout menu is the first control on the Layout tab. It is not inside a group. It chooses which layout the module prints. The module file names the default. The page prints only the chosen layout. The section is the full width of the page. The module does not wrap the modules in another box.",
+        "The Hero section names the hero layouts. Another module names its layouts in that module's own section. Do not copy the hero layouts onto another module.",
+        "Module outer is the outside box. Module inner is the inside box. Each sets a width and the space around its edges. Width choices are Default, Small, Large, Full Width, and Custom. Default, Small, and Large come from the theme. Full Width fills the screen. Custom is a width in pixels for this module only, up to 4000.",
+        "Module outer starts at Full Width, with padding of 0, 25, 0, 25. That start belongs to every module. The order is top, right, bottom, left. Module inner starts at Default, with padding of 40, 0, 40, 0, and no vertical margin, unless that module's note names a different inner. Write a different inner in that module's note. Do not give a module a different outer padding.",
+        "Spacing is Margin above and Margin below, in pixels. 0 means no extra space. The two margins are not linked.",
+        "Padding is Top, Right, Bottom, and Left, in pixels, up to 400. The chain sits on the same row as the fields. It is a white square, the same height as the fields. Linked, the border and the chain are blue, and one field sets every side. Open, the border is light and the chain is dark, and each side has its own field. The chain lines up with the top of the fields. This is the same chain as the image margin.",
+        "The chain starts linked when every side is the same number. It starts open when the sides differ. Module outer starts open, because the sides are 25 and the top and bottom are 0. The hero inner starts open. A new content box starts at 0 on every side, so its chain starts linked.",
+        "Each content box has its own spacing group on the Layout tab, after Module height. Margin above and Margin below move the box. Left and right padding stay at 0 until they are set. The theme gutter does not add space on the sides. An inline padding from this control wins.",
+        "Module height follows Module inner. Minimum Height is Default, Custom Height, or Full Screen. Default follows the content. Custom Height sets the shortest height, from 200 to 2000 pixels, and the module can grow past it. Full Screen fills the window. The header and the footer do not include Full Screen. Vertical Alignment is Top, Middle, or Bottom. Override Desktop Height, Override Tablet Height, and Override Mobile Height stay off until turned on. Each replaces the large-screen height at that size only. A group that belongs only to this module comes after Module height. A spacing group is one of those groups."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Backgrounds, borders, and content styles"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The module outer picture, color, and border paint the outside box only. The module inner picture, color, and border paint the inside box only. One does not show through as the other's picture.",
+        "Background Image is the picture on a large screen. Tablets and phones use it until an override is on. Anchor picks which part stays in view. Center is the start. Override MD is a different picture for tablets, and phones use it too until Override SM is on. Override SM is a different picture for phones. Image overlay color is a color laid over the picture. None leaves the picture as it is.",
+        "Background color is the color behind the picture. None leaves it clear.",
+        "A color control offers None, the theme colors, and Custom color. Choosing a color starts the opacity at 100. Color code is six letters or numbers. Opacity 100 is solid. Opacity 0 is see-through.",
+        "The module outer border is Off, Top, Bottom, or Top and bottom. Off is the start. The line is solid. Top and bottom share one weight and one color. Weight is the thickness in pixels, from 0 to 40. If the weight is 0, or no color is chosen, no line is drawn. The outer border does not follow the theme corner radius.",
+        "The module inner border and a content box border are the same, and they differ from the outer border. There is no side menu. Weight 0 leaves the border off. A weight above 0 draws a solid line on all four sides. They share one color. The corners use the theme border radius. A picture, a menu, a notice, and any other corner in a module uses that same radius. A module does not write its own pixel radius. A circle, such as a slider dot, stays a circle. A control that must stay square sets the radius to 0. The logo and the footer icon stay uncropped. A module uses the theme color, type, and card background when those settings exist. A fallback in the style is only the value used when the theme value is missing.",
+        "The module outer border menu has no field label of its own. The group name Border is the label. Do not add a label called Sides. The line is the top, the bottom, or both. It is never the left or the right.",
+        "Blur is None, Light, Medium, or Heavy. None is the start. It frosts what shows through a content box. A card is a content box, so a card gets blur. The module inner does not get blur. The module outer does not get blur.",
+        "Content styles hold the text color, the link colors, and the text alignment for that box. Left is the start. A heading set to Auto uses this alignment and this color. A heading with its own color or alignment keeps it. Words that already have a color keep it. Theme defaults leave the text and the links alone. White or light text turns the writing area dark gray in the editor so the words stay visible.",
+        "A setting for padding, margin, or color is the value the page uses. The starting value lives in the module settings. Do not hard-code a style that blocks the control. An inline value from the setting wins over a stylesheet."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Card rules"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "A card is a content box. It gets a heading repeater and a button repeater. A heading added on a card starts at H2. The background, the blur, the four-side border, the content colors, and the text alignment belong to every card together. Spacing belongs to every card together. Those pieces follow the same rules as the hero content box.",
+        "Cards share one spacing group on the Layout tab. It sets the gutter, the padding, and the margin above and below for every card. The gutter starts at 24 pixels. A card does not get a second spacing group. This is the spacing exception.",
+        "Every card uses one style. That style is the background, the blur, the four-side border, and the content colors. A card does not get its own style. Text alignment is part of that style. It starts on the left for large and extra large screens. Override MD and Override SM can replace it. Off keeps the large and extra large alignment. Buttons start inline. Stack puts each button on its own line. Every card uses that choice.",
+        "Buttons below the cards are one list for the module. The Style tab names that area Footer. It sets the button alignment. Left is the start for large and extra large screens. Override MD and Override SM can replace it.",
+        "Write an exception in this section before a card drops one of those pieces. Do not drop one by leaving it out."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "What prints"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The preview updates as the fields change, before the page is saved. Save draft stores the draft and does not change the live page. Publish makes that draft live.",
+        "An empty module does not print on the public page. Empty means no headings, no text, no buttons, and no picture, video, or color of its own. The editor shows the module name as a placeholder.",
+        "A picture in the text keeps the alignment, the wrap, and the margin set in the image dialog. Left, center, and right keep it on that side. Wrap sits beside the words on a wide screen. On a phone the picture is full width. The margin chain matches the padding chain."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Spacing"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The common gap is 0.85rem after a menu, before the next label or the next subgroup. A label has about 0.8rem above it and 0.3rem below it. Subgroups have 0.85rem between them. The first label in a group sits closer to the group name, about 0.2rem.",
+        "Number fields in a spacing row do not use that 0.85rem menu gap. Bring a number field or a heading that sits tight against the next control into the same gap. Do not add a second blue line while doing that. Do not leave a number field on a different gap."
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "The stage"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "A module change includes the page editor stage. The stage uses that module's public output. Listing cards, the section layout, and the simple list print there, including the headings, the text, and the buttons."
+      ]
+    }
+  ]
+}

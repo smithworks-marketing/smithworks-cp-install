@@ -1,0 +1,16 @@
+{
+  "id": "header",
+  "name": "Header",
+  "version": "0.1.0",
+  "defaultLayout": "menu-right",
+  "layouts": [
+    {
+      "id": "menu-right",
+      "name": "Menu right"
+    },
+    {
+      "id": "menu-below",
+      "name": "Menu below"
+    }
+  ]
+}

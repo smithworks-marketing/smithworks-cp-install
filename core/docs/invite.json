@@ -1,0 +1,32 @@
+{
+  "owner": "core",
+  "id": "invite",
+  "title": "Invite a person",
+  "place": "people",
+  "order": 20,
+  "routing": [
+    [
+      "Inviting a person or the invitation link",
+      "Invite a person"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when adding someone to an organization. The screen does not send email."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: People, then User Accounts. The table lists every person you can see, plus a pending or expired invitation that has no account yet. Columns are Name, Email, Status, Organizations, Role, Teams, Invite status, Member since, and Operations. Name and Email stay in place when the table scrolls sideways. Role is the highest role on that account. The pencil opens that person. The role and the teams are set there.",
+        "Filter uses Name or email, Status, Organization, Team, and Invite status. Filter applies them. Reset clears them. The list shows 50 rows at a time.",
+        "A verified person with no other role shows Authenticated User. A person whose email is not verified shows Unverified. Role is separate from Teams. Teams lists the teams used for page and menu access. A role that comes from a team is included in Role.",
+        "Fields: Organization, Invite email. Button: Create invitation. The person joins that organization and receives the permission sets of its teams. The new row stays Pending until the link is used or expires.",
+        "The page then shows a one-time path, /invite/ and the token. Share that full address. The person sets a password of at least 8 characters and a name, then opens the dashboard.",
+        "The link works once and expires after seven days. A used or expired link does not create another account.",
+        "A signed-out visitor can request an account from the sign-in page when Request an account is on. That request is listed on User Accounts until it is closed. It does not create the person or the invitation. Close removes it from the list. Automatic approval is later. A condition can allow an email domain or require paid access, and the first condition that decides wins. Until a condition is added, every request waits for a staff member. Approval will create the same invitation. The account still starts when that link is used.",
+        "Authenticated can use the portal, files, search, and support. Further permission sets come from teams. An invitation does not pick a permission set."
+      ]
+    }
+  ]
+}

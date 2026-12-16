@@ -1,0 +1,17 @@
+{
+  "owner": "extension:search",
+  "id": "search",
+  "title": "Search",
+  "place": "pages",
+  "order": 130,
+  "routing": [["Search pages, categories, and authors", "Search"]],
+  "parts": [
+    { "kind": "p", "text": "Use this section to find published pages." },
+    { "kind": "ul", "items": [
+      "Where: Search. Every word has to match somewhere on the page. The words do not have to sit in the same field.",
+      "Categories stack with the words. A page remains when it has every selected category. Authors opens that person's pages. Favorites lists the signed-in person's saves.",
+      "Browse & filter opens the same tools on a small screen. Hide filters closes them. The choice is remembered in that browser.",
+      "The Search module is placed on a template or a page. Extra-small and small screens stack it there. Wider screens can stack it or cover the page with an overlay. A Search link in a menu or a button opens the search box. Sections, subtitles, and order are set on the Search extension."
+    ] }
+  ]
+}

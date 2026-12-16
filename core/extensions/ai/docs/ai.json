@@ -1,0 +1,30 @@
+{
+  "owner": "extension:ai",
+  "id": "ai",
+  "title": "AI",
+  "place": "extensions",
+  "order": 300,
+  "routing": [
+    [
+      "Connecting another extension to AI, or a provider key",
+      "AI"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when another extension asks a model, or the user asks where a provider key is saved."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then AI. Who can open it is the Access tab on Extensions, then AI. Configure extension permissions and Configure extension both start as Admin. Staff can always open it.",
+        "The screen lists Grok, OpenAI, and Anthropic. Each one has its own key. A site can connect more than one. Save stores the key for that provider. A saved key is not shown again. The screen says the last four characters. Remove key asks first and clears that key. Save stays gray until the key field changes. This screen does not call the provider.",
+        "Another extension asks this extension. One request names the calling extension, one provider, the model, the input, and resources. Resources are prevent, encourage, or require. The calling extension chooses that provider. It can send a separate request to each connected provider, including all three. This extension sends the input and the model to the named provider and returns the text. It returns the same provider, the same model, and the same resources choice. It does not switch to another provider and it does not send one request to more than one provider. It does not add a resource and it does not remove one. The calling extension keeps the instructions for the job. This extension does not store them. What prevent, encourage, and require mean for that job is defined by the calling extension.",
+        "A module asks its own extension. That extension asks this one. A module does not hold a key.",
+        "If this extension is off, the request fails. If the named provider has no key, the request fails. The calling extension decides what to show. List ai in dependsOn when that extension's AI job has to stay available. Leave ai off dependsOn when the extension still works and the AI job is unavailable.",
+        "Grok uses the xAI API. OpenAI and Anthropic use their own APIs. The model name is the one the caller sends. Anthropic requires a length, so this extension sends 4096 when the caller does not name one."
+      ]
+    }
+  ]
+}

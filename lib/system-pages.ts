@@ -1,0 +1,112 @@
+import { blankPaint, type HeroPaint } from "@/lib/hero";
+import { notFoundRichText, richTextContent, type RichTextContent } from "@/lib/rich-text";
+
+export const SYSTEM_TEMPLATES = [
+  { key: "login", label: "Sign in" },
+  { key: "not-found", label: "Page not found" },
+  { key: "account", label: "Account" },
+  { key: "dashboard", label: "Dashboard" },
+  { key: "search", label: "Search" },
+  { key: "support", label: "Support" },
+  { key: "reset", label: "Reset password" },
+  { key: "invite", label: "Invitation" },
+] as const;
+
+export const NOT_FOUND_BODY = "<h1>Page not found</h1><p>That address does not have a published page.</p>";
+
+export type ChromeModule = { enabled: boolean; moduleId: string; moduleClass: string };
+
+const ROOTS: Record<string, string> = {
+  login: "login",
+  account: "account",
+  dashboard: "dashboard",
+  search: "search",
+  support: "support",
+};
+
+export function systemTemplateKey(pathname: string) {
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts[0] === "reset" && parts.length === 2) return "reset";
+  if (parts[0] === "invite" && parts.length === 2) return "invite";
+  if (parts.length === 1 && ROOTS[parts[0]]) return ROOTS[parts[0]];
+  return "";
+}
+
+function token(value: unknown, pattern: RegExp) {
+  return String(value || "").trim().split(/\s+/).filter((part) => pattern.test(part)).join(" ");
+}
+
+export function chromeModule(value: unknown): ChromeModule {
+  const row = value && typeof value === "object" ? value as Record<string, unknown> : {};
+  return {
+    enabled: row.enabled !== false,
+    moduleId: token(row.moduleId, /^[A-Za-z][A-Za-z0-9_-]*$/).split(" ")[0] || "",
+    moduleClass: token(row.moduleClass, /^[A-Za-z0-9_-]+$/),
+  };
+}
+
+export function readChrome(raw: string | null): ChromeModule {
+  if (!raw) return chromeModule({});
+  try {
+    return chromeModule(JSON.parse(raw));
+  } catch {
+    return chromeModule({});
+  }
+}
+
+function escapeAttr(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
+export function stampModule(html: string, tag: "header" | "footer", chrome: ChromeModule) {
+  if (!chrome.enabled || !html) return "";
+  return html.replace(new RegExp(`<${tag}([^>]*)>`), (_match, attrs: string) => {
+    let next = attrs;
+    if (chrome.moduleId && !/\sid\s*=/.test(next)) next += ` id="${escapeAttr(chrome.moduleId)}"`;
+    if (chrome.moduleClass) {
+      if (/class\s*=\s*"/.test(next)) next = next.replace(/class\s*=\s*"/, `class="${escapeAttr(chrome.moduleClass)} `);
+      else next += ` class="${escapeAttr(chrome.moduleClass)}"`;
+    }
+    return `<${tag}${next}>`;
+  });
+}
+
+export function parseNotFound(raw: string | null) {
+  const fallback = { title: "Page not found", richText: notFoundRichText() };
+  if (!raw) return fallback;
+  try {
+    const value = JSON.parse(raw) as { title?: unknown; body?: unknown; richText?: unknown };
+    const title = String(value.title || fallback.title).replace(/<[^>]*>/g, "").trim().slice(0, 255) || fallback.title;
+    if (value.richText && typeof value.richText === "object") return { title, richText: richTextContent(value.richText) };
+    if (typeof value.body === "string" && value.body.trim() && value.body !== NOT_FOUND_BODY) {
+      const richText = notFoundRichText();
+      richText.headings = [];
+      richText.text = value.body;
+      return { title, richText };
+    }
+    return { title, richText: notFoundRichText() };
+  } catch {
+    return fallback;
+  }
+}
+
+export function notFoundPayload(title: string, richText: RichTextContent) {
+  return JSON.stringify({ title, richText });
+}
+
+function plainWash(paint: HeroPaint) {
+  return paint.brand === "primary" && paint.opacity === "20" ? blankPaint() : paint;
+}
+
+export function notFoundForDisplay(raw: string | null, text?: string) {
+  const stored = parseNotFound(raw);
+  return {
+    title: stored.title,
+    richText: {
+      ...stored.richText,
+      background: plainWash(stored.richText.background),
+      overlay: plainWash(stored.richText.overlay),
+      ...(text ? { text } : {}),
+    },
+  };
+}

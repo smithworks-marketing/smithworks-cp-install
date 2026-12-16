@@ -1,0 +1,37 @@
+{
+  "owner": "core",
+  "id": "doc-files",
+  "title": "Documentation files",
+  "place": "extensions",
+  "order": 1000,
+  "routing": [
+    [
+      "Adding documentation for an extension, a module, or this site",
+      "Documentation files"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when documentation is added or updated. Add a file you own. Do not edit a file another owner ships. An update replaces the files that owner ships. It does not open, merge, or delete a file it does not own."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The manual is built when it is opened. It is not stored as one document. A file that breaks a rule in this section is left out of the manual and left on disk.",
+        "Core sections are files in core/docs. The file name is the id plus .json. The owner is core. A core module keeps its file in core/modules, then the module id, then docs. The module id is the id in that folder's module.json, and the folder name is that same id. The owner is module and that id. A bundled extension keeps its files in core/extensions, then the extension id, then docs. The extension id is the id in that folder's extension.json, and the folder name is that same id. The owner is extension and that id.",
+        "The active theme keeps its own files in themes, then the theme key, then docs. The theme key is the key in that folder's theme.json. The owner is theme and that key. A theme's copy of a module keeps its file in themes, then the theme key, then modules, then the module id, then docs. The owner is module and that module id. A theme that is not active is left out of the manual. The file stays. A custom extension keeps its files in packages, then the extension id, then docs. The folder name, the extension.json id, and the owner id are the same id. The owner is extension and that id. This site keeps its own files in install/docs. The owner is site.",
+        "A Smithworks release may replace files in core/docs, core/modules, core/extensions, and themes. It does not list install/docs. It does not list a custom package. Those files stay when core, a module, a bundled extension, or a theme is updated.",
+        "A release that updates or installs an extension is accepted only when that item includes a section file in its docs folder, every documentation file passes these rules, and every file stays in that extension's folder. A file for another extension, for core, for a module, or for this site is refused. A database file may be listed under migrations when its name includes the extension id. Install runs the same check before it copies anything. If the new section is not in the manual after the copy, the copy is put back and the extension is not recorded as installed. An update of an extension this site already has uses the same check and replaces that extension's documentation files.",
+        "Every file names owner, id, title, order, place, parts, and routing. The id uses lowercase letters, numbers, and hyphens, from 1 to 64 characters, and the file name is that id plus .json. One section is one file. Title is the heading. Order is a whole number. Lower numbers come first. The same number sorts by owner, then by id. Place is people, content, appearance, extensions, settings, or site. Place does not change the order and is not a heading. A part is a paragraph, a list, or a table with two columns. Routing is a list of pairs. The first string is the question. The second string is the section title, character for character. A file with no routing row is in the table of contents and is missing from Where to find answers.",
+        "Two files with the same id both stay on disk. The manual uses one of them. The site file wins, then a custom extension, then the active theme's module file, then the active theme's own file, then a bundled extension, then a core module, then core. Use the same id to replace a section. Use a new id to add a section.",
+        "A file can name another section id in attachesTo and add its parts to that section. Those parts are joined when the manual is opened, and they stay when that section's file is replaced. The attachment uses its own id and its own file. If that section is missing, the attachment is shown under its own title, so the attachment still names a title.",
+        "An extension section is included while that extension is on. Turning it off leaves the file and leaves that section, and its rows, out of the manual. The active theme's files are included while that theme is active. Core, a core module, and a site file stay. The active theme's module file replaces the core module file with the same id.",
+        "Deleting an extension folder, or a module folder, does not disable it and does not remove it. The section leaves the manual only while those files are missing. The site still has it installed. The next build puts the folder back, and the extension or the module turns on and its documentation returns. Disable leaves an extension installed and off, and its documentation file stays on disk. Remove records the extension or the module as removed, deletes the documentation files it owns, and keeps that section out of the manual after the folder returns. Install puts a removed extension or module back. Header, footer, login, and unsubscribe stay. A site file that uses the same section id stays. Remove does not delete it.",
+        "A custom extension is required to ship documentation with the extension. Create packages, then the id, then extension.json, with that id. Create packages, then the id, then docs, then the section id, then .json. The owner is extension and that id. Give it a title, an order, a place, parts, and at least one routing row whose second value is that title. Do not edit core/docs, core/modules, core/extensions, themes, or another package. A sentence that belongs on an existing section, such as Pages, is a second file with a different id and attachesTo set to pages. Updating Pages replaces the Pages file and joins this file again.",
+        "A module is required to keep its own exceptions in its own file. Shared rules stay in Module standards. A core module update replaces core/modules, then that module id, then docs. It does not edit Module standards, Pages, or another module. A theme that changes that module's documentation adds themes, then the theme key, then modules, then the module id, then docs. The owner is module and that module id. The active theme's file is the one the manual shows. The core file stays on disk.",
+        "A recipe extension adds packages/recipes/extension.json and packages/recipes/docs/recipes.json. Updating Pages, Get help, Resend, or the hero module does not open those files. Updating Recipes replaces packages/recipes/docs/recipes.json. A note beside Pages is packages/recipes/docs/recipes-on-pages.json with attachesTo set to pages."
+      ]
+    }
+  ]
+}

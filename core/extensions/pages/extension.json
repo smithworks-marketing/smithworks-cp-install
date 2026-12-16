@@ -1,0 +1,16 @@
+{
+  "id": "pages",
+  "name": "Pages",
+  "summary": "Pages, the menu, announcements, and site scripts.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/pages",
+    "/admin/menu",
+    "/admin/announcements",
+    "/admin/content",
+    "/admin/scripts"
+  ],
+  "order": 80,
+  "configureHref": "/admin/pages"
+}

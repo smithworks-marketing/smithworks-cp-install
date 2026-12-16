@@ -1,0 +1,29 @@
+{
+  "owner": "module:cards",
+  "id": "cards",
+  "title": "Cards",
+  "place": "content",
+  "order": 113,
+  "routing": [
+    [
+      "The cards module",
+      "Cards"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Cards module. Rules that every card follows are in Module standards, under Card rules. This file is the only place a Cards exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Content holds headings and text above the cards, then the card list, then buttons below the cards. Each card has one image, its own headings, its own text, and its own buttons. Name is the row label and does not print. A heading added on a card starts at H2. An empty card does not print.",
+        "Cards per row is 1, 2, 3, 4, or 6. XL starts at 3. LG starts the same as XL. MD starts the same as LG. SM covers 767 pixels and smaller and starts at 1. A short last row keeps that card width and sits in the center.",
+        "Buttons below the cards are one list. The Style tab calls that area Footer. Button alignment starts on the left for large and extra large screens. Override MD and Override SM can replace it.",
+        "Use as slider starts off. It slides when there are more cards than the row. Arrows, dots, and dragging start on. Autoplay starts off, and the pause starts at 5 seconds. A request for less motion stops autoplay. The row loops. Autoplay can run as a continuous marquee, which hides the arrows and the dots. With autoplay off, the row can bounce.",
+        "An empty cards module shows the word Cards in the editor and does not print."
+      ]
+    }
+  ]
+}
