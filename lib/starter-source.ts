@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { ensureCustomDirectories } from "@/lib/custom-directories";
 import { OperationError } from "@/lib/data/operations";
 import { clearCopiedSignIns } from "@/lib/setup";
 import { applyPendingRestore, stageBackupUpload } from "@/lib/setup-restore";
@@ -78,6 +79,7 @@ export async function installStarterSite() {
     const staged = await stageBackupUpload(fs.readFileSync(destination));
     await applyPendingRestore(staged.id, { code: false, replaceFiles: true });
     await clearCopiedSignIns();
+    ensureCustomDirectories();
   } catch (error) {
     if (error instanceof OperationError) throw error;
     throw new OperationError("The starting site backup could not be read.");
