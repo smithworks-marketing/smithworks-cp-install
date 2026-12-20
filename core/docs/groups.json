@@ -23,7 +23,7 @@
         "Staff, Admin, User Manager, Dashboard Manager, Content Manager, Authenticated User, Anonymous User, and Unverified cannot be removed. Their public names can change. Authenticated User and Anonymous User add people on their own. Unverified is signed in without a verified email and opens the same public pages as Anonymous User. Current accounts are verified, so they are Authenticated Users. Unverified stays empty until email verification exists.",
         "Where: People, then User Accounts, then the pencil. Role sets that person's role. Teams checks the teams for page and menu access. A person can assign a lower role, and cannot assign their own role or a higher one. Only Staff can assign Staff.",
         "Choosing a logged-in page is one of those later permissions. An admin sets the signed-in home from Dashboards. When that permission exists, a person can choose a dashboard the admin has made available, or a page that person can open. The sets for that choice are not on this screen yet.",
-        "Deactivate is the removal for a person. It blocks sign-in and keeps the row. The last organization administrator of an active organization cannot be deactivated. Restore returns the person to active."
+        "Deactivate blocks sign-in and keeps the row. The last organization administrator of an active organization cannot be deactivated. Restore returns the person to active. Delete is on a deactivated account. It removes that account. An active account has to be deactivated first. Pages that person wrote stay, and the author on those pages is cleared."
       ]
     }
   ]

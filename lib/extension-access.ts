@@ -35,6 +35,8 @@ export const EXTENSION_ACCESS: Record<string, ExtensionAccessSet[]> = {
   "management-api": [permissions(), configure()],
   resend: [permissions(), configure()],
   ai: [permissions(), configure()],
+  "ai-meta-descriptions": [permissions(), configure(), use("content-manager")],
+  "ai-nutrition": [permissions(), configure(), use("content-manager")],
   crm: [
     permissions(),
     configure("content-manager"),

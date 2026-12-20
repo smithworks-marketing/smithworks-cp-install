@@ -32,19 +32,14 @@ export function SearchSettingsForm({ config, sections, kinds, scope = "", result
       <input id="search-modal-subtitle" name="modalSubtitle" defaultValue={config.modal.subtitle} maxLength={160} />
       <label htmlFor="search-field-text">Text in the field</label>
       <input id="search-field-text" name="placeholder-query" defaultValue={sections.find((section) => section.id === "query")?.placeholder || "Search"} maxLength={80} />
-      <h2>Breakpoints</h2>
-      <p>Extra-small and small screens always stack Browse &amp; filter where the Search module sits. Extra-large, large, and medium follow the choice here, for every Search module. Overlay covers the page and does not change module width.</p>
-      <div className="search-breakpoints-row">
-        {(["xl", "lg", "md"] as const).map((band) => (
-          <p key={band}>
-            <label htmlFor={`search-bp-${band}`}>{band === "xl" ? "Extra-large" : band === "lg" ? "Large" : "Medium"}</label>
-            <select id={`search-bp-${band}`} name={`bp-${band}`} defaultValue={config.breakpoints[band]}>
-              <option value="stack">Stacked</option>
-              <option value="overlay">Overlay</option>
-            </select>
-          </p>
-        ))}
-      </div>
+      <h2>Author pages</h2>
+      <p>A role that can use Search can open an author's pages. The name in Headlines is a link for that visitor. Signed-out visitors get the link when this is on. When it is off, that name is text.</p>
+      <label className="check-line">
+        <input type="checkbox" name="authorPublic" value="1" defaultChecked={config.authorPublic} />
+        Signed-out visitors can see an author's pages
+      </label>
+      <h2>Search module</h2>
+      <p>On a page, Browse &amp; filter covers the page from the edge at every width. It does not sit in the page, and the module does not print results. Using it opens Search.</p>
       <h2>Page types</h2>
       <p>Search results only include the types checked here. The Page types section in the panel can narrow that list. Hiding the section does not bring the other types back.</p>
       <input type="hidden" name="kindsPosted" value="1" />
@@ -55,7 +50,7 @@ export function SearchSettingsForm({ config, sections, kinds, scope = "", result
         </label>
       ))}
       <h2>Sections</h2>
-      <p>Drag a section to set its order in the stack and the overlay. The label in front of each title is the section name, including a section added by another extension. Clear a title to use that name again. Headings use the theme display sizes and start at H5. The Search heading stays off until Heading is checked. Search provides Search, Categories, Authors, and Page types. Another extension can add a section. A new one starts off, at the end, until it is turned on. Turning that extension off hides its section. Turning it back on returns the section in its saved place.</p>
+      <p>Drag a section to set its order in the overlay. The label in front of each title is the section name, including a section added by another extension. Clear a title to use that name again. Headings use the theme display sizes and start at H5. The Search heading stays off until Heading is checked. Search provides Search, Categories, Authors, and Page types. Another extension can add a section. A new one starts off, at the end, until it is turned on. Turning that extension off hides its section. Turning it back on returns the section in its saved place.</p>
       <ul className="module-list">
         {order.map((section, index) => (
           <li key={section.id} className="search-section-row" onDragOver={(event) => event.preventDefault()} onDrop={() => { move(dragIndex, index); setDragIndex(-1); }}>

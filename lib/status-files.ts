@@ -105,6 +105,7 @@ export function installedCatalog(enabled: ReadonlySet<string>, root = process.cw
       if (!fs.existsSync(file)) continue;
       const parsed = JSON.parse(fs.readFileSync(file, "utf8")) as { id?: string; name?: string; version?: string };
       if (!parsed.id || !parsed.name) continue;
+      if (EXTENSIONS.some((extension) => extension.id === parsed.id) && !enabled.has(parsed.id) && !installed.has(parsed.id)) continue;
       items.push({ id: parsed.id, kind: "module", name: parsed.name, version: recordedModules.get(parsed.id) || parsed.version || manifest.core });
     }
   }

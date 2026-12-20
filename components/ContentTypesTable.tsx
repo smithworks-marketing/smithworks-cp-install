@@ -5,6 +5,7 @@ import { deleteContentKindAction, saveContentKindAction } from "@/app/admin/cont
 import { EditorDialog } from "@/components/EditorDialog";
 import { FieldHelp } from "@/components/FieldHelp";
 import { TableDeleteConfirm, TableIcon } from "@/components/TableIcon";
+import { TemplateChoices } from "@/components/TemplateChoices";
 
 type TemplateChoice = { id: string; title: string };
 type TypeRow = {
@@ -76,25 +77,13 @@ function deleteMessage(kind: TypeRow, kinds: TypeRow[]) {
 }
 
 function TypeEditor({ kind, templates, onClose }: { kind: TypeRow; templates: TemplateChoice[]; onClose: () => void }) {
-  const chosen = new Set(kind.templates.map((template) => template.id));
-  const [find, setFind] = useState("");
-  const needle = find.trim().toLowerCase();
   return (
     <EditorDialog title={kind.title} onClose={onClose}>
       <form id="content-type-edit" action={saveContentKindAction}>
         <input name="kind" type="hidden" value={kind.key} />
         <div className="label-row"><label htmlFor="type-pattern">Pattern</label><FieldHelp label="Pattern" text="The address a new page uses when its URL is left blank. [node-title] is the page title. A URL you type stays as typed." /></div>
         <input id="type-pattern" name="pattern" defaultValue={kind.pattern} required />
-        <label htmlFor="template-find">Templates</label>
-        <input id="template-find" value={find} onChange={(event) => setFind(event.target.value)} placeholder="Find a template" />
-        <div className="template-scan">
-          {templates.map((template) => (
-            <label key={template.id} hidden={needle !== "" && !template.title.toLowerCase().includes(needle)}>
-              <input name="templateId" type="checkbox" value={template.id} defaultChecked={chosen.has(template.id)} /> {template.title}
-            </label>
-          ))}
-        </div>
-        <p className="muted">Check the templates a new page of this type can use. A page that already uses another template keeps it. A new template is added for its content type. Choose at least one.</p>
+        <TemplateChoices idPrefix="type-edit" templates={templates} selected={kind.templates.map((template) => template.id)} />
       </form>
       <p className="actions">
         <button type="button" className="dialog-secondary" onClick={onClose}>Cancel</button>

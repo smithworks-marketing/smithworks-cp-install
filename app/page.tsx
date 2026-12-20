@@ -42,7 +42,8 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         themeKey={theme?.theme_key || DEFAULT_THEME_KEY}
         returnTo="/"
         fileKey="not-found"
-        richText={stored.richText}
+        instances={stored.document.instances}
+        bodyClass={stored.document.bodyClass}
       />
     );
   }

@@ -22,7 +22,7 @@ export function activityViewKey(requested: string | undefined, favoritesEnabled:
 
 export function activityHelp(favoritesEnabled: boolean) {
   const events = favoritesEnabled ? "Opened pages, searches, prints, favorites, and sign-ins." : "Opened pages, searches, prints, and sign-ins.";
-  return `${events} Site visits still counts visits and time. App Analytics is still the admin log. Prints stay empty until a page can be printed.`;
+  return `${events} Site visits still counts visits and time. App Analytics is still the admin log. A print is recorded when someone prints a recipe.`;
 }
 
 export async function recordActivity(input: { personId?: string | null; kind: "search" | "sign-in" | "save" | "print"; pageId?: string | null; words?: string; found?: number }) {
@@ -90,6 +90,28 @@ export async function savedReport(since: string, personId: string, includeOwn: b
      JOIN people ON people.id = f.person_id
      WHERE ${where.join(" AND ")}
      ORDER BY f.created_at DESC LIMIT 50`,
+    params,
+  );
+}
+
+export async function printedReport(since: string, personId: string, includeOwn: boolean) {
+  const where = ["kind = 'print'"];
+  const params: string[] = [];
+  if (since) {
+    where.push("at >= ?");
+    params.push(since);
+  }
+  if (!includeOwn) {
+    where.push("(person_id IS NULL OR person_id <> ?)");
+    params.push(personId);
+  }
+  return query<Array<{ title: string; slug: string; n: number }>>(
+    `SELECT COALESCE(pages.title, '') AS title, COALESCE(pages.slug, '') AS slug, COUNT(*) AS n
+     FROM activity_events
+     LEFT JOIN pages ON pages.id = activity_events.page_id
+     WHERE ${where.join(" AND ")}
+     GROUP BY activity_events.page_id, pages.title, pages.slug
+     ORDER BY n DESC LIMIT 50`,
     params,
   );
 }

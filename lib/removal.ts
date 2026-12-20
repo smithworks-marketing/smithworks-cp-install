@@ -62,7 +62,7 @@ export function siteSectionIds(root: string) {
 
 export async function offeredContentModules(): Promise<ContentModule[]> {
   const [removed, enabled] = await Promise.all([removedModuleIds(), enabledExtensionIds()]);
-  return CONTENT_MODULES.filter((id) => !removed.has(id) && (id !== "search" || enabled.has("search")));
+  return CONTENT_MODULES.filter((id) => !removed.has(id) && ((id !== "search" && id !== "recipe") || enabled.has(id)));
 }
 
 export function absentExtensionIds(installed: ReadonlySet<string>, present: ReadonlySet<string>) {

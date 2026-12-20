@@ -1,5 +1,6 @@
 import { blankPaint, type HeroPaint } from "@/lib/hero";
-import { notFoundRichText, richTextContent, type RichTextContent } from "@/lib/rich-text";
+import { makeInstance, readPageDocument, type PageDocument } from "@/lib/page-instances";
+import { notFoundRichText, richTextContent } from "@/lib/rich-text";
 
 export const SYSTEM_TEMPLATES = [
   { key: "login", label: "Sign in" },
@@ -71,27 +72,41 @@ export function stampModule(html: string, tag: "header" | "footer", chrome: Chro
   });
 }
 
-export function parseNotFound(raw: string | null) {
-  const fallback = { title: "Page not found", richText: notFoundRichText() };
+function fallbackDocument(): PageDocument {
+  return { v: 2, bodyClass: "", instances: [makeInstance("rich-text", notFoundRichText(), [])] };
+}
+
+export function notFoundPage(raw: string | null) {
+  const fallback = { title: "Page not found", document: fallbackDocument() };
   if (!raw) return fallback;
   try {
-    const value = JSON.parse(raw) as { title?: unknown; body?: unknown; richText?: unknown };
+    const value = JSON.parse(raw) as { title?: unknown; body?: unknown; richText?: unknown; document?: unknown };
     const title = String(value.title || fallback.title).replace(/<[^>]*>/g, "").trim().slice(0, 255) || fallback.title;
-    if (value.richText && typeof value.richText === "object") return { title, richText: richTextContent(value.richText) };
+    const saved = value.document && typeof value.document === "object" ? readPageDocument(JSON.stringify(value.document)) : null;
+    if (saved) return { title, document: saved };
+    if (value.richText && typeof value.richText === "object") {
+      return { title, document: { v: 2 as const, bodyClass: "", instances: [makeInstance("rich-text", value.richText, [])] } };
+    }
     if (typeof value.body === "string" && value.body.trim() && value.body !== NOT_FOUND_BODY) {
       const richText = notFoundRichText();
       richText.headings = [];
       richText.text = value.body;
-      return { title, richText };
+      return { title, document: { v: 2 as const, bodyClass: "", instances: [makeInstance("rich-text", richText, [])] } };
     }
-    return { title, richText: notFoundRichText() };
+    return { title, document: fallbackDocument() };
   } catch {
     return fallback;
   }
 }
 
-export function notFoundPayload(title: string, richText: RichTextContent) {
-  return JSON.stringify({ title, richText });
+export function parseNotFound(raw: string | null) {
+  const page = notFoundPage(raw);
+  const rich = page.document.instances.find((item) => item.module === "rich-text");
+  return { title: page.title, richText: rich ? richTextContent(rich.settings) : notFoundRichText() };
+}
+
+export function notFoundPayload(title: string, document: PageDocument) {
+  return JSON.stringify({ title, document: { v: 2, bodyClass: document.bodyClass, instances: document.instances } });
 }
 
 function plainWash(paint: HeroPaint) {
@@ -99,14 +114,30 @@ function plainWash(paint: HeroPaint) {
 }
 
 export function notFoundForDisplay(raw: string | null, text?: string) {
-  const stored = parseNotFound(raw);
+  const stored = notFoundPage(raw);
+  const document = structuredClone(stored.document);
+  let replaced = false;
+  for (const instance of document.instances) {
+    if (instance.module !== "rich-text") continue;
+    const settings = richTextContent(instance.settings);
+    settings.background = plainWash(settings.background);
+    settings.overlay = plainWash(settings.overlay);
+    if (text && !replaced) {
+      settings.text = text;
+      replaced = true;
+    }
+    instance.settings = { ...settings, moduleId: instance.anchor || instance.machineName };
+  }
+  if (text && !replaced) {
+    const richText = notFoundRichText();
+    richText.headings = [];
+    richText.text = text;
+    document.instances.unshift(makeInstance("rich-text", richText, document.instances));
+  }
+  const shown = document.instances.find((item) => item.module === "rich-text");
   return {
     title: stored.title,
-    richText: {
-      ...stored.richText,
-      background: plainWash(stored.richText.background),
-      overlay: plainWash(stored.richText.overlay),
-      ...(text ? { text } : {}),
-    },
+    document,
+    richText: shown ? richTextContent(shown.settings) : notFoundRichText(),
   };
 }

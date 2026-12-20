@@ -5,6 +5,7 @@ import { listFavoriteIds } from "@/lib/favorites";
 import { keepOpenPages } from "@/lib/menu";
 import { directoryHref, haystackFor, searchWords, tagsFrom, tagsMatch, wordsMatch } from "@/lib/directory-match";
 import { readPageDocument } from "@/lib/page-instances";
+import { recipeSearchText } from "@/lib/recipe-search";
 import { featuredImageId, readSummary, resolveSummary } from "@/lib/page-summary";
 
 export { directoryHref };
@@ -61,7 +62,7 @@ export async function directoryPages(personId: string | null) {
       authorId: String(page.author_id || ""),
       authorName: String(page.author_name || ""),
       tags: tagsFrom(page.published_tags_json),
-      html: String(page.published_html || ""),
+      html: `${page.published_html || ""} ${recipeSearchText(page.published_sections_json ? String(page.published_sections_json) : null)}`.trim(),
       summary: plainSummary(resolved.text),
       image: resultImage(resolved.imageId, resolved.imageDefault, fallback),
       kindKey: String(page.kind_key || "page"),

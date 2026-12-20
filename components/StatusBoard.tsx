@@ -7,7 +7,7 @@ import { applyUpdateAction, installExtensionAction, installModuleAction, removeI
 import type { AvailableExtension, StatusRow } from "@/lib/status";
 import { sortStatusRows, statusFeaturesReady, type StatusSort } from "@/lib/status-sort";
 
-type Backup = { id: string; label: string; created: string; includesDatabase: boolean };
+type Backup = { id: string; label: string; created: string; includesDatabase: boolean; application?: boolean };
 
 const ERRORS: Record<string, string> = {
   "not-ready": "That update is not ready.",
@@ -248,8 +248,8 @@ export function StatusBoard({ rows, available, backups, error }: { rows: StatusR
         <EditorDialog title="Restore backup" onClose={() => setRestore("")}>
           <form action={restoreBackupAction}>
             <input type="hidden" name="backupId" value={backup.id} />
-            <p>Restore {backup.label}, saved {backup.created}. The files from that backup are put back.</p>
-            {backup.includesDatabase ? <p>The database is also restored. Content saved after that backup returns to that moment.</p> : <p>The database stays as it is.</p>}
+            {backup.application ? <p>Restore {backup.label}, saved {backup.created}. This site restarts on the build that was running when the backup was saved.</p> : <p>Restore {backup.label}, saved {backup.created}. The files from that backup are put back.</p>}
+            {backup.application || !backup.includesDatabase ? <p>The database stays as it is.</p> : <p>The database is also restored. Content saved after that backup returns to that moment.</p>}
             <p className="actions"><button type="submit">Restore</button></p>
           </form>
           <p className="actions"><button type="button" className="secondary" onClick={() => setRestore("")}>Cancel</button></p>

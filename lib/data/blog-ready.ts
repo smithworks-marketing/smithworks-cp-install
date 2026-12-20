@@ -18,6 +18,35 @@ import { richTextContent } from "@/lib/rich-text";
 
 const BLOG_PATTERN = "/blog/[node-title]";
 const BENEFIT_FLAG = "blog_benefit_posts";
+export const STARTER_POSTS_KEY = "starter_blog_posts";
+
+export function readStarterPosts(text: string | null) {
+  if (!text) return {} as Record<string, string>;
+  try {
+    const parsed = JSON.parse(text) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const record: Record<string, string> = {};
+    for (const [slug, id] of Object.entries(parsed)) {
+      if (typeof id === "string" && id) record[slug] = id;
+    }
+    return record;
+  } catch {
+    return {};
+  }
+}
+
+export function starterPostStep(knownId: string, pages: Array<{ id: string; status: string }>) {
+  const known = knownId ? pages.find((page) => page.id === knownId) : undefined;
+  if (knownId && !known) return { create: false, id: knownId };
+  if (known?.status === "archived") return { create: false, id: known.id };
+  const published = pages.find((page) => page.status === "published");
+  if (published) return { create: false, id: published.id };
+  const archived = pages.find((page) => page.status === "archived");
+  if (archived) return { create: false, id: archived.id };
+  const draft = pages.find((page) => page.status !== "archived");
+  if (draft) return { create: true, id: draft.id };
+  return { create: true, id: "" };
+}
 
 const summary: PageSummary = {
   title: { source: "module", custom: "", module: "Hero-1", field: "headings.0" },
@@ -112,16 +141,27 @@ export async function ensureBlogReady() {
   if (!assigned.some((row) => row.template_id === template.id)) await saveKindTemplates("blog", [template.id]);
 
   const author = await blogAuthor();
+  const record = readStarterPosts(await getSetting(STARTER_POSTS_KEY));
+  let remembered = false;
   for (const post of BLOG_POSTS) {
     const slug = `blog/${slugify(post.title)}`;
-    const rows = await query<Array<{ id: string; status: string }>>("SELECT id, status FROM pages WHERE slug = ? AND status <> 'archived'", [slug]);
-    if (rows[0]?.status === "published") continue;
+    const knownId = record[slug] || "";
+    const rows = await query<Array<{ id: string; status: string }>>(
+      knownId ? "SELECT id, status FROM pages WHERE slug = ? OR id = ?" : "SELECT id, status FROM pages WHERE slug = ?",
+      knownId ? [slug, knownId] : [slug],
+    );
+    const step = starterPostStep(knownId, rows);
+    if (step.id && record[slug] !== step.id) {
+      record[slug] = step.id;
+      remembered = true;
+    }
+    if (!step.create) continue;
     const html = cleanHtml(post.html);
     const instances: ModuleInstance[] = [];
     instances.push(makeInstance("hero", banner(images.get(post.image) || "", post.title), instances));
     instances.push(makeInstance("rich-text", article(html), instances));
     instances.push(makeInstance("author", authorContent({}), instances));
-    const id = rows[0]?.id || await createPage({
+    const id = step.id || await createPage({
       contentType: "public",
       kindKey: "blog",
       title: post.title,
@@ -141,7 +181,12 @@ export async function ensureBlogReady() {
       tags_json: JSON.stringify(tags),
     });
     await publishPage(id);
+    if (record[slug] !== id) {
+      record[slug] = id;
+      remembered = true;
+    }
   }
+  if (remembered) await setSetting(STARTER_POSTS_KEY, JSON.stringify(record));
   await retireReplacedPosts();
   await pruneTags();
 }

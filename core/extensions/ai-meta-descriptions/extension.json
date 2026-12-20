@@ -1,0 +1,11 @@
+{
+  "id": "ai-meta-descriptions",
+  "name": "AI - Meta Descriptions",
+  "version": "0.2.9",
+  "summary": "Add a recommendation for the summary and the meta description. The page is saved the usual way.",
+  "required": false,
+  "dependsOn": ["ai", "pages"],
+  "routes": ["/admin/ai/meta-descriptions"],
+  "order": 131,
+  "configureHref": "/admin/ai/meta-descriptions"
+}

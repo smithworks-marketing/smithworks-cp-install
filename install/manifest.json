@@ -1,5 +1,5 @@
 {
-  "core": "0.2.4",
+  "core": "0.2.9",
   "build": "0.1.0",
   "theme": {
     "id": "forged",
@@ -20,7 +20,7 @@
     },
     {
       "id": "people",
-      "version": "0.1.0",
+      "version": "0.2.7",
       "enabled": true,
       "bundled": true
     },
@@ -139,20 +139,12 @@
       "version": "0.1.0",
       "enabled": false,
       "core": "0.1.0"
-    }
-  ],
-  "modules": [
-    {
-      "id": "search",
-      "version": "0.2.6"
     },
     {
-      "id": "author",
-      "version": "0.2.0"
-    },
-    {
-      "id": "headlines",
-      "version": "0.2.0"
+      "id": "recipe",
+      "version": "0.1.0",
+      "enabled": false,
+      "core": "0.1.0"
     }
   ]
 }

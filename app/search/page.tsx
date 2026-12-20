@@ -3,6 +3,7 @@ import { Directory } from "@/components/Directory";
 import { SystemPage } from "@/components/SystemPage";
 import { capabilities, membershipCompanyIds, searchContent, searchStaff } from "@/lib/data/operations";
 import { isStaffCapability } from "@/lib/data/permissions";
+import { authorPagesOpen } from "@/lib/author-access";
 import { canUseSearch } from "@/lib/extension-state";
 import { loadSearchDirectory } from "@/lib/search-panel";
 import { currentPerson } from "@/lib/session";
@@ -23,7 +24,9 @@ async function searchFiles(personId: string, term: string) {
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; tag?: string | string[]; author?: string; type?: string; saved?: string }> }) {
   const query = await searchParams;
   const person = await currentPerson().catch(() => null);
-  if (!(await canUseSearch(person?.id || null))) {
+  const search = await canUseSearch(person?.id || null);
+  const authorVisit = !search && !person && Boolean(query.author) && await authorPagesOpen(null);
+  if (!search && !authorVisit) {
     return (
       <SystemPage templateKey="search">
         <main>

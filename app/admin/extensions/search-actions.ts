@@ -8,12 +8,8 @@ import { assertExtensionSet } from "@/lib/extension-state";
 import { readSearchPanel, readStoredSearchPanel, saveSearchPanel } from "@/lib/search-panel";
 import { searchResultsFrom } from "@/lib/search-results";
 import { kindKeyOf } from "@/lib/content-kinds";
-import { mergeSearchSections, searchKinds, searchTextSize, type SearchPlacement } from "@/lib/search-sections";
+import { mergeSearchSections, searchKinds, searchTextSize } from "@/lib/search-sections";
 import { requireStaff } from "@/lib/session";
-
-function placement(value: FormDataEntryValue | null): SearchPlacement {
-  return value === "stack" ? "stack" : "overlay";
-}
 
 function line(value: FormDataEntryValue | null, max: number) {
   return String(value || "").replace(/\s+/g, " ").trim().slice(0, max);
@@ -40,11 +36,7 @@ export async function saveSearchPanelAction(form: FormData) {
       order: 0,
     }));
     const next = {
-      breakpoints: {
-        md: placement(form.get("bp-md")),
-        lg: placement(form.get("bp-lg")),
-        xl: placement(form.get("bp-xl")),
-      },
+      breakpoints: current.breakpoints,
       modal: {
         title: line(form.get("modalTitle"), 80) || "Search",
         subtitle: line(form.get("modalSubtitle"), 160),
@@ -52,6 +44,7 @@ export async function saveSearchPanelAction(form: FormData) {
       sections: mergeSearchSections(current.sections, posted),
       results: current.results,
       kinds: form.get("kindsPosted") === "1" ? searchKinds(form.getAll("kind").map((item) => kindKeyOf(String(item)))) : current.kinds,
+      authorPublic: form.get("authorPublic") === "1",
     };
     if (scope === "development") await saveDevelopmentSearch("search", next);
     else await saveSearchPanel(next);

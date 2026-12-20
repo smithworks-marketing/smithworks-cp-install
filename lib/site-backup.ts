@@ -5,6 +5,7 @@ import { writeZip } from "@/lib/backup-archive";
 import { createId, nowIso } from "@/lib/data/ids";
 import { getSetting, recordAudit, setSetting } from "@/lib/data/operations";
 import { dumpDatabase, restoreDatabase } from "@/lib/status-store";
+import { CUSTOM_PARTS, customPartDirectory, siteCustomRoot } from "@/lib/custom-site";
 import { filesDirectory } from "@/lib/files-storage";
 import { siteTimeZone } from "@/lib/site-time";
 
@@ -152,6 +153,28 @@ function safeBackupDir(root: string, id: string) {
   return directory;
 }
 
+export function copySiteCustom(customRoot: string, destination: string) {
+  if (!customRoot) return;
+  for (const part of CUSTOM_PARTS) {
+    const source = customPartDirectory(customRoot, part);
+    if (!source || !fs.existsSync(source)) continue;
+    copyPath(source, path.join(destination, "custom", part));
+  }
+}
+
+export function restoreSiteCustom(backupDir: string, customRoot: string) {
+  const saved = path.join(backupDir, "custom");
+  if (!customRoot || !fs.existsSync(saved)) return;
+  for (const part of CUSTOM_PARTS) {
+    const source = path.join(saved, part);
+    if (!fs.existsSync(source)) continue;
+    const destination = customPartDirectory(customRoot, part);
+    if (!destination) continue;
+    fs.rmSync(destination, { recursive: true, force: true });
+    copyPath(source, destination);
+  }
+}
+
 function copyPath(source: string, destination: string) {
   if (fs.statSync(source).isDirectory()) {
     fs.mkdirSync(destination, { recursive: true, mode: 0o700 });
@@ -237,6 +260,7 @@ export async function createSiteBackup(actorId = "", source: "automatic" | "manu
       const sourcePath = path.join(process.cwd(), entry);
       if (fs.existsSync(sourcePath)) copyPath(sourcePath, path.join(codeDir, entry));
     }
+    copySiteCustom(siteCustomRoot(), directory);
     const createdAt = nowIso();
     const zone = siteTimeZone(await getSetting("site_timezone"));
     const kind: BackupKind = source === "manual" ? "manual" : automaticBackupKind(createdAt, zone);
@@ -305,6 +329,7 @@ export async function finishSiteBackup(id: string, actorId: string) {
       const sourcePath = path.join(process.cwd(), entry);
       if (fs.existsSync(sourcePath)) copyPath(sourcePath, path.join(codeDir, entry));
     }
+    copySiteCustom(siteCustomRoot(), directory);
     const record: SiteBackupRecord = {
       id,
       createdAt: current.createdAt,
@@ -350,7 +375,7 @@ export async function prepareBackupDownload(id: string, part: "database" | "code
     if (!record.database || !fs.existsSync(file)) throw new Error("That backup has no database.");
     return { path: file, filename: `backup-${date}-database.sql`, type: "application/sql", remove: false };
   }
-  const wanted = part === "code" ? ["code"] : part === "files" ? ["files"] : ["database.sql", "files", "code", "backup.json"];
+  const wanted = part === "code" ? ["code", "custom"] : part === "files" ? ["files"] : ["database.sql", "files", "code", "custom", "backup.json"];
   const names = wanted.filter((name) => fs.existsSync(path.join(directory, name)));
   if (part === "code" && (!record.code || !names.length)) throw new Error("That backup has no code.");
   if (part === "files" && (!record.files || !names.length)) throw new Error("That backup has no files.");
@@ -373,6 +398,7 @@ export async function restoreSiteBackup(id: string, actorId: string) {
     fs.mkdirSync(destination, { recursive: true, mode: 0o700 });
     copyPath(savedFiles, destination);
   }
+  restoreSiteCustom(directory, siteCustomRoot());
   await recordAudit({ actorId, action: "backup.restore", targetType: "backup", targetId: id, result: "ok" });
 }
 

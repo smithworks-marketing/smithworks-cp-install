@@ -33,6 +33,7 @@ export type SearchPanelConfig = {
   sections: SavedSearchSection[];
   results: SearchResultsConfig;
   kinds: string[] | null;
+  authorPublic: boolean;
 };
 
 export type SearchStudioView = {
@@ -78,6 +79,7 @@ export function defaultSearchPanel(): SearchPanelConfig {
     modal: { title: "Search", subtitle: "Titles, tags, and page text" },
     results: defaultSearchResults(),
     kinds: null,
+    authorPublic: false,
     sections: [
       { id: "query", on: true, title: "", titleSize: "h5", subtitle: "", subtitleSize: "p", placeholder: "", showTitle: false, order: 0 },
       { id: "categories", on: true, title: "", titleSize: "h5", subtitle: "", subtitleSize: "p", placeholder: "", showTitle: true, order: 10 },
@@ -148,6 +150,7 @@ export function parseSearchPanel(raw: string | null): SearchPanelConfig {
       sections: sections.length ? sections : base.sections,
       results: searchResultsFrom(value.results),
       kinds: searchKinds((value as { kinds?: unknown }).kinds),
+      authorPublic: value.authorPublic === true,
     };
   } catch {
     return base;

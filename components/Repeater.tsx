@@ -4,7 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { EditorDialog } from "@/components/EditorDialog";
 import { useGroupOpen } from "@/components/ModuleGroup";
 
-export function Repeater<T>({ title, id, help, addLabel, items, blank, label, onChange, editor, footer }: {
+export function Repeater<T>({ title, id, help, addLabel, items, blank, label, onChange, editor, footer, max }: {
   title: string;
   id?: string;
   help: string;
@@ -15,6 +15,7 @@ export function Repeater<T>({ title, id, help, addLabel, items, blank, label, on
   onChange: (items: T[]) => void;
   editor: (item: T, update: (item: T) => void) => ReactNode;
   footer?: ReactNode;
+  max?: number;
 }) {
   const group = id || title.toLowerCase().replace(/\s+/g, "-");
   const { open: shown, toggle } = useGroupOpen(group);
@@ -51,7 +52,7 @@ export function Repeater<T>({ title, id, help, addLabel, items, blank, label, on
           <button type="button" className="file-help-button" aria-label={`${title} help`}>?</button>
           <span className="file-help-tip" role="tooltip">{help}</span>
         </span>
-        <button type="button" className="repeater-add" onClick={() => { const next = structuredClone(blank); onChange([...items, next]); editAt(items.length, next); if (!shown) toggle(); }}>{addLabel}</button>
+        <button type="button" className="repeater-add" disabled={max !== undefined && items.length >= max} onClick={() => { if (max !== undefined && items.length >= max) return; const next = structuredClone(blank); onChange([...items, next]); editAt(items.length, next); if (!shown) toggle(); }}>{addLabel}</button>
       </div>
       {shown ? (
         <div className="group-body">
@@ -62,7 +63,7 @@ export function Repeater<T>({ title, id, help, addLabel, items, blank, label, on
                 <span className="repeater-grip" aria-hidden="true" />
                 <span className="repeater-label">{label(item)}</span>
                 <button type="button" className="repeater-icon" aria-label={`Edit ${label(item)}`} onClick={() => editAt(index, item)}>Edit</button>
-                <button type="button" className="repeater-icon" aria-label={`Duplicate ${label(item)}`} onClick={() => { const copy = items.slice(); copy.splice(index + 1, 0, structuredClone(item)); onChange(copy); }}>Duplicate</button>
+                <button type="button" className="repeater-icon" aria-label={`Duplicate ${label(item)}`} disabled={max !== undefined && items.length >= max} onClick={() => { if (max !== undefined && items.length >= max) return; const copy = items.slice(); copy.splice(index + 1, 0, structuredClone(item)); onChange(copy); }}>Duplicate</button>
                 <button type="button" className="repeater-icon" aria-label={`Remove ${label(item)}`} onClick={() => { onChange(items.filter((_, itemIndex) => itemIndex !== index)); if (open === index) closeEditor(); }}>Remove</button>
               </li>
             ))}

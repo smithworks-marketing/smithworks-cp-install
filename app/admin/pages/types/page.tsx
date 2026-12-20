@@ -1,6 +1,7 @@
 import { HeadingHelp } from "@/components/HeadingHelp";
 import { ContentTypesTable } from "@/components/ContentTypesTable";
 import { PagesAdminTabs } from "@/components/PagesAdminTabs";
+import { TemplateChoices } from "@/components/TemplateChoices";
 import { createContentKindAction } from "@/app/admin/content-types/actions";
 import { contentKindCounts, listContentKinds, listKindTemplates } from "@/lib/data/content-kinds";
 import { listTemplates } from "@/lib/data/templates";
@@ -30,17 +31,11 @@ export default async function PageTypes({ searchParams }: { searchParams: Promis
         <form action={createContentKindAction}>
           <label htmlFor="type-name">Name</label>
           <input id="type-name" name="title" required />
+          <p className="muted">Choose a name that is not already a type.</p>
           <label htmlFor="type-summary">Summary</label>
           <input id="type-summary" name="summary" />
-          <fieldset>
-            <legend>Templates</legend>
-            {choices.map((template) => (
-              <label key={template.id}>
-                <input name="templateId" type="checkbox" value={template.id} defaultChecked={template.slug === "start"} /> {template.title}
-              </label>
-            ))}
-          </fieldset>
-          <p className="muted">The summary can be left blank. A new type starts at /[node-title]. Choose a name that is not already a type. Choose at least one template.</p>
+          <p className="muted">The summary can be left blank. A new type starts at /[node-title].</p>
+          <TemplateChoices idPrefix="type-add" templates={choices} selected={choices.filter((template) => template.slug === "start").map((template) => template.id)} />
           <p className="actions"><button type="submit">Add type</button></p>
         </form>
       ) : null}

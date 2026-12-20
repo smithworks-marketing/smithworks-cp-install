@@ -30,6 +30,7 @@ import {
 } from "@/lib/page-instances";
 import { authorContent } from "@/lib/author-module";
 import { headlinesContent } from "@/lib/headlines-module";
+import { recipeContent } from "@/lib/recipe-module";
 import type { RichTextContent } from "@/lib/rich-text";
 import { resetDocumentAction } from "@/app/admin/templates/actions";
 
@@ -42,6 +43,7 @@ const FIELD: Record<ContentModule, string> = {
   listing: "listingJson",
   author: "authorJson",
   headlines: "headlinesJson",
+  recipe: "recipeJson",
   search: "searchJson",
 };
 
@@ -66,6 +68,7 @@ export function InstanceStudio({
   ],
   tagNames = [],
   modules = CONTENT_MODULES,
+  showReset = true,
 }: {
   document: PageDocument;
   defaults: Partial<Record<ContentModule, Record<string, unknown>>>;
@@ -85,6 +88,7 @@ export function InstanceStudio({
   contentKinds?: Array<{ key: string; title: string }>;
   tagNames?: string[];
   modules?: readonly ContentModule[];
+  showReset?: boolean;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [instances, setInstances] = useState(document.instances);
@@ -184,16 +188,16 @@ export function InstanceStudio({
             <label htmlFor="instance-class">Custom classes</label>
             <input id="instance-class" value={open.moduleClass} onChange={(event) => patch(open.machineName, { moduleClass: event.target.value })} />
             <label><input type="checkbox" checked={open.enabled} onChange={(event) => patch(open.machineName, { enabled: event.target.checked })} /> Enabled</label>
-            <p><button type="button" className="secondary" onClick={() => { setResetAllOn(false); setResetNames([open.machineName]); setResetTabsOn([viewTab]); setResetOpen(true); }}>Reset to defaults</button></p>
+            {showReset ? <p><button type="button" className="secondary" onClick={() => { setResetAllOn(false); setResetNames([open.machineName]); setResetTabsOn([viewTab]); setResetOpen(true); }}>Reset to defaults</button></p> : null}
           </Group>
           <EditorFrame key={`${open.machineName}-${revision}`} instance={open} layouts={layouts} libraryFiles={libraryFiles} libraryFolders={libraryFolders} canDelete={canDelete} swatches={swatches} defaultFontSize={defaultFontSize} themeVars={themeVars} forms={forms} pages={pages} contentKinds={contentKinds} tagNames={tagNames} onTab={setViewTab} />
         </>
       ) : (
         <>
-          <Group id="page-options" title="Page options" fresh help="Classes on the page body. Reset defaults replaces the whole page with its template.">
+          <Group id="page-options" title="Page options" fresh help={showReset ? "Classes on the page body. Reset defaults replaces the whole page with its template." : "Classes on the page body."}>
             <label htmlFor="body-class">Custom body classes</label>
             <input id="body-class" value={bodyClass} onChange={(event) => setBodyClass(event.target.value)} />
-            <p><button type="button" className="secondary" onClick={() => { choose(""); setResetAllOn(true); setResetNames([]); setResetTabsOn([]); setResetOpen(true); }}>Reset defaults</button></p>
+            {showReset ? <p><button type="button" className="secondary" onClick={() => { choose(""); setResetAllOn(true); setResetNames([]); setResetTabsOn([]); setResetOpen(true); }}>Reset defaults</button></p> : null}
           </Group>
           <ul className="module-list">
             {instances.map((item, index) => (
@@ -212,7 +216,7 @@ export function InstanceStudio({
               {kind === "page" ? (
                 <span className="file-help is-up">
                   <button type="button" className="file-help-button" aria-label="Page copy help">?</button>
-                  <span className="file-help-tip" role="tooltip">This page stores its own modules. Editing a template or a module default does not change it. Reset defaults brings those changes onto this page.</span>
+                  <span className="file-help-tip" role="tooltip">{showReset ? "This page stores its own modules. Editing a template or a module default does not change it. Reset defaults brings those changes onto this page." : "This page stores its own modules."}</span>
                 </span>
               ) : null}
             </p>
@@ -307,6 +311,7 @@ function EditorFrame({ instance, layouts, libraryFiles, libraryFolders, canDelet
   if (instance.module === "rich-text") return <RichTextModuleEditor {...shared} content={settings as RichTextContent} layouts={layouts["rich-text"]} />;
   if (instance.module === "author") return <RichTextModuleEditor {...shared} mode="author" content={authorContent(settings)} layouts={layouts.author} />;
   if (instance.module === "headlines") return <RichTextModuleEditor {...shared} mode="headlines" content={headlinesContent(settings)} layouts={layouts.headlines} />;
+  if (instance.module === "recipe") return <RichTextModuleEditor {...shared} mode="recipe" content={recipeContent(settings)} layouts={layouts.recipe} />;
   if (instance.module === "form") return <FormModuleEditor {...shared} content={settings as FormModuleContent} forms={forms} layouts={layouts.form} />;
   if (instance.module === "media") return <MediaModuleEditor {...shared} content={settings as MediaContent} layouts={layouts.media} pages={pages} />;
   if (instance.module === "listing") return <ListingModuleEditor {...shared} settings={settings} layouts={layouts.listing} pages={pages} kinds={contentKinds} tags={tagNames} />;

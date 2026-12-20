@@ -2,18 +2,21 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { getSetting, recordAudit, setSetting } from "@/lib/data/operations";
+import { readCoreBackupRecord, restoreCoreBuild } from "@/lib/core-backup";
+import { formatSiteTime } from "@/lib/site-time";
 import { loadDatabaseEnv } from "@/lib/data/env";
 import { query } from "@/lib/data/db";
 import { migrate } from "@/lib/data/migrate";
 import { createId, nowIso } from "@/lib/data/ids";
 import { acceptExtensionRelease, extensionFileOwned, extensionSectionsReady, localDocumentationTitles } from "@/lib/extension-release";
 import { assembleDocumentation, loadDocFragments, sectionsForItem } from "@/lib/doc-fragments";
-import { clearRemovedExtension, clearRemovedModule, enabledExtensionIds, installedExtensionIds, recordInstalledExtensions, recordRemovedExtension, recordRemovedModule, removedExtensionIds, removedModuleIds, setExtensionEnabled } from "@/lib/extension-state";
+import { clearRemovedExtension, clearRemovedModule, enabledExtensionIds, installedExtensionIds, recordInstalledExtensions, recordRemovedExtension, recordRemovedModule, removedExtensionIds, removedModuleIds, setExtensionEnabled, shippedOff } from "@/lib/extension-state";
 import { EXTENSIONS, disableBlock, extensionById } from "@/lib/extensions";
 import { activeTheme } from "@/lib/data/ops/settings";
 import { absentExtensionIds, documentationDirs, documentationFiles, KEPT_MODULES, moduleUseCounts, ownedDocsDir, sectionIdsFromDocs, siteSectionIds, usageSentence } from "@/lib/removal";
 import { backupFiles, clearReleaseCache, installedCatalog, loadReleaseCatalog, readAhead, readPublishedPointer, restoreFiles, writeReleaseFiles } from "@/lib/status-files";
-import { availableExtensions, coreApplicationMatches, coreBuildCanRecord, coreBuildRunning, extensionsToInstall, fileDigest, manifestWithCore, manifestWithItem, noticeCopy, offeredCoreVersions, planStatus, releaseChannel, releaseFileProvesTheTag, runningBuildMatches, selectUpdate, visibleNotices, type Release, type StatusNotice, type StatusRow } from "@/lib/status";
+import { heldExtensionIds } from "@/lib/development-settings";
+import { availableExtensions, coreApplicationMatches, coreBuildCanRecord, coreBuildRunning, extensionsToInstall, fileDigest, manifestWithCore, manifestWithItem, noticeCopy, offeredCoreVersions, offeredFromThisBuild, planStatus, releaseChannel, releaseFileProvesTheTag, runningBuildMatches, selectUpdate, visibleNotices, type Release, type StatusNotice, type StatusRow } from "@/lib/status";
 
 const ITEM_KEY = /^(core|theme|module|extension):[a-z0-9-]+$/;
 
@@ -134,8 +137,15 @@ export async function loadStatus() {
     });
   }
   if (channel === "development") {
+    const held = heldExtensionIds();
     for (const extension of EXTENSIONS) {
-      if (extension.required || installed.has(extension.id) || removedExtensions.has(extension.id) || available.some((row) => row.id === extension.id)) continue;
+      if (!offeredFromThisBuild({
+        required: extension.required,
+        installed: installed.has(extension.id),
+        removed: removedExtensions.has(extension.id),
+        held: held.has(extension.id),
+        sitePackage: shippedOff(extension.id),
+      }) || available.some((row) => row.id === extension.id)) continue;
       if (!fs.existsSync(path.join(process.cwd(), "core", "extensions", extension.id, "extension.json"))) continue;
       const files = documentationFiles(process.cwd(), documentationDirs(process.cwd(), "extension", extension.id));
       const titles = localDocumentationTitles(extension.id, files) || [];
@@ -188,14 +198,16 @@ export async function dismissUpdates(personId: string, notices: StatusNotice[]) 
 }
 
 export async function listUpdateBackups() {
-  const rows = await query<Array<{ id: string; label: string; created_at: string; includes_database: number }>>(
-    "SELECT id, label, created_at, includes_database FROM update_backups ORDER BY created_at DESC",
+  const zone = await getSetting("site_timezone").catch(() => "");
+  const rows = await query<Array<{ id: string; label: string; created_at: string; includes_database: number; directory: string }>>(
+    "SELECT id, label, created_at, includes_database, directory FROM update_backups ORDER BY created_at DESC",
   );
   return rows.map((row) => ({
     id: row.id,
     label: row.label,
-    created: row.created_at.slice(0, 10),
+    created: formatSiteTime(String(row.created_at), zone || "") || String(row.created_at).slice(0, 10),
     includesDatabase: Number(row.includes_database) === 1,
+    application: Boolean(readCoreBackupRecord(row.directory)),
   }));
 }
 
@@ -626,13 +638,25 @@ export async function removeInstalledItem(input: { actorId: string; itemId: stri
   await recordAudit({ actorId: input.actorId, action: "status.remove", targetType: kind, targetId: id, result: "ok" });
 }
 
+function switchCoreBuild(hostVersion: string) {
+  restoreCoreBuild(hostVersion);
+}
+
 export async function restoreInstalledBackup(input: { actorId: string; backupId: string }) {
   const rows = await query<Array<{ id: string; directory: string; includes_database: number; label: string }>>(
     "SELECT id, directory, includes_database, label FROM update_backups WHERE id = ?",
     [input.backupId],
   );
   const backup = rows[0];
-  if (!backup || !backup.directory.startsWith(path.join(process.cwd(), "var", "status-backups") + path.sep)) throw new Error("That backup could not be restored.");
+  if (!backup) throw new Error("That backup could not be restored.");
+  const application = readCoreBackupRecord(backup.directory);
+  if (application) {
+    switchCoreBuild(application.hostVersion);
+    await recordAudit({ actorId: input.actorId, action: "status.restore", targetType: "backup", targetId: backup.id, result: "ok", detail: backup.label });
+    clearReleaseCache();
+    return;
+  }
+  if (!backup.directory.startsWith(path.join(process.cwd(), "var", "status-backups") + path.sep)) throw new Error("That backup could not be restored.");
   restoreFiles(process.cwd(), backup.directory);
   if (Number(backup.includes_database) === 1) await restoreDatabase(path.join(backup.directory, "database.sql"));
   const removalPath = path.join(backup.directory, "removal.json");

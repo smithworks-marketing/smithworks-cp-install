@@ -1,9 +1,9 @@
-import { getEmail, getEmailBySystemKey, getEmailChrome } from "@/lib/data/emails";
+import { ensureEmailLibrary, getEmail, getEmailBySystemKey, getEmailChrome } from "@/lib/data/emails";
 import { OperationError, getForm, getSetting, listProperties } from "@/lib/data/operations";
 import { loadResendConfig, resendBearer, resendSendHtml } from "@/lib/data/resend";
-import { PASSWORD_RESET_KEY, emailChromeForBody, placeUnsubscribeLink, readEmailInstances, renderEmailHtml } from "@/lib/email-document";
+import { INVITATION_KEY, PASSWORD_RESET_KEY, emailChromeForBody, placeUnsubscribeLink, readEmailInstances, renderEmailHtml } from "@/lib/email-document";
 import { enabledExtensionIds } from "@/lib/extension-state";
-import { readSiteName, siteContactReady } from "@/lib/site-info";
+import { readSiteName, siteContactError, siteContactReady } from "@/lib/site-info";
 import { loadSiteContact, siteTokens } from "@/lib/site-tokens";
 import { resendReady } from "@/lib/resend";
 import { prepareTrackedEmail, recordNotificationSent, recordSentEmail } from "@/lib/data/crm";
@@ -100,7 +100,53 @@ async function sendReady(to: string, message: { emailId: string; title: string; 
   return true;
 }
 
+function inviteFailure(message: string) {
+  const text = message.replace(/\s+/g, " ").trim();
+  return text.length > 180 ? `${text.slice(0, 179)}…` : text;
+}
+
+export async function sendInvitationEmail(input: { to: string; link: string }) {
+  await ensureEmailLibrary();
+  const email = await getEmailBySystemKey(INVITATION_KEY);
+  if (!email) return "The invitation email could not be sent.";
+  const siteName = readSiteName(await getSetting("site_name"));
+  const contact = await contactPropertyTokens(input.to);
+  const message = await assembledHtml(email.id, {
+    siteName,
+    ...contact,
+    name: input.to,
+    email: input.to,
+    link: input.link,
+    answers: "",
+  });
+  if (!input.to.includes("@") || !message) return "The invitation email could not be sent.";
+  if (await subscriptionBlocks(message.emailId, input.to)) return "This address is not accepting this email.";
+  const enabled = await enabledExtensionIds();
+  if (!enabled.has("notifications")) return "Turn Notifications on before an invitation can be sent.";
+  const config = await loadResendConfig();
+  if (!resendReady(config)) return "Resend is not ready to send. Open Resend and finish the sign-in, the from address, and a verified domain.";
+  if (siteContactError(await loadSiteContact())) return "Add the address, phone, and email on Site information before an invitation can be sent.";
+  try {
+    const token = await resendBearer(config);
+    const origin = process.env.APP_BASE_URL || "https://cp.smithworks.marketing";
+    const tracked = await prepareTrackedEmail({ to: input.to, subject: message.subject, html: message.html, origin });
+    const html = withUnsubscribeLink(tracked.html, `${origin.replace(/\/$/, "")}/unsubscribe/${tracked.token}`);
+    const resendId = await resendSendHtml(token, {
+      from: `${config.fromName} <${config.fromEmail}>`,
+      to: input.to,
+      subject: message.subject,
+      html,
+    });
+    await recordSentEmail({ contactId: tracked.contactId, token: tracked.token, subject: message.subject });
+    await recordEmailSend({ emailId: message.emailId, title: message.title, subject: message.subject, to: input.to, resendId, token: tracked.token });
+  } catch (error) {
+    return inviteFailure(error instanceof Error ? error.message : "The invitation email could not be sent.");
+  }
+  return "";
+}
+
 export async function sendPasswordResetEmail(input: { to: string; name: string; link: string }) {
+  await ensureEmailLibrary();
   const email = await getEmailBySystemKey(PASSWORD_RESET_KEY);
   if (!email) return false;
   const siteName = readSiteName(await getSetting("site_name"));

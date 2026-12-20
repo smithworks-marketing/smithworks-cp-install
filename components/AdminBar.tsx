@@ -70,7 +70,7 @@ export async function AdminBar() {
                             <Link href={item.href}>Pages</Link>
                             <ul>
                               <li><Link href="/admin/pages/new">New Page</Link></li>
-                              {pages.map((page) => <li key={page.id}><Link href={`/admin/pages/${page.id}`} title={page.title}>{page.title}</Link></li>)}
+                              {pages.map((page) => <li key={page.id}><Link href={`/admin/pages/${page.id}`}>{page.title}</Link></li>)}
                               <li><Link href="/admin/pages">View all</Link></li>
                             </ul>
                           </li>
@@ -82,7 +82,7 @@ export async function AdminBar() {
                             <Link href={item.href}>Emails</Link>
                             <ul>
                               <li><Link href="/admin/emails#new">New Email</Link></li>
-                              {emails.map((email) => <li key={email.id}><Link href={`/admin/emails/${email.id}`} title={email.title}>{email.title}</Link></li>)}
+                              {emails.map((email) => <li key={email.id}><Link href={`/admin/emails/${email.id}`}>{email.title}</Link></li>)}
                               <li><Link href="/admin/emails">View all</Link></li>
                             </ul>
                           </li>

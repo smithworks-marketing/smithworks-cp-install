@@ -1,8 +1,8 @@
 import type { DirectoryPerson } from "../../people-directory";
 import { verifyPassword } from "../../password";
-import { query } from "../db";
+import { getPool, query } from "../db";
 import { createId, createToken, nowIso, sha256 } from "../ids";
-import { ASSIGNABLE_ROLES, COMPANY_PRESETS, INSTALL_PRESETS, PRESETS, SEPARATE_CAPABILITIES, STAFF_PRESETS, allCapabilities, expandPreset, highestRoleKey, isStaffCapability, roleCapabilities, roleLabel, roleRank } from "../permissions";
+import { ASSIGNABLE_ROLES, COMPANY_PRESETS, INSTALL_PRESETS, PRESETS, SEPARATE_CAPABILITIES, STAFF_PRESETS, allCapabilities, expandPreset, highestRoleKey, isStaffCapability, readInvitationRole, roleCapabilities, roleLabel, roleRank } from "../permissions";
 
 import { OperationError, requireCompany } from "./shared";
 import { recordAudit } from "./audit";
@@ -124,8 +124,8 @@ export async function listPersonDirectory(companyIds: string[] | null) {
       `SELECT go.company_id, ag.id, ag.name, ag.group_key, ag.role_key
        FROM group_organizations go JOIN access_groups ag ON ag.id = go.group_id`,
     ),
-    query<Array<{ id: string; company_id: string; email: string; expires_at: string; used_at: string | null; created_at: string; company_name: string | null }>>(
-      `SELECT i.id, i.company_id, i.email, i.expires_at, i.used_at, i.created_at, c.name AS company_name
+    query<Array<{ id: string; company_id: string; email: string; presets_json: string; expires_at: string; used_at: string | null; created_at: string; company_name: string | null }>>(
+      `SELECT i.id, i.company_id, i.email, i.presets_json, i.expires_at, i.used_at, i.created_at, c.name AS company_name
        FROM invitations i LEFT JOIN companies c ON c.id = i.company_id`,
     ),
     listGroups(),
@@ -222,6 +222,7 @@ export async function listPersonDirectory(companyIds: string[] | null) {
     const collected = collectGroups("", assigned);
     const account = peopleByEmail.get(email);
     const newest = [...visible].sort((a, b) => b.created_at.localeCompare(a.created_at))[0];
+    const roleKey = highestRoleKey([collected.roleKey, readInvitationRole(newest.presets_json)]);
     rows.push({
       id: newest.id,
       kind: "invite",
@@ -232,8 +233,8 @@ export async function listPersonDirectory(companyIds: string[] | null) {
       organizationNames: [...organizations.values()].sort((a, b) => a.localeCompare(b, "en", { sensitivity: "base" })),
       groupIds: collected.ids,
       groupNames: collected.names,
-      roleKey: collected.roleKey,
-      roleName: collected.roleName,
+      roleKey,
+      roleName: roleLabel(roleKey) || collected.roleName,
       inviteStatus: visible.some((row) => row.expires_at >= now) ? "pending" : "expired",
       createdAt: newest.created_at,
     });
@@ -262,6 +263,42 @@ export async function deactivatePerson(personId: string, actorId?: string) {
 export async function restorePerson(personId: string, actorId?: string) {
   await query("UPDATE people SET status = 'active', updated_at = ? WHERE id = ?", [nowIso(), personId]);
   await recordAudit({ actorId, action: "person.restore", targetType: "person", targetId: personId, result: "ok" });
+}
+
+export async function deleteDeactivatedPerson(personId: string, actorId?: string) {
+  if (actorId && actorId === personId) throw new OperationError("You cannot delete your own account.");
+  const person = await findPersonById(personId);
+  if (!person || person.status !== "deactivated") throw new OperationError("Deactivate the account before it can be deleted.");
+  const connection = await getPool().getConnection();
+  try {
+    await connection.beginTransaction();
+    const run = (sql: string, params: unknown[] = [personId]) => connection.query(sql, params);
+    await run("DELETE FROM password_resets WHERE person_id = ?");
+    await run("DELETE FROM grants WHERE person_id = ?");
+    await run("DELETE FROM group_members WHERE person_id = ?");
+    await run("DELETE FROM memberships WHERE person_id = ?");
+    await run("DELETE FROM page_favorites WHERE person_id = ?");
+    await run("DELETE FROM announcement_dismissals WHERE person_id = ?");
+    await run("DELETE FROM announcement_reads WHERE person_id = ?");
+    await run("DELETE FROM update_dismissals WHERE person_id = ?");
+    await run("DELETE FROM doc_links WHERE person_id = ?");
+    await run("DELETE FROM author_scopes WHERE person_id = ?");
+    await run("DELETE FROM contact_grants WHERE person_id = ?");
+    await run("UPDATE pages SET author_id = NULL WHERE author_id = ?");
+    await run("UPDATE contacts SET owner_id = '' WHERE owner_id = ?");
+    await run("UPDATE forms SET contact_owner_id = '' WHERE contact_owner_id = ?");
+    await run("UPDATE api_keys SET person_id = NULL, revoked_at = ? WHERE person_id = ?", [nowIso(), personId]);
+    await run("DELETE FROM settings WHERE setting_key = ?", [`keys_hide_expired:${personId}`]);
+    const [result] = await connection.query("DELETE FROM people WHERE id = ? AND status = 'deactivated'", [personId]);
+    if ((result as { affectedRows?: number }).affectedRows !== 1) throw new OperationError("Deactivate the account before it can be deleted.");
+    await connection.commit();
+  } catch (error) {
+    await connection.rollback();
+    throw error;
+  } finally {
+    connection.release();
+  }
+  await recordAudit({ actorId, action: "person.delete", targetType: "person", targetId: personId, result: "ok" });
 }
 
 export async function personById(id: string) {

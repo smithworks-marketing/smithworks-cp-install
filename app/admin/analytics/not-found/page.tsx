@@ -1,19 +1,29 @@
 import { FieldHelp } from "@/components/FieldHelp";
 import { HeadingHelp } from "@/components/HeadingHelp";
+import { InstanceStudio } from "@/components/InstanceStudio";
 import { MissedPaths } from "@/components/MissedPaths";
 import { NotFoundTabs } from "@/components/NotFoundTabs";
 import { PageEditor } from "@/components/PageEditor";
-import { RichTextModuleEditor } from "@/components/RichTextModuleEditor";
+import { publicFormSections } from "@/components/PublicForm";
 import { addMissedAliasAction } from "@/app/admin/analytics/not-found/actions";
 import { saveNotFoundAction } from "@/app/admin/appearance/actions";
 import { aliasPageChoices } from "@/lib/alias-list";
+import { SAMPLE_AUTHOR } from "@/lib/author-render";
 import { cardsContent } from "@/lib/cards-module";
-import { activeTheme, getSetting, listAliasPages, listFileFolders, listFontFiles, listLibraryFiles, listOpenMisses } from "@/lib/data/operations";
+import { publishedListingPages } from "@/lib/listing-catalog";
+import { activeTheme, getSetting, listAliasPages, listFileFolders, listFontFiles, listForms, listInstallPages, listLibraryFiles, listOpenMisses, listProperties } from "@/lib/data/operations";
+import { listContentKinds } from "@/lib/data/content-kinds";
+import { listModuleDefaults } from "@/lib/data/templates";
+import { removedModuleIds } from "@/lib/extension-state";
+import { fieldUsesProperty, pageAddress } from "@/lib/form-fields";
 import { formModuleContent } from "@/lib/form-module";
 import { heroContent } from "@/lib/hero";
 import { blankMedia } from "@/lib/media-module";
+import { presentSettings } from "@/lib/page-instances";
+import { offeredContentModules } from "@/lib/removal";
+import { loadSearchStudio } from "@/lib/search-panel";
 import { formatSiteTime } from "@/lib/site-time";
-import { parseNotFound } from "@/lib/system-pages";
+import { notFoundPage } from "@/lib/system-pages";
 import { publicBootstrapCss, themePublicCss } from "@/lib/theme-css";
 import { DEFAULT_THEME_KEY, themeFieldIndex, themeValue } from "@/lib/theme-fields";
 import { themeFontPresentation } from "@/lib/theme-fonts";
@@ -67,7 +77,7 @@ async function ErrorsReport() {
 }
 
 async function ConfigurePage({ canDelete }: { canDelete: boolean }) {
-  const stored = parseNotFound(await getSetting("not_found_page"));
+  const stored = notFoundPage(await getSetting("not_found_page"));
   const files = (await listLibraryFiles()).filter((file) => String(file.mime).startsWith("image/"));
   const folders = await listFileFolders();
   const libraryFiles = files.map((file) => ({ id: String(file.id), name: String(file.name), folderId: String(file.folder_id || ""), bytes: Number(file.bytes) }));
@@ -96,38 +106,82 @@ async function ConfigurePage({ canDelete }: { canDelete: boolean }) {
   const baseFont = themeIndex.get("base_font_size");
   const baseFontSize = Number.parseInt(baseFont ? themeValue(baseFont, themeStored) : "16", 10);
   const defaultFontSize = Number.isInteger(baseFontSize) && baseFontSize > 0 ? baseFontSize : 16;
-  const layouts = readModuleDefinition(themeKey, "rich-text");
+  const forms = await listForms();
+  const propertyCatalog = forms.length ? await listProperties() : [];
+  const previewSections = (raw: string) => publicFormSections(raw).map((section) => ({
+    ...section,
+    fields: section.fields.map((field) => fieldUsesProperty(field, propertyCatalog)),
+  }));
+  const kinds = await listContentKinds();
+  const pages = (await listInstallPages({ all: true })).map((item) => ({
+    id: String(item.id),
+    title: String(item.title),
+    address: pageAddress(item),
+    status: String(item.status),
+  }));
+  const layouts = {
+    hero: readModuleDefinition(themeKey, "hero"),
+    cards: readModuleDefinition(themeKey, "cards"),
+    "rich-text": readModuleDefinition(themeKey, "rich-text"),
+    form: readModuleDefinition(themeKey, "form"),
+    media: readModuleDefinition(themeKey, "media"),
+    listing: { defaultLayout: "list", layouts: [] },
+    author: readModuleDefinition(themeKey, "author"),
+    headlines: readModuleDefinition(themeKey, "headlines"),
+    recipe: readModuleDefinition(themeKey, "recipe"),
+    search: readModuleDefinition(themeKey, "search"),
+  };
   return (
     <PageEditor
       lead={null}
       submitAction={saveNotFoundAction}
       submitLabel="Save page"
-      modules={[{
-        id: "rich-text",
-        label: "Rich text",
-        fields: (
-          <RichTextModuleEditor
-            content={stored.richText}
-            layouts={layouts}
-            files={libraryFiles}
-            folders={libraryFolders}
-            canDelete={canDelete}
-            swatches={swatches}
-            defaultFontSize={defaultFontSize}
-            themeVars={themeVars}
-          />
-        ),
-      }]}
+      modules={[]}
+      removedModules={[...(await removedModuleIds())]}
+      studio={
+        <InstanceStudio
+          modules={await offeredContentModules()}
+          document={stored.document}
+          defaults={await listModuleDefaults()}
+          templateInstances={[]}
+          kind="page"
+          showReset={false}
+          libraryFiles={libraryFiles}
+          libraryFolders={libraryFolders}
+          canDelete={canDelete}
+          swatches={swatches}
+          defaultFontSize={defaultFontSize}
+          themeVars={themeVars}
+          layouts={layouts}
+          forms={forms.map((form) => ({ id: String(form.id), title: String(form.title) }))}
+          pages={pages}
+          contentKinds={kinds.map((kind) => ({ key: kind.kind_key, title: kind.title }))}
+        />
+      }
       themeVars={themeVars}
       bootstrapCss={publicBootstrapCss()}
       fontCss={fonts.fontCss}
       themeCss={themePublicCss(themeKey)}
-      formTitles={{}}
-      heroHtml=""
-      heroLayouts={{ defaultLayout: "", layouts: [] }}
+      formSections={Object.fromEntries(forms.map((form) => [String(form.id), previewSections(String(form.fields_json))]))}
+      formTitles={Object.fromEntries(forms.map((form) => [String(form.id), String(form.title)]))}
+      heroHtml={readModuleFile(themeKey, "hero", "html")}
+      heroLayouts={layouts.hero}
+      mediaHtml={readModuleFile(themeKey, "media", "html")}
+      mediaLayouts={layouts.media}
+      cardsHtml={readModuleFile(themeKey, "cards", "html")}
+      cardsLayouts={layouts.cards}
       richTextHtml={readModuleFile(themeKey, "rich-text", "html")}
-      richTextLayouts={layouts}
-      richTextOnly
+      richTextLayouts={layouts["rich-text"]}
+      listingHtml={readModuleFile(themeKey, "listing", "html")}
+      listingPages={await publishedListingPages()}
+      authorHtml={readModuleFile(themeKey, "author", "html")}
+      authorLayouts={layouts.author}
+      authorProfile={SAMPLE_AUTHOR}
+      headlinesHtml={readModuleFile(themeKey, "headlines", "html")}
+      headlinesLayouts={layouts.headlines}
+      recipeHtml={readModuleFile(themeKey, "recipe", "html")}
+      recipeLayouts={layouts.recipe}
+      searchStudio={await loadSearchStudio()}
       initialPreview={{
         hero: heroContent({}),
         media: blankMedia(),
@@ -137,7 +191,13 @@ async function ConfigurePage({ canDelete }: { canDelete: boolean }) {
         form: formModuleContent({}),
         formTitle: "",
         formSections: [],
-        richText: stored.richText,
+        blocks: stored.document.instances.map((instance) => ({
+          id: instance.machineName,
+          module: instance.module,
+          settings: presentSettings(instance),
+          formTitle: "",
+          formSections: [],
+        })),
       }}
       meta={
         <>

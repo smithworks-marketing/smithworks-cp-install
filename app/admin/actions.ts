@@ -9,7 +9,11 @@ import { assertExtensionEnabled } from "@/lib/extension-state";
 import { closeAccessRequest } from "@/lib/login-access";
 import { authorScope, pageMatchesAuthor } from "@/lib/author-scope";
 import { AUTHOR_HANDED_MESSAGE, AUTHOR_TYPE_MESSAGE, HOMEPAGE_STAFF_MESSAGE, redirectUnlessAuthoredPage } from "@/lib/page-author";
+import { defaultInvitationRole, invitationRoleChoices } from "@/lib/data/permissions";
 import { requireStaff } from "@/lib/session";
+import { sendInvitationEmail, sendPasswordResetEmail } from "@/lib/data/email-delivery";
+import { inviteUrl, resetUrl } from "@/lib/invite-link";
+import { sendMail } from "@/lib/mail";
 import { cleanHtml } from "@/lib/html";
 import { templateFromForm } from "@/lib/page-template";
 import { bodyClassTokens, readPageDocument } from "@/lib/page-instances";
@@ -40,16 +44,24 @@ import {
   unblockApiKeyPerson,
   createCompany,
   createInvitation,
+  highestRoleRank,
+  deletePendingInvitation,
+  unusedInvitationRecord,
+  invitationLink,
+  invitationRecord,
   clonePage,
   createPage,
   knownKindKey,
   deactivatePerson,
+  deleteDeactivatedPerson,
+  manageableCompanies,
   publishPage,
   schedulePage,
   personById,
   personInSystemGroup,
   purgePage,
   removeAlias,
+  removePageAliases,
   restoreCompany,
   updateCompany,
   restorePage,
@@ -70,6 +82,7 @@ import {
   restorePageVersion,
   themeByKey,
   createPasswordReset,
+  openPasswordReset,
   restorePerson,
   createGroup,
   addGroupMember,
@@ -338,7 +351,13 @@ export async function clonePageFormAction(form: FormData) {
   if (!caps.has("pages.draft") && !caps.has("pages.publish")) throw new Error("You cannot clone a page.");
   const sourceId = text(form, "id");
   await redirectUnlessAuthoredPage(person.id, sourceId);
-  const id = await clonePage(sourceId, person.id, person.name);
+  let id = "";
+  try {
+    id = await clonePage(sourceId, person.id, person.name);
+  } catch (error) {
+    if (error instanceof OperationError) redirect(`/admin/pages/${sourceId}?error=${encodeURIComponent(error.message)}`);
+    throw error;
+  }
   redirect(`/admin/pages/${id}`);
 }
 
@@ -445,6 +464,25 @@ export async function purgePageFormAction(form: FormData) {
   await runPageAction(form, "purge");
 }
 
+export async function clearPageAliasesFormAction(form: FormData) {
+  const { person, caps } = await requireStaff();
+  if (!caps.has("records.purge")) throw new Error("You cannot purge records.");
+  const id = text(form, "id");
+  await redirectUnlessAuthoredPage(person.id, id);
+  await removePageAliases(id);
+  try {
+    await purgePage(id, person.id);
+  } catch (error) {
+    if (error instanceof OperationError) {
+      const back = text(form, "returnTo");
+      const target = back.startsWith("/") && !back.startsWith("//") && !back.includes("?") ? back : `/admin/pages/${id}`;
+      redirect(`${target}?error=${encodeURIComponent(error.message)}`);
+    }
+    throw error;
+  }
+  redirect("/admin/pages");
+}
+
 export async function createCompanyAction(form: FormData) {
   const { person, caps } = await requireStaff();
   if (!caps.has("operators.manage")) throw new Error("You cannot create an organization.");
@@ -493,8 +531,80 @@ export async function inviteAction(form: FormData) {
   if (!caps.has("people.manage") && !caps.has("operators.manage")) throw new Error("You cannot invite people.");
   const email = text(form, "email");
   if (!email.includes("@")) redirect(peopleReturn(form, { error: "Email is required" }));
-  const result = await createInvitation(text(form, "companyId"), email, [], person.id);
-  redirect(peopleReturn(form, { invited: result.token }));
+  const rank = await highestRoleRank(person.id);
+  const allowed = invitationRoleChoices(rank);
+  const requested = text(form, "role");
+  const role = allowed.includes(requested as (typeof allowed)[number]) ? requested : defaultInvitationRole(rank);
+  const result = await createInvitation(text(form, "companyId"), email, [], person.id, role === "authenticated" ? "" : role);
+  const failure = await invitationFailure(email.toLowerCase(), inviteUrl(result.token));
+  if (failure) redirect(peopleReturn(form, { error: failure }));
+  redirect(peopleReturn(form, { sent: "1" }));
+}
+
+async function invitationFailure(to: string, link: string) {
+  try {
+    const failure = await sendInvitationEmail({ to, link });
+    return failure ? `${failure} The invitation is saved. Copy the invite link and send it yourself.` : "";
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "The invitation email could not be sent.";
+    return `${message} The invitation is saved. Copy the invite link and send it yourself.`;
+  }
+}
+
+async function pendingInviteGate(id: string) {
+  const { person, caps } = await requireStaff();
+  if (!caps.has("people.manage") && !caps.has("operators.manage")) throw new Error("You cannot invite people.");
+  const invite = await invitationRecord(id);
+  if (!caps.has("operators.manage") && !caps.has("install.settings")) {
+    const companies = await manageableCompanies(person.id);
+    if (!companies.some((company) => company.id === invite.companyId)) throw new Error("You cannot invite people.");
+  }
+  return person;
+}
+
+export async function inviteLinkAction(id: string) {
+  if (!/^[A-Za-z0-9-]{1,64}$/.test(id)) throw new Error("That invitation is not pending.");
+  await pendingInviteGate(id);
+  const invite = await invitationLink(id);
+  return invite.url;
+}
+
+async function unusedInviteGate(id: string) {
+  const { person, caps } = await requireStaff();
+  if (!caps.has("people.manage") && !caps.has("operators.manage")) throw new Error("You cannot invite people.");
+  const invite = await unusedInvitationRecord(id);
+  if (!caps.has("operators.manage") && !caps.has("install.settings")) {
+    const companies = await manageableCompanies(person.id);
+    if (!companies.some((company) => company.id === invite.companyId)) throw new Error("You cannot invite people.");
+  }
+  return person;
+}
+
+export async function deleteInviteAction(form: FormData) {
+  const id = text(form, "id");
+  try {
+    const person = await unusedInviteGate(id);
+    await deletePendingInvitation(id, person.id);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "That invitation cannot be deleted.";
+    redirect(peopleReturn(form, { error: message }));
+  }
+  redirect(peopleReturn(form));
+}
+
+export async function resendInviteAction(form: FormData) {
+  const id = text(form, "id");
+  try {
+    await pendingInviteGate(id);
+    const invite = await invitationLink(id);
+    const failure = await invitationFailure(invite.email, invite.url);
+    if (failure) redirect(peopleReturn(form, { error: failure }));
+  } catch (error) {
+    if (typeof error === "object" && error && "digest" in error && String((error as { digest: string }).digest).startsWith("NEXT_REDIRECT")) throw error;
+    const message = error instanceof Error ? error.message : "That invitation is not pending.";
+    redirect(peopleReturn(form, { error: message }));
+  }
+  redirect(peopleReturn(form, { sent: "1" }));
 }
 
 export async function deactivateAction(form: FormData) {
@@ -825,17 +935,67 @@ export async function closeAccessRequestAction(form: FormData) {
   redirect(peopleReturn(form));
 }
 
-export async function resetLinkAction(form: FormData) {
+async function resetGate(id: string) {
+  if (!/^[A-Za-z0-9-]{1,64}$/.test(id)) throw new Error("That person cannot reset a password.");
   const { person, caps } = await requireStaff();
   if (!caps.has("people.manage") && !caps.has("operators.manage")) throw new Error("You cannot reset a password.");
-  const created = await createPasswordReset(text(form, "id"), person.id);
-  redirect(peopleReturn(form, { reset: created.token }));
+  return person;
+}
+
+function resetToken(link: string) {
+  try {
+    const match = new URL(link, "https://cp.smithworks.marketing").pathname.match(/^\/reset\/([a-f0-9]{48})$/);
+    return match?.[1] || "";
+  } catch {
+    return "";
+  }
+}
+
+export async function passwordResetLinkAction(id: string) {
+  try {
+    const person = await resetGate(id);
+    const created = await createPasswordReset(id, person.id);
+    return { url: resetUrl(created.token) };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : "That person cannot reset a password." };
+  }
+}
+
+export async function sendPasswordResetAction(id: string, link: string) {
+  try {
+    await resetGate(id);
+    const token = resetToken(link);
+    const account = await openPasswordReset(id, token);
+    const url = resetUrl(token);
+    const sent = await sendPasswordResetEmail({ to: account.email, name: account.name || "", link: url });
+    if (sent) return "";
+    const mailed = await sendMail({
+      to: account.email,
+      subject: "Reset your Smithworks password",
+      text: `Set a new password for your account:\n\n${url}\n\nThis link works for one hour. If you did not ask for it, you can ignore this email.`,
+    });
+    return mailed ? "" : "The password reset email could not be sent. Copy the link and send it yourself.";
+  } catch (error) {
+    return error instanceof Error ? error.message : "The password reset email could not be sent.";
+  }
 }
 
 export async function restorePersonAction(form: FormData) {
   const { person, caps } = await requireStaff();
   if (!caps.has("people.manage") && !caps.has("operators.manage")) throw new Error("You cannot restore a person.");
   await restorePerson(text(form, "id"), person.id);
+  redirect(peopleReturn(form));
+}
+
+export async function deletePersonAction(form: FormData) {
+  const { person, caps } = await requireStaff();
+  if (!caps.has("people.manage") && !caps.has("operators.manage")) throw new Error("You cannot delete a person.");
+  try {
+    await deleteDeactivatedPerson(text(form, "id"), person.id);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "Deactivate the account before it can be deleted.";
+    redirect(peopleReturn(form, { error: message }));
+  }
   redirect(peopleReturn(form));
 }
 

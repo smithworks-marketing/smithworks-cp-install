@@ -41,8 +41,59 @@ export class AiRequestError extends Error {
   }
 }
 
+const MODEL_LISTS: Record<AiProviderId, string> = {
+  grok: "https://api.x.ai/v1/models",
+  openai: "https://api.openai.com/v1/models",
+  anthropic: "https://api.anthropic.com/v1/models",
+};
+
+const SKIPPED_MODEL = /imagine|image|video|embed|whisper|transcribe|\btts\b|dall-e|moderation|realtime|audio|speech/i;
+
 export function aiProvider(id: string) {
   return AI_PROVIDERS.find((item) => item.id === id) || null;
+}
+
+export function readModelIds(raw: string) {
+  try {
+    const parsed = JSON.parse(raw) as { data?: unknown };
+    if (!Array.isArray(parsed.data)) return [];
+    const ids: string[] = [];
+    for (const item of parsed.data) {
+      const id = item && typeof item === "object" ? String((item as { id?: unknown }).id || "").trim() : "";
+      if (MODEL.test(id) && !SKIPPED_MODEL.test(id) && !ids.includes(id)) ids.push(id);
+    }
+    return ids;
+  } catch {
+    return [];
+  }
+}
+
+export async function listProviderModels(providerId: string, key: string) {
+  const provider = aiProvider(providerId);
+  if (!provider || !key) return [];
+  const ids: string[] = [];
+  let after = "";
+  for (let page = 0; page < 5; page += 1) {
+    const url = new URL(MODEL_LISTS[provider.id]);
+    if (after) url.searchParams.set("after_id", after);
+    try {
+      const response = await fetch(url, {
+        headers: provider.style === "anthropic"
+          ? { "x-api-key": key, "anthropic-version": "2023-06-01" }
+          : { authorization: `Bearer ${key}` },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!response.ok) return ids;
+      const raw = await response.text();
+      for (const id of readModelIds(raw)) if (!ids.includes(id)) ids.push(id);
+      const parsed = JSON.parse(raw) as { has_more?: unknown; last_id?: unknown };
+      if (parsed.has_more !== true || typeof parsed.last_id !== "string" || !parsed.last_id) return ids;
+      after = parsed.last_id;
+    } catch {
+      return ids;
+    }
+  }
+  return ids;
 }
 
 export function readAiKeys(raw: string | null) {
@@ -72,6 +123,12 @@ export function nextAiKey(current: string, entered: string) {
   return text;
 }
 
+export function grokReasoningModel(model: string) {
+  if (/non-reasoning/.test(model)) return false;
+  if (/^grok-4\.(3|5|6|7)(?:-|$)/.test(model)) return true;
+  return /^grok-4\.20-/.test(model) && /reasoning|multi-agent/.test(model);
+}
+
 export function prepareAiCall(providerId: string, model: string, input: string, key: string): AiCall {
   const provider = aiProvider(providerId);
   if (!provider) throw new AiRequestError("That provider is not connected.");
@@ -85,10 +142,12 @@ export function prepareAiCall(providerId: string, model: string, input: string, 
       body: { model, max_tokens: 4096, messages: [{ role: "user", content: input }] },
     };
   }
+  const body: Record<string, unknown> = { model, messages: [{ role: "user", content: input }] };
+  if (provider.id === "grok" && grokReasoningModel(model)) body.reasoning_effort = "low";
   return {
     url: provider.url,
     headers: { "content-type": "application/json", authorization: `Bearer ${key}` },
-    body: { model, messages: [{ role: "user", content: input }] },
+    body,
   };
 }
 
@@ -151,7 +210,7 @@ async function sendAiCall(call: AiCall) {
     method: "POST",
     headers: call.headers,
     body: JSON.stringify(call.body),
-    signal: AbortSignal.timeout(30000),
+    signal: AbortSignal.timeout(90000),
   });
   return { ok: response.ok, text: await response.text() };
 }

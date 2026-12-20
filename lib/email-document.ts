@@ -31,6 +31,7 @@ export type EmailInstance = {
 };
 
 export const PASSWORD_RESET_KEY = "password-reset";
+export const INVITATION_KEY = "invitation";
 export const PASSWORD_RESET_SUBJECT = "Reset your Smithworks password";
 
 const SAMPLE_TOKENS: Record<string, string> = {

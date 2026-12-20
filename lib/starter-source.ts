@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ensureCustomDirectories } from "@/lib/custom-directories";
+import { ensureCustomDirectories } from "@/lib/custom-site";
 import { OperationError } from "@/lib/data/operations";
 import { clearCopiedSignIns } from "@/lib/setup";
 import { applyPendingRestore, stageBackupUpload } from "@/lib/setup-restore";

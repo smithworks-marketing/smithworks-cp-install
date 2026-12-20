@@ -19,8 +19,8 @@
       "kind": "ul",
       "items": [
         "Where: Account, for a signed-in person. That sends the Password reset email. It is a Confirmation under Content, then Emails. Resend sends the HTML email when Resend is ready. Until then, Account sends the same words as plain text. Where: the public sign-in page, when Forgot username or password is on. The visitor enters the email on the account. The page says the request is waiting for a staff member, whether or not that email is on an account. An open request for a real account is listed on User Accounts.",
-        "Where: People, then User Accounts. On that person's row, button: Reset link. Close removes the waiting request.",
-        "Share the one-time path /reset/ and the token. It expires after one hour. Saving the new password signs out that person's older sessions.",
+        "Where: People, then User Accounts. On an active person's row, button: Reset password. That opens a window with the link, Copy link, and Send password reset. Send password reset emails that link. Copy link is there when the email cannot be sent. Close removes a waiting request from the sign-in page. The window does not leave the link on the page.",
+        "The link expires after one hour. Saving the new password signs out that person's older sessions.",
         "Button: Save password. Then they use Sign in."
       ]
     }

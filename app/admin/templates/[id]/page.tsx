@@ -3,7 +3,7 @@ import { saveTemplateAction } from "@/app/admin/templates/actions";
 import { InstanceStudio } from "@/components/InstanceStudio";
 import { PageEditor } from "@/components/PageEditor";
 import { SummaryTab } from "@/components/SummaryTab";
-import { listContentKinds } from "@/lib/data/content-kinds";
+import { listContentKinds, listKindTemplates } from "@/lib/data/content-kinds";
 import { listTagNames } from "@/lib/data/operations";
 import { getTemplate, listModuleDefaults } from "@/lib/data/templates";
 import { requireStaff } from "@/lib/session";
@@ -15,6 +15,7 @@ import { readModuleFile } from "@/lib/theme-files";
 import { removedModuleIds } from "@/lib/extension-state";
 import { offeredContentModules } from "@/lib/removal";
 import { loadSearchStudio } from "@/lib/search-panel";
+import { templateAvailability } from "@/lib/template-availability";
 
 export default async function TemplateEditorPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; saved?: string }> }) {
   const { id } = await params;
@@ -23,7 +24,8 @@ export default async function TemplateEditorPage({ params, searchParams }: { par
   if (!template) notFound();
   const kinds = await listContentKinds();
   const contentKinds = kinds.map((kind) => ({ key: kind.kind_key, title: kind.title }));
-  const intended = contentKinds.find((kind) => kind.key === template.kind_key);
+  const assigned = await listKindTemplates();
+  const available = templateAvailability(assigned.filter((item) => item.template_id === template.id).map((item) => contentKinds.find((kind) => kind.key === item.kind_key)?.title || ""));
   const { caps } = await requireStaff();
   const assets = await studioAssets();
   const listingPages = await publishedListingPages();
@@ -34,7 +36,7 @@ export default async function TemplateEditorPage({ params, searchParams }: { par
       {error ? <p className="error">{error}</p> : null}
       {saved ? <p>Saved. Pages that already use this template stay as they are until someone resets them.</p> : null}
       <PageEditor
-        lead={<><input name="id" type="hidden" value={template.id} /><label htmlFor="title">Template name</label><input id="title" name="title" defaultValue={template.title} required />{intended ? <p className="muted">Intended for {intended.title}. Any content type can use it.</p> : null}</>}
+        lead={<><input name="id" type="hidden" value={template.id} /><label htmlFor="title">Template name</label><input id="title" name="title" defaultValue={template.title} required /><p className="muted">{available}</p></>}
         modules={[]}
         summary={<SummaryTab summary={readSummary(template.summary_json)} instances={template.instances} files={assets.libraryFiles} folders={assets.libraryFolders} canDelete={caps.has("pages.draft") || caps.has("pages.publish")} forTemplate />}
         meta={<p>A template has no public address and it is not published.</p>}
@@ -64,6 +66,8 @@ export default async function TemplateEditorPage({ params, searchParams }: { par
         authorLayouts={assets.layouts.author}
         headlinesHtml={assets.html.headlines}
         headlinesLayouts={assets.layouts.headlines}
+        recipeHtml={assets.html.recipe}
+        recipeLayouts={assets.layouts.recipe}
         searchStudio={await loadSearchStudio()}
         initialPreview={{
           hero: blank.hero,

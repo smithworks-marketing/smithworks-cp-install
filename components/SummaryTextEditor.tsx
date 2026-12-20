@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { characterCount } from "@/lib/ai-meta-instructions";
 import { SUMMARY_TEXT_LIMIT, summaryTextHtml, summaryTextLength } from "@/lib/page-summary";
 
 function Icon({ children }: { children: ReactNode }) {
@@ -22,14 +23,17 @@ function placeCaret(node: HTMLElement) {
 
 export function SummaryTextEditor({ value, onChange }: { value: string; onChange: (html: string) => void }) {
   const editor = useRef<HTMLDivElement>(null);
+  const shown = useRef<string | null>(null);
   const [active, setActive] = useState({ bold: false, italic: false, underline: false });
   const left = SUMMARY_TEXT_LIMIT - summaryTextLength(value);
   const state = left <= 0 ? "over" : left <= 35 ? "low" : "ok";
   useEffect(() => {
     const node = editor.current;
-    if (!node) return;
+    if (!node || value === shown.current) return;
+    shown.current = value;
     node.innerHTML = summaryTextHtml(value) || "<p><br></p>";
-  }, []);
+    if (document.activeElement === node) placeCaret(node);
+  }, [value]);
   useEffect(() => {
     const mark = () => {
       const node = editor.current;
@@ -48,7 +52,9 @@ export function SummaryTextEditor({ value, onChange }: { value: string; onChange
     return () => document.removeEventListener("selectionchange", mark);
   }, []);
   function publish(html: string) {
-    onChange(summaryTextHtml(html));
+    const next = summaryTextHtml(html);
+    shown.current = next;
+    onChange(next);
   }
   function run(command: "bold" | "italic" | "underline") {
     editor.current?.focus();
@@ -112,7 +118,7 @@ export function SummaryTextEditor({ value, onChange }: { value: string; onChange
           publish(node.innerHTML);
         }}
       />
-      <p className="meta-count" data-state={state}>{Math.max(left, 0)} left</p>
+      <p className="meta-count" data-state={state}>{characterCount(Math.max(left, 0))}</p>
     </div>
   );
 }

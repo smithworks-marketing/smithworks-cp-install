@@ -10,8 +10,9 @@
     { "kind": "ul", "items": [
       "Where: Search. Every word has to match somewhere on the page. The words do not have to sit in the same field.",
       "Categories stack with the words. A page remains when it has every selected category. Authors opens that person's pages. Favorites lists the signed-in person's saves.",
+      "Signed-out visitors can see an author's pages stays off until it is turned on. A role that can use Search can open an author's pages. Headlines links the name only for a visitor who can open them.",
       "Browse & filter opens the same tools on a small screen. Hide filters closes them. The choice is remembered in that browser.",
-      "The Search module is placed on a template or a page. Extra-small and small screens stack it there. Wider screens can stack it or cover the page with an overlay. A Search link in a menu or a button opens the search box. Sections, subtitles, and order are set on the Search extension."
+      "The Search module is placed on a template or a page. Browse & filter covers the page from the edge at every width. It does not sit in the page, and the module does not print results. Using it opens Search. A Search link in a menu or a button opens the search box. Sections, subtitles, and order are set on the Search extension."
     ] }
   ]
 }

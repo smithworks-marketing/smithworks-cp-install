@@ -1,5 +1,15 @@
 export const RESERVED_PAGE_SLUGS = new Set(["account", "admin", "auth", "api", "author", "files", "dashboard", "guide", "invite", "login", "preview", "privacy", "reset", "search", "setup", "sign-out", "node", "theme-bootstrap", "unsubscribe"]);
 
+const HELD_PAGE_SLUG = /^new-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+export function heldPageSlug(id: string) {
+  return `new-${id}`;
+}
+
+export function isHeldPageSlug(slug: string) {
+  return HELD_PAGE_SLUG.test(slug);
+}
+
 export function slugify(value: string) {
   const slug = String(value || "")
     .normalize("NFKD")

@@ -17,19 +17,20 @@ export async function SearchModuleView() {
     record: false,
   });
   return (
-    <SearchPlace
-      breakpoints={data.config.breakpoints}
-      sections={data.sections}
-      q={data.q}
-      tags={data.tags}
-      authorId={data.authorId}
-      typeKey={data.type}
-      saved={data.saved}
-      allTags={data.allTags}
-      authors={data.authors}
-      types={data.types}
-      savedPages={data.savedPages}
-      signedIn={Boolean(data.person)}
-    />
+    <>
+      <SearchPlace
+        sections={data.sections}
+        q={data.q}
+        tags={data.tags}
+        authorId={data.authorId}
+        typeKey={data.type}
+        saved={data.saved}
+        allTags={data.allTags}
+        authors={data.authors}
+        types={data.types}
+        savedPages={data.savedPages}
+        signedIn={Boolean(data.person)}
+      />
+    </>
   );
 }

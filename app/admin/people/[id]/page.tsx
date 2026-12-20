@@ -4,7 +4,7 @@ import { HeadingHelp } from "@/components/HeadingHelp";
 import { masqueradeAction } from "@/app/admin/masquerade/actions";
 import { directPersonRole, findPersonById, highestRoleRank, listGroups, personCustomGroupIds } from "@/lib/data/operations";
 import { enabledExtensionIds } from "@/lib/extension-state";
-import { assignableRoles, roleLabel, roleRank } from "@/lib/data/permissions";
+import { accountRoleChoices, roleLabel, roleRank } from "@/lib/data/permissions";
 import { currentSession, requireStaff } from "@/lib/session";
 import { savePersonMeetingAction } from "@/app/admin/hubspot/actions";
 import { query } from "@/lib/data/db";
@@ -26,7 +26,7 @@ export default async function PersonEditPage({ params, searchParams }: { params:
     currentSession(),
   ]);
   const meeting = await query<Array<{ meeting_url: string }>>("SELECT meeting_url FROM people WHERE id = ? LIMIT 1", [account.id]);
-  const choices = assignableRoles(rank);
+  const choices = accountRoleChoices(rank);
   const custom = groups.filter((group) => !group.system_group);
   const selected = new Set(memberships);
   return (

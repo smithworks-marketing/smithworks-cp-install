@@ -1,3 +1,5 @@
+import { isHeldPageSlug } from "./page-slug";
+
 export const FORM_PROPERTIES = [
   { id: "email", label: "Email" },
   { id: "first_name", label: "First name" },
@@ -312,5 +314,6 @@ export function contactPatch(fields: FormField[], payload: Record<string, string
 export function pageAddress(page: { slug?: string | null; is_homepage?: number | string | boolean | null }) {
   if (page.is_homepage === 1 || page.is_homepage === "1" || page.is_homepage === true) return "/";
   const slug = String(page.slug || "").replace(/^\/+/, "");
+  if (isHeldPageSlug(slug)) return "";
   return slug ? `/${slug}` : "/";
 }

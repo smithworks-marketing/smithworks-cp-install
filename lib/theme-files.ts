@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import path from "node:path";
+import { siteCustomRoot } from "@/lib/custom-site";
 import { layoutId, layoutList, mergeModuleLayouts, type ModuleLayouts } from "@/lib/module-layouts";
 import { themePackageKeys } from "@/lib/theme-fields";
 
 const SAFE = /^[a-z0-9-]+$/;
-const MODULES = ["hero", "media", "rich-text", "cards", "listing", "author", "headlines", "search", "form", "header", "footer", "login", "unsubscribe"];
+const MODULES = ["hero", "media", "rich-text", "cards", "listing", "author", "headlines", "recipe", "search", "form", "header", "footer", "login", "unsubscribe"];
 
 function safe(value: string) {
   return SAFE.test(value);
@@ -138,14 +139,18 @@ function moduleJson(file: string): ModuleLayouts | null {
 export function readModuleDefinition(themeKey: string, moduleId: string): ModuleLayouts {
   const empty = { defaultLayout: "", layouts: [] };
   if (!safe(themeKey) || !safe(moduleId)) return empty;
+  const customRoot = siteCustomRoot();
   const core = moduleJson(path.join(process.cwd(), "core", "modules", moduleId, "module.json")) || empty;
   const theme = moduleJson(path.join(process.cwd(), "themes", themeKey, "modules", moduleId, "module.json"));
-  return mergeModuleLayouts(core, theme);
+  const custom = customRoot ? moduleJson(path.join(customRoot, "modules", moduleId, "module.json")) : null;
+  return mergeModuleLayouts(mergeModuleLayouts(core, theme), custom || empty);
 }
 
 export function readModuleFile(themeKey: string, moduleId: string, kind: "html" | "css" | "js") {
   if (!safe(themeKey) || !safe(moduleId)) return "";
+  const customRoot = siteCustomRoot();
   return readExisting([
+    ...(customRoot ? [path.join(customRoot, "modules", moduleId, `module.${kind}`)] : []),
     path.join(process.cwd(), "themes", themeKey, "modules", moduleId, `module.${kind}`),
     path.join(process.cwd(), "core", "modules", moduleId, `module.${kind}`),
   ]);
@@ -156,6 +161,14 @@ export const MAX_CUSTOM_CSS_BYTES = 200 * 1024;
 
 export function themeCustomCssTarget(themeKey: string) {
   if (!/^[a-z0-9-]+$/.test(themeKey) || !themePackageKeys().includes(themeKey)) return "";
+  const customRoot = siteCustomRoot();
+  if (customRoot) {
+    const file = path.join(customRoot, "themes", themeKey, "css", CUSTOM_CSS_NAME);
+    const relative = path.relative(customRoot, file);
+    if (relative !== path.join("themes", themeKey, "css", CUSTOM_CSS_NAME)) return "";
+    if (relative.startsWith("..") || path.isAbsolute(relative)) return "";
+    return file;
+  }
   const themesDir = path.join(process.cwd(), "themes");
   let root = "";
   try {
@@ -224,7 +237,9 @@ export function writeThemeCustomCss(themeKey: string, source: string) {
 
 export function readThemeStylesheet(themeKey: string, name: "theme.css" | "custom-styles.css") {
   if (!safe(themeKey)) return "";
+  const customRoot = name === "custom-styles.css" ? siteCustomRoot() : "";
   return readExisting([
+    ...(customRoot ? [path.join(customRoot, "themes", themeKey, "css", name)] : []),
     path.join(process.cwd(), "themes", themeKey, "css", name),
     path.join(process.cwd(), "core", "css", name),
   ]);

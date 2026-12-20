@@ -1,9 +1,10 @@
 import { query } from "../db";
 import { createId, createToken, nowIso, sha256 } from "../ids";
-import { ASSIGNABLE_ROLES, COMPANY_PRESETS, INSTALL_PRESETS, PRESETS, SEPARATE_CAPABILITIES, STAFF_PRESETS, allCapabilities, expandPreset, highestRoleKey, isStaffCapability, roleCapabilities, roleLabel, roleRank } from "../permissions";
+import { ASSIGNABLE_ROLES, COMPANY_PRESETS, INSTALL_PRESETS, PRESETS, SEPARATE_CAPABILITIES, STAFF_PRESETS, allCapabilities, expandPreset, highestRoleKey, isStaffCapability, readInvitationPresets, readInvitationRole, roleCapabilities, roleLabel, roleRank } from "../permissions";
 
 import { OperationError, requireCompany, GrantRow } from "./shared";
 import { recordAudit } from "./audit";
+import { inviteUrl } from "../../invite-link";
 import { addMembership, createPerson, findPersonById, setPasswordHash } from "./people";
 import { getSetting } from "./settings";
 
@@ -203,19 +204,35 @@ function expand(rows: GrantRow[]) {
   return caps;
 }
 
-export async function createInvitation(companyId: string, email: string, presets: string[], actorId?: string) {
+function invitationRecordText(presets: string[], role: string) {
+  return role ? JSON.stringify({ presets, role }) : JSON.stringify(presets);
+}
+
+async function assignInvitedRole(personId: string, role: string) {
+  if (!(ASSIGNABLE_ROLES as readonly string[]).includes(role)) return;
+  await ensureSystemGroups();
+  const group = await query<Array<{ id: string }>>("SELECT id FROM access_groups WHERE group_key = ?", [role]);
+  if (!group[0]) throw new OperationError("That role is not available.");
+  const existing = await query<Array<{ id: string }>>("SELECT id FROM group_members WHERE group_id = ? AND person_id = ?", [group[0].id, personId]);
+  if (existing[0]) return;
+  await query("INSERT INTO group_members (id, group_id, person_id) VALUES (?, ?, ?)", [createId(), group[0].id, personId]);
+}
+
+export async function createInvitation(companyId: string, email: string, presets: string[], actorId?: string, role = "") {
   requireCompany(companyId);
   if ((await getSetting("customer_area")) === "off") throw new OperationError("The customer area is off.");
   for (const preset of presets) {
     if (!COMPANY_PRESETS.includes(preset)) throw new OperationError("An invitation can assign company presets only.");
   }
+  const assigned = (ASSIGNABLE_ROLES as readonly string[]).includes(role) ? role : "";
+  if (role && role !== "authenticated" && !assigned) throw new OperationError("That role cannot be assigned.");
   const token = createToken();
   const id = createId();
   const expires = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString();
   await query(
-    `INSERT INTO invitations (id, company_id, email, token_hash, presets_json, expires_at, used_at, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, NULL, ?)`,
-    [id, companyId, email.toLowerCase(), sha256(token), JSON.stringify(presets), expires, nowIso()],
+    `INSERT INTO invitations (id, company_id, email, token_hash, share_token, presets_json, expires_at, used_at, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?)`,
+    [id, companyId, email.toLowerCase(), sha256(token), token, invitationRecordText(presets, assigned), expires, nowIso()],
   );
   await recordAudit({ actorId, companyId, action: "invitation.create", targetType: "invitation", targetId: id, result: "ok" });
   return { id, token, expires };
@@ -249,12 +266,65 @@ export async function acceptInvitation(token: string, password: string, name?: s
   const { hashPassword } = await import("../../password");
   await setPasswordHash(personId, await hashPassword(password));
   await addMembership(personId, invite.company_id);
-  for (const preset of JSON.parse(invite.presets_json) as string[]) {
+  for (const preset of readInvitationPresets(invite.presets_json)) {
     await assignGrant({ personId, companyId: invite.company_id, presetKey: preset });
   }
+  const invitedRole = readInvitationRole(invite.presets_json);
+  if (invitedRole) await assignInvitedRole(personId, invitedRole);
   await query("UPDATE invitations SET used_at = ? WHERE id = ?", [nowIso(), invite.id]);
   await recordAudit({ actorId: personId, companyId: invite.company_id, action: "invitation.accept", targetType: "invitation", targetId: invite.id, result: "ok" });
   return { personId, companyId: invite.company_id };
+}
+
+type PendingInvite = { id: string; companyId: string; email: string; shareToken: string | null };
+
+async function loadInvitation(id: string) {
+  const rows = await query<Array<{ id: string; company_id: string; email: string; share_token: string | null; expires_at: string; used_at: string | null }>>(
+    "SELECT id, company_id, email, share_token, expires_at, used_at FROM invitations WHERE id = ?",
+    [id],
+  );
+  return rows[0];
+}
+
+async function pendingInvitation(id: string): Promise<PendingInvite> {
+  const invite = await loadInvitation(id);
+  if (!invite || invite.used_at || invite.expires_at < nowIso()) throw new OperationError("That invitation is not pending.");
+  return { id: invite.id, companyId: invite.company_id, email: invite.email, shareToken: invite.share_token };
+}
+
+async function unusedInvitation(id: string): Promise<PendingInvite> {
+  const invite = await loadInvitation(id);
+  if (!invite || invite.used_at) throw new OperationError("That invitation cannot be deleted.");
+  return { id: invite.id, companyId: invite.company_id, email: invite.email, shareToken: invite.share_token };
+}
+
+async function shareTokenFor(invite: PendingInvite) {
+  if (invite.shareToken) return invite.shareToken;
+  const token = createToken();
+  await query("UPDATE invitations SET token_hash = ?, share_token = ? WHERE id = ? AND used_at IS NULL", [sha256(token), token, invite.id]);
+  return token;
+}
+
+export async function invitationRecord(id: string) {
+  const invite = await pendingInvitation(id);
+  return { companyId: invite.companyId, email: invite.email };
+}
+
+export async function invitationLink(id: string) {
+  const invite = await pendingInvitation(id);
+  const token = await shareTokenFor(invite);
+  return { companyId: invite.companyId, email: invite.email, url: inviteUrl(token) };
+}
+
+export async function unusedInvitationRecord(id: string) {
+  const invite = await unusedInvitation(id);
+  return { companyId: invite.companyId, email: invite.email };
+}
+
+export async function deletePendingInvitation(id: string, actorId?: string) {
+  const invite = await unusedInvitation(id);
+  await query("DELETE FROM invitations WHERE id = ? AND used_at IS NULL", [invite.id]);
+  await recordAudit({ actorId, companyId: invite.companyId, action: "invitation.delete", targetType: "invitation", targetId: invite.id, result: "ok" });
 }
 
 export async function listInvitations(companyId: string) {
@@ -263,6 +333,19 @@ export async function listInvitations(companyId: string) {
     "SELECT id, email, expires_at, used_at FROM invitations WHERE company_id = ? ORDER BY created_at DESC",
     [companyId],
   );
+}
+
+export async function openPasswordReset(personId: string, token: string) {
+  if (!/^[a-f0-9]{48}$/.test(token)) throw new OperationError("That reset link is not valid.");
+  const person = await findPersonById(personId);
+  if (!person || person.status !== "active") throw new OperationError("That person cannot reset a password.");
+  const rows = await query<Array<{ id: string; expires_at: string; used_at: string | null }>>(
+    "SELECT id, expires_at, used_at FROM password_resets WHERE person_id = ? AND token_hash = ?",
+    [personId, sha256(token)],
+  );
+  const reset = rows[0];
+  if (!reset || reset.used_at || reset.expires_at < nowIso()) throw new OperationError("That reset link is not valid.");
+  return person;
 }
 
 export async function createPasswordReset(personId: string, actorId?: string) {

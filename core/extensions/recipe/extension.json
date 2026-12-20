@@ -1,0 +1,10 @@
+{
+  "id": "recipe",
+  "name": "Recipe",
+  "version": "0.1.0",
+  "summary": "Recipe pages keep ingredients, instructions, and nutrition in fields a later menu can read.",
+  "required": false,
+  "dependsOn": ["pages"],
+  "routes": [],
+  "order": 118
+}

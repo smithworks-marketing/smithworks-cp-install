@@ -18,8 +18,6 @@ Deploy this repository to the host. The host runs `npm install` and `npm run bui
 
 Open the site. Choose **New site**. Enter the empty database. The site downloads the current cp-starter seed and copies its pages and files. Create the first account.
 
-Setup also creates three empty folders beside the application: `custom/modules`, `custom/themes`, and `custom/extensions`. Those folders are placeholders for this site's own files. A core update replaces the application and leaves the folders in place. The same empty folders are in this repository so the install always carries them.
-
 Later updates are offered on Status. They are not taken from this repository.
 
 ## A different seed

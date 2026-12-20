@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { NextResponse, type NextRequest } from "next/server";
 import { databaseConfigured } from "@/lib/database-config";
 import { aliasRedirect } from "@/lib/data/alias-redirect";
@@ -30,6 +32,21 @@ export async function middleware(request: NextRequest) {
   requestHeaders.set("x-pathname", request.nextUrl.pathname);
   requestHeaders.set("x-search", request.nextUrl.search);
   requestHeaders.set("Content-Security-Policy", policy);
+
+  if (request.nextUrl.pathname !== "/update-in-progress") {
+    try {
+      if (fs.existsSync(path.join(process.cwd(), "var", "core-update"))) {
+        const destination = request.nextUrl.clone();
+        destination.pathname = "/update-in-progress";
+        destination.search = "";
+        const response = NextResponse.redirect(destination);
+        response.headers.set("Content-Security-Policy", policy);
+        return response;
+      }
+    } catch {
+      // The splash is off when the flag cannot be read.
+    }
+  }
 
   let installed = false;
   try {

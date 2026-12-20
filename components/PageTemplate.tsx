@@ -15,8 +15,11 @@ import type { RichTextContent } from "@/lib/rich-text";
 import { publicFooterHtml } from "@/lib/footer-public";
 import { publicHeaderHtml } from "@/lib/header-public";
 import { publishedPagePaths } from "@/lib/page-links";
+import { authorPagesOpen } from "@/lib/author-access";
 import { authorView, type AuthorView } from "@/lib/author-render";
 import { favoriteSaved } from "@/lib/favorites";
+import { recipeFace } from "@/lib/recipe-face";
+import type { RecipeFace } from "@/lib/recipe-render";
 import type { HeadlinesFacts } from "@/lib/headlines-render";
 import { listingDate } from "@/lib/listing-render";
 import { getPersonProfile } from "@/lib/person-profile";
@@ -66,7 +69,10 @@ async function instanceMarkup(themeKey: string, instances: ModuleInstance[], vis
     pageId: favorite === "off" ? "" : visit.pageId || "",
     returnTo: visit.returnTo,
   };
-  const parts = renderInstanceParts(themeKey, instances, { paths, forms: formMap, listingItems, returnTo: visit.returnTo, sent: visit.sent, error: visit.error, listingPages: visit.listingPages || {}, author: visit.author || authorView(null), headlines });
+  const recipe: RecipeFace = instances.some((item) => item.module === "recipe")
+    ? await recipeFace(visit.pageId || "")
+    : { title: "", image: "", pageId: visit.pageId || "" };
+  const parts = renderInstanceParts(themeKey, instances, { paths, forms: formMap, listingItems, returnTo: visit.returnTo, sent: visit.sent, error: visit.error, listingPages: visit.listingPages || {}, author: visit.author || authorView(null), headlines, recipe });
   const nodes: ReactNode[] = [];
   let html = "";
   let count = 0;
@@ -204,7 +210,7 @@ export async function PageTemplate({
   const source = body?.inner || template;
   const region = contentRegion(source);
   const author = instances?.some((item) => item.module === "author" || item.module === "headlines")
-    ? authorView(authorId ? await getPersonProfile(authorId) : null, authorName)
+    ? authorView(authorId ? await getPersonProfile(authorId) : null, authorName, await authorPagesOpen(person?.id || null))
     : authorView(null);
   const moduleNode = instances
     ? await instanceMarkup(themeKey, instances, { returnTo, sent: Boolean(sent), error: error || "", listingPages, author, pageId, tags, publishedAt })

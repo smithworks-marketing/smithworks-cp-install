@@ -24,7 +24,8 @@ export default async function NotFound() {
       themeKey={theme?.theme_key || DEFAULT_THEME_KEY}
       returnTo={pathname || "/"}
       fileKey="not-found"
-      richText={stored.richText}
+      instances={stored.document.instances}
+      bodyClass={stored.document.bodyClass}
     />
   );
 }

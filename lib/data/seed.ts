@@ -86,7 +86,7 @@ export async function main() {
       const stored = notFoundForDisplay(raw);
       stored.richText.background = blankPaint();
       stored.richText.overlay = blankPaint();
-      await setSetting("not_found_page", notFoundPayload(stored.title, stored.richText));
+      await setSetting("not_found_page", notFoundPayload(stored.title, stored.document));
     }
     await setSetting("not_found_plain_background", "1");
   }

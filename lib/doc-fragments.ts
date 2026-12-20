@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { siteCustomRoot } from "@/lib/custom-site";
 
 export type DocTable = { headers: [string, string]; rows: Array<[string, string]> };
 export type DocPart = { kind: "p"; text: string } | { kind: "ul"; items: string[] } | { kind: "table"; table: DocTable };
@@ -106,6 +107,13 @@ export function loadDocFragments(root = process.cwd(), options: { themeKey?: str
   }
   readExtensionDocs(bases.packages, 6, fragments);
   readOwnedDir(bases.siteDocs, "site", 7, fragments);
+  readModuleDocs(path.join(root, "custom", "modules"), 8, fragments);
+  readExtensionDocs(path.join(root, "custom", "extensions"), 9, fragments);
+  const custom = siteCustomRoot();
+  if (custom) {
+    readModuleDocs(path.join(custom, "modules"), 10, fragments);
+    readExtensionDocs(path.join(custom, "extensions"), 11, fragments);
+  }
   return fragments;
 }
 

@@ -9,6 +9,8 @@ import { headlinesContent, type HeadlinesContent } from "@/lib/headlines-module"
 import { renderHeadlinesMarkup } from "@/lib/headlines-render";
 import { listingDate } from "@/lib/listing-render";
 import { renderAuthorMarkup, SAMPLE_AUTHOR, type AuthorView } from "@/lib/author-render";
+import { renderRecipeMarkup } from "@/lib/recipe-render";
+import { recipeContent, type RecipeContent } from "@/lib/recipe-module";
 import { cardsContent, cardsHasContent, type CardsContent } from "@/lib/cards-module";
 import { listingSelection, listingTagNames, type ListingPage } from "@/lib/content-kinds";
 import { initCardsSliders } from "@/lib/cards-slider";
@@ -39,6 +41,7 @@ export type PreviewModel = {
   richText?: RichTextContent | null;
   author?: ReturnType<typeof authorContent> | null;
   headlines?: HeadlinesContent | null;
+  recipe?: RecipeContent | null;
   blocks?: Array<{ id: string; module: ContentModule; settings: Record<string, unknown>; formTitle: string; formSections: PublicFormSection[] }>;
 };
 
@@ -71,6 +74,12 @@ export function readPreview(form: HTMLFormElement, heroFallback: HeroContent, fo
     if (text("headlinesJson")) headlines = headlinesContent(JSON.parse(text("headlinesJson")));
   } catch {
     headlines = null;
+  }
+  let recipe: RecipeContent | null = null;
+  try {
+    if (text("recipeJson")) recipe = recipeContent(JSON.parse(text("recipeJson")));
+  } catch {
+    recipe = null;
   }
   let cards = cardsContent({});
   try {
@@ -115,6 +124,7 @@ export function readPreview(form: HTMLFormElement, heroFallback: HeroContent, fo
     richText,
     author,
     headlines,
+    recipe,
     blocks,
   };
 }
@@ -168,8 +178,15 @@ function SearchPreview() {
   );
 }
 
-function BlockPreview({ block, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen }: { block: NonNullable<PreviewModel["blocks"]>[number]; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string }) {
+function RecipePreview({ settings, html, layouts }: { settings: unknown; html: string; layouts: ModuleLayouts }) {
+  const markup = html.trim() ? renderRecipeMarkup(html, settings, layouts, { title: "Recipe", image: "", pageId: "" }, true) : "";
+  if (!markup) return <section className="sw-module sw-recipe"><div className="container"><p className="sw-hero-placeholder">Recipe</p></div></section>;
+  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+}
+
+function BlockPreview({ block, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen, recipeHtml, recipeLayouts }: { block: NonNullable<PreviewModel["blocks"]>[number]; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string; recipeHtml: string; recipeLayouts: ModuleLayouts }) {
   if (block.module === "search") return <SearchPreview />;
+  if (block.module === "recipe") return <RecipePreview settings={block.settings} html={recipeHtml} layouts={recipeLayouts} />;
   if (block.module === "hero") return <HeroPreview hero={heroContent(block.settings)} html={heroHtml} layouts={heroLayouts} />;
   if (block.module === "author") return <AuthorPreview settings={block.settings} html={authorHtml} layouts={authorLayouts} profile={authorProfile} />;
   if (block.module === "headlines") return <HeadlinesPreview settings={block.settings} html={headlinesHtml} layouts={headlinesLayouts} profile={authorProfile} tags={headlineTags} when={headlineWhen} />;
@@ -273,7 +290,7 @@ function CardsPreview({ content, html, layouts }: { content: CardsContent; html:
   return <div ref={ref} dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
-function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen, richTextOnly, only }: { model: PreviewModel; selected: string; onSelect: (id: string) => void; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string; richTextOnly: boolean; only?: ContentModule }) {
+function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen, recipeHtml, recipeLayouts, richTextOnly, only }: { model: PreviewModel; selected: string; onSelect: (id: string) => void; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string; recipeHtml: string; recipeLayouts: ModuleLayouts; richTextOnly: boolean; only?: ContentModule }) {
   if (only === "hero") return <div data-preview-module="hero"><HeroPreview hero={model.hero} html={heroHtml} layouts={heroLayouts} /></div>;
   if (only === "cards") return <div data-preview-module="cards"><CardsPreview content={model.cards} html={cardsHtml} layouts={cardsLayouts} /></div>;
   if (only === "rich-text") {
@@ -284,6 +301,7 @@ function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, med
   if (only === "listing") return <ListingPreview settings={model.listing} pages={listingPages} cardsHtml={cardsHtml} cardsLayouts={cardsLayouts} listingHtml={listingHtml} machineName="Listing-1" />;
   if (only === "author") return <AuthorPreview settings={model.author || authorContent({})} html={authorHtml} layouts={authorLayouts} profile={authorProfile} />;
   if (only === "headlines") return <HeadlinesPreview settings={model.headlines || headlinesContent({})} html={headlinesHtml} layouts={headlinesLayouts} profile={authorProfile} tags={headlineTags} when={headlineWhen} />;
+  if (only === "recipe") return <RecipePreview settings={model.recipe || recipeContent({})} html={recipeHtml} layouts={recipeLayouts} />;
   if (only === "search") return <SearchPreview />;
   if (richTextOnly && model.richText) {
     return (
@@ -306,7 +324,7 @@ function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, med
       <>
         {model.blocks.map((block) => (
           <div key={block.id} data-preview-module={block.id} className={selected === block.id ? "is-editing" : ""} onClick={choose(block.id)}>
-            <BlockPreview block={block} heroHtml={heroHtml} heroLayouts={heroLayouts} mediaHtml={mediaHtml} mediaLayouts={mediaLayouts} cardsHtml={cardsHtml} cardsLayouts={cardsLayouts} richTextHtml={richTextHtml} richTextLayouts={richTextLayouts} listingHtml={listingHtml} listingPages={listingPages} authorHtml={authorHtml} authorLayouts={authorLayouts} authorProfile={authorProfile} headlinesHtml={headlinesHtml} headlinesLayouts={headlinesLayouts} headlineTags={headlineTags} headlineWhen={headlineWhen} />
+            <BlockPreview block={block} heroHtml={heroHtml} heroLayouts={heroLayouts} mediaHtml={mediaHtml} mediaLayouts={mediaLayouts} cardsHtml={cardsHtml} cardsLayouts={cardsLayouts} richTextHtml={richTextHtml} richTextLayouts={richTextLayouts} listingHtml={listingHtml} listingPages={listingPages} authorHtml={authorHtml} authorLayouts={authorLayouts} authorProfile={authorProfile} headlinesHtml={headlinesHtml} headlinesLayouts={headlinesLayouts} headlineTags={headlineTags} headlineWhen={headlineWhen} recipeHtml={recipeHtml} recipeLayouts={recipeLayouts} />
           </div>
         ))}
       </>
@@ -415,6 +433,8 @@ export function EditorPreview({
   authorProfile = SAMPLE_AUTHOR,
   headlinesHtml = "",
   headlinesLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
+  recipeHtml = "",
+  recipeLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
   headlineTags,
   headlineWhen = "",
   richTextOnly = false,
@@ -444,6 +464,8 @@ export function EditorPreview({
   authorProfile?: AuthorView;
   headlinesHtml?: string;
   headlinesLayouts?: ModuleLayouts;
+  recipeHtml?: string;
+  recipeLayouts?: ModuleLayouts;
   headlineTags?: string[];
   headlineWhen?: string;
   richTextOnly?: boolean;
@@ -480,6 +502,8 @@ export function EditorPreview({
   const authorProfileRef = useRef(authorProfile);
   const headlinesHtmlRef = useRef(headlinesHtml);
   const headlinesLayoutsRef = useRef(headlinesLayouts);
+  const recipeHtmlRef = useRef(recipeHtml);
+  const recipeLayoutsRef = useRef(recipeLayouts);
   const headlineTagsRef = useRef(headlineTags);
   const headlineWhenRef = useRef(headlineWhen);
   const richTextOnlyRef = useRef(richTextOnly);
@@ -504,6 +528,8 @@ export function EditorPreview({
   authorProfileRef.current = authorProfile;
   headlinesHtmlRef.current = headlinesHtml;
   headlinesLayoutsRef.current = headlinesLayouts;
+  recipeHtmlRef.current = recipeHtml;
+  recipeLayoutsRef.current = recipeLayouts;
   headlineTagsRef.current = headlineTags;
   headlineWhenRef.current = headlineWhen;
   richTextOnlyRef.current = richTextOnly;
@@ -529,6 +555,8 @@ export function EditorPreview({
         authorProfile={authorProfileRef.current}
         headlinesHtml={headlinesHtmlRef.current}
         headlinesLayouts={headlinesLayoutsRef.current}
+        recipeHtml={recipeHtmlRef.current}
+        recipeLayouts={recipeLayoutsRef.current}
         headlineTags={headlineTagsRef.current}
         headlineWhen={headlineWhenRef.current}
         richTextOnly={richTextOnlyRef.current}

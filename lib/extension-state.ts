@@ -126,8 +126,10 @@ export async function currentEnabledExtensionIds() {
   if (enabled.has("resend") && !removed.has("notifications")) enabled.add("notifications");
   else enabled.delete("notifications");
   if (developmentScreenOpen() && extensionById("development") && !removed.has("development")) enabled.add("development");
+  if (developmentScreenOpen() && extensionById("ai-meta-descriptions") && !removed.has("ai-meta-descriptions") && !disabled.has("ai-meta-descriptions")) enabled.add("ai-meta-descriptions");
   if (extensionById("masquerade") && !removed.has("masquerade") && !disabled.has("masquerade")) enabled.add("masquerade");
-  for (const id of ["favorites", "activity"]) {
+  for (const id of ["favorites", "activity", "recipe"]) {
+    if (developmentScreenOpen() && shippedOff(id)) continue;
     if (extensionById(id) && !removed.has(id) && !disabled.has(id)) enabled.add(id);
   }
   return enabled;

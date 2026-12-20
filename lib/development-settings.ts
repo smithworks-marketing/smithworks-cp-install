@@ -2,6 +2,7 @@ import { heldReleases } from "@/lib/development-bench";
 import { getSetting, setSetting } from "@/lib/data/operations";
 import { accessRole, extensionAccessSets, type AccessSet, type ExtensionAccessMap } from "@/lib/extension-access";
 import { extensionById } from "@/lib/extensions";
+import type { InstructionSection } from "@/lib/ai-meta-instructions";
 import { parseSearchPanel, type SearchPanelConfig } from "@/lib/search-sections";
 
 export const DEVELOPMENT_SETTINGS_KEY = "development_extension_settings";
@@ -10,6 +11,15 @@ export type DevelopmentExtensionRecord = {
   enabled: boolean;
   access: Partial<Record<AccessSet, string>>;
   search?: SearchPanelConfig;
+  meta?: {
+    provider: string;
+    model: string;
+    testedProvider: string;
+    testedModel: string;
+    testedAt: string;
+    introduction: string;
+    sections: InstructionSection[];
+  };
 };
 
 export type DevelopmentSettingsStore = Record<string, DevelopmentExtensionRecord>;
@@ -51,6 +61,7 @@ export function parseDevelopmentStore(raw: string | null): DevelopmentSettingsSt
       }
       const record: DevelopmentExtensionRecord = { enabled: row.enabled !== false, access };
       if (id === "search" && row.search) record.search = parseSearchPanel(JSON.stringify(row.search));
+      if (id === "ai-meta-descriptions" && row.meta && typeof row.meta === "object" && !Array.isArray(row.meta)) record.meta = row.meta as DevelopmentExtensionRecord["meta"];
       store[id] = record;
     }
     return store;

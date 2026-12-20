@@ -18,7 +18,7 @@
     {
       "kind": "ul",
       "items": [
-        "The layout is Default. The card shows the author's picture, the line About and the name, and the bio. The name opens the published pages by that author when the author is an account. The picture is a circle. When the account uses a public name, that name is the one shown. With no picture, the initials show.",
+        "The layout is Default. The card shows the author's picture, the line About and the name, and the bio. The name opens Search with that author selected when the author is an account and this visitor can open an author's pages. When this visitor cannot open them, the name is text. The picture is a circle. When the account uses a public name, that name is the one shown. With no picture, the initials show.",
         "A listing can turn this block on or off. The listing section is where that switch is described. This file is the only place the Author module itself is described."
       ]
     }

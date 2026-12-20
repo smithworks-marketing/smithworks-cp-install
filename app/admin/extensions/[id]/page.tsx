@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { OrganizationSendingList } from "@/app/admin/resend/organizations";
 import { ResendSetup } from "@/app/admin/resend/setup";
 import { ExtensionAccessForm } from "@/components/ExtensionAccessForm";
+import { ExtensionAiSetup } from "@/components/ExtensionAiSetup";
 import { HelpButtonForm } from "@/components/HelpButtonForm";
 import { ExtensionPower } from "@/components/ExtensionPower";
 import { ExtensionTabs } from "@/components/ExtensionTabs";
@@ -15,15 +16,17 @@ import { getSetting } from "@/lib/data/operations";
 import { blockingDependents, extensionById } from "@/lib/extensions";
 import { resendConnected, resendDnsStanding, resendGrantLabel, resendKeyHint, resendReady, resendSetupMethod, resendTestReady, resendTestStanding } from "@/lib/resend";
 import { requireStaff } from "@/lib/session";
+import { AiKeys } from "@/components/AiKeys";
+import { readAiKeys } from "@/lib/ai";
 import { SearchSettingsForm } from "@/components/SearchSettingsForm";
 import { listContentKinds } from "@/lib/data/content-kinds";
 import { readSearchSettings } from "@/lib/search-panel";
 import { siteContactReady } from "@/lib/site-info";
 import { loadSiteContact } from "@/lib/site-tokens";
 
-export default async function ExtensionPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; method?: string; focus?: string; tab?: string; saved?: string }> }) {
+export default async function ExtensionPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; method?: string; focus?: string; tab?: string; saved?: string; removed?: string }> }) {
   const { id } = await params;
-  const { error, method, focus, tab, saved } = await searchParams;
+  const { error, method, focus, tab, saved, removed } = await searchParams;
   const { person, caps } = await requireStaff();
   const extension = extensionById(id);
   if (!extension) notFound();
@@ -95,7 +98,25 @@ export default async function ExtensionPage({ params, searchParams }: { params: 
       {extension.id === "notifications" ? null : <p>{status}</p>}
       {dependsOn.length ? <p>Depends on {dependsOn.join(", ")}.</p> : null}
       {controls}
-      {on && extension.configureHref && canConfigure ? <p><Link href={extension.configureHref}>Open {extension.name}</Link></p> : null}
+      {on && extension.configureHref && canConfigure && extension.id !== "ai-meta-descriptions" ? <p><Link href={extension.configureHref}>Open {extension.name}</Link></p> : null}
+      {on && canConfigure && (extension.id === "ai-meta-descriptions") ? (
+        <>
+          {saved === "training" ? <p>Training saved.</p> : null}
+          {saved === "restored" ? <p>The starting training is back.</p> : null}
+          {error && error !== "key" && error !== "provider" ? <p className="error">{error}</p> : null}
+          <ExtensionAiSetup id={extension.id} />
+        </>
+      ) : null}
+      {on && !canConfigure && (extension.id === "ai-meta-descriptions") ? <p>You cannot change {extension.name}.</p> : null}
+      {extension.id === "ai" ? (
+        <>
+          {saved ? <p>Saved.</p> : null}
+          {removed ? <p>Removed.</p> : null}
+          {error === "key" ? <p className="error">Enter a key.</p> : null}
+          {error === "provider" ? <p className="error">That provider is not on this screen.</p> : null}
+          {on && canConfigure ? <AiKeys keys={readAiKeys(await getSetting("ai_keys"))} /> : <p>{on ? "You cannot change AI." : "Turn AI on to save a key."}</p>}
+        </>
+      ) : null}
     </>
   );
   const focusId = focus === "address" || focus === "dns" || focus === "test" || focus === "key" ? focus : "";
@@ -107,9 +128,11 @@ export default async function ExtensionPage({ params, searchParams }: { params: 
         title={extension.name}
         text={extension.id === "resend"
           ? "Resend sends email for this site. Resend Connect signs in on Resend. API Connect uses a pasted key. Access chooses who can open this screen. It starts as Admin. Staff can always open it."
-          : "Configure holds the status for this extension. Access chooses who can change the roles and who can open the settings. Staff can always do both. A role has to be selected."}
+          : extension.id === "ai"
+            ? "Configure holds the provider keys. A saved key is not shown again. Access chooses who can change the roles and who can save a key. Staff can always do both."
+            : "Configure holds the status for this extension. Access chooses who can change the roles and who can open the settings. Staff can always do both. A role has to be selected."}
       />
-      {error ? <p className="error">{error}</p> : null}
+      {error && !(extension.id === "ai" && (error === "key" || error === "provider")) ? <p className="error">{error}</p> : null}
       {held ? <p>This is the current version. This site is using the development version instead. <Link href={`/admin/development/extensions/${extension.id}`}>Edit the development version</Link>. Publishing that item makes the development settings the current version.</p> : null}
       {extension.id === "resend" && resendConfig ? (
         <>

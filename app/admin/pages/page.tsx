@@ -9,6 +9,7 @@ import { pageDeleteReasons } from "@/lib/page-delete";
 import { readTags } from "@/lib/page-tags";
 import { scheduleParts } from "@/lib/schedule";
 import { pageLinkIndex } from "@/lib/page-links";
+import { isHeldPageSlug } from "@/lib/page-slug";
 import { requireStaff } from "@/lib/session";
 
 function templateName(key: string) {
@@ -24,16 +25,16 @@ export default async function PagesList({ searchParams }: { searchParams: Promis
   const visible = found.filter((page) => pageMatchesAuthor(scope, person.id, String(page.author_id || ""), String(page.kind_key || "page")));
   const typeName = new Map(kinds.map((kind) => [kind.kind_key, kind.title]));
   const templateTitle = new Map(templates.map((template) => [template.id, template.title]));
-  const aliasText = new Map<string, string[]>();
+  const aliasText = new Map<string, Array<{ id: string; path: string }>>();
   for (const alias of aliases) {
     if (!alias.page_id) continue;
     const list = aliasText.get(alias.page_id) || [];
-    list.push(alias.path);
+    list.push({ id: String(alias.id), path: String(alias.path) });
     aliasText.set(alias.page_id, list);
   }
   const pages = visible.map((page) => {
     const homepage = Boolean(page.is_homepage);
-    const address = homepage ? "/" : `/${page.slug}`;
+    const address = homepage ? "/" : isHeldPageSlug(String(page.slug)) ? "" : `/${page.slug}`;
     return {
       id: String(page.id),
       title: String(page.title),
@@ -51,7 +52,8 @@ export default async function PagesList({ searchParams }: { searchParams: Promis
       nid: Number(page.nid || 0),
       address,
       liveHref: page.status === "published" ? address : "",
-      aliases: (aliasText.get(String(page.id)) || []).join(" "),
+      aliases: (aliasText.get(String(page.id)) || []).map((alias) => alias.path).join(" "),
+      aliasList: aliasText.get(String(page.id)) || [],
       tags: [...new Set([...readTags(page.tags_json), ...readTags(page.published_tags_json)])].join(" "),
       links: links.get(String(page.id)) || [],
       reasons: pageDeleteReasons({

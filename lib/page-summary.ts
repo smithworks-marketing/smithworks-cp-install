@@ -30,7 +30,7 @@ export type SummaryOption = {
   label: string;
 };
 
-const FIELD = /^(?:headings\.\d{1,2}|text|image|mediaFile|cards\.\d{1,2}\.(?:image|text|headings\.\d{1,2}))$/;
+const FIELD = /^(?:headings\.\d{1,2}|text|image|mediaFile|photo|cards\.\d{1,2}\.(?:image|text|headings\.\d{1,2}))$/;
 const MACHINE = /^[A-Za-z0-9][A-Za-z0-9-]{0,63}$/;
 
 const emptySlot = (): SummarySlot => ({ source: "custom", custom: "", module: "", field: "" });
@@ -61,6 +61,19 @@ export function summaryChoice(slot: SummarySlot) {
   if (slot.source === "default") return "default";
   if (slot.source === "module") return `${slot.module}|${slot.field}`;
   return "custom";
+}
+
+export function applySummaryTextChoice(summary: PageSummary, choice: string): PageSummary {
+  const text = choiceFrom(choice, true);
+  return { ...summary, text: { ...text, custom: summary.text.custom } };
+}
+
+export function applySummaryTextBody(summary: PageSummary, html: string): PageSummary {
+  return { ...summary, text: { source: "custom", custom: summaryTextHtml(html), module: "", field: "" } };
+}
+
+export function summaryTextIsMissing(summary: PageSummary, instances: SummaryInstance[], meta = "") {
+  return summaryTextLength(resolveSummary(summary, instances, meta).text) === 0;
 }
 
 export function readSummary(raw: string | null | undefined): PageSummary {
@@ -244,9 +257,13 @@ export function summaryChoices(instances: SummaryInstance[]) {
   const image: SummaryOption[] = [];
   const text: SummaryOption[] = [];
   for (const instance of instances) {
-    if (!["hero", "cards", "rich-text", "media"].includes(instance.module) || !MACHINE.test(instance.machineName)) continue;
+    if (!["hero", "cards", "rich-text", "media", "recipe"].includes(instance.module) || !MACHINE.test(instance.machineName)) continue;
     const group = instance.label.trim() || instance.machineName;
     const settings = record(instance.settings);
+    if (instance.module === "recipe") {
+      image.push(option(instance.machineName, group, "photo", "Photo"));
+      continue;
+    }
     title.push(...headings(instance.machineName, group, settings.headings, ""));
     image.push(option(instance.machineName, group, "image", "Background image"));
     text.push(option(instance.machineName, group, "text", named("Text", settings.text)));

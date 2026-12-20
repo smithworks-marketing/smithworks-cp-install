@@ -28,14 +28,14 @@ export type AuthorView = {
   nameHref?: string;
 };
 
-export function authorView(profile: PersonProfile | null, fallbackName = ""): AuthorView {
+export function authorView(profile: PersonProfile | null, fallbackName = "", link = true): AuthorView {
   const name = profile ? displayName(profile) : fallbackName.trim();
   return {
     name,
     image: profile?.imageId ? `/files/${profile.imageId}` : "",
     initials: profileInitials(name),
     bio: bioHtml(profile?.bio || ""),
-    nameHref: profile?.id ? authorPagePath(profile.id) : "",
+    nameHref: link && profile?.id ? authorPagePath(profile.id) : "",
   };
 }
 

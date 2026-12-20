@@ -1,6 +1,7 @@
 {
   "id": "people",
   "name": "People",
+  "version": "0.2.7",
   "summary": "People, invitations, and presets on a person.",
   "required": true,
   "dependsOn": [],

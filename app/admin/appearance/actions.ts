@@ -3,10 +3,10 @@
 import { redirect } from "next/navigation";
 import { recordAudit, setSetting } from "@/lib/data/operations";
 import { cleanHtml } from "@/lib/html";
-import { richTextContent } from "@/lib/rich-text";
 import { footerContent } from "@/lib/footer-module";
 import { headerContent } from "@/lib/header-module";
 import { loginContent } from "@/lib/login-module";
+import { readPageDocument } from "@/lib/page-instances";
 import { notFoundPayload } from "@/lib/system-pages";
 import { requireStaff } from "@/lib/session";
 
@@ -48,11 +48,13 @@ export async function saveNotFoundAction(form: FormData) {
   const { person, caps } = await requireStaff();
   if (!caps.has("install.settings")) throw new Error("You cannot change the 404 page.");
   const title = text(form, "title").replace(/<[^>]*>/g, "").slice(0, 255) || "Page not found";
-  let parsed: unknown = {};
-  try { parsed = JSON.parse(String(form.get("richTextJson") || "{}")); } catch { parsed = {}; }
-  const richText = richTextContent(parsed);
-  richText.text = cleanHtml(richText.text);
-  await setSetting("not_found_page", notFoundPayload(title, richText));
+  const document = readPageDocument(String(form.get("instancesJson") || ""));
+  if (!document) throw new Error("That page could not be saved.");
+  for (const instance of document.instances) {
+    if (instance.module !== "rich-text") continue;
+    instance.settings = { ...instance.settings, text: cleanHtml(String(instance.settings.text || "")) };
+  }
+  await setSetting("not_found_page", notFoundPayload(title, document));
   await setSetting("cache_generation", String(Date.now()));
   await recordAudit({ actorId: person.id, action: "notfound.save", targetType: "setting", targetId: "not_found_page", result: "ok" });
   redirect("/admin/analytics/not-found?tab=page");

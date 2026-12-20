@@ -1,6 +1,8 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { DescriptionAssist } from "@/components/DescriptionAssist";
+import { characterCount } from "@/lib/ai-meta-instructions";
 
 const LIMIT = 155;
 const NOTICE = 35;
@@ -11,11 +13,20 @@ function grow(node: HTMLTextAreaElement | null) {
   node.style.height = `${node.scrollHeight}px`;
 }
 
-export function MetaDescriptionField({ defaultValue }: { defaultValue: string }) {
+export function MetaDescriptionField({ defaultValue, pageId = "" }: { defaultValue: string; pageId?: string }) {
   const [value, setValue] = useState(defaultValue);
   const field = useRef<HTMLTextAreaElement>(null);
   const left = LIMIT - value.length;
   const state = left <= 0 ? "over" : left <= NOTICE ? "low" : "ok";
+  useEffect(() => {
+    if (!pageId) return;
+    const apply = (event: Event) => {
+      const text = (event as CustomEvent<string>).detail;
+      if (typeof text === "string") setValue(text);
+    };
+    window.addEventListener("sw-meta-description", apply);
+    return () => window.removeEventListener("sw-meta-description", apply);
+  }, [pageId]);
   useLayoutEffect(() => {
     const node = field.current;
     const parent = node?.parentElement;
@@ -27,7 +38,10 @@ export function MetaDescriptionField({ defaultValue }: { defaultValue: string })
   }, [value]);
   return (
     <>
-      <label htmlFor="meta">Meta description</label>
+      <div className="label-row">
+        <label htmlFor="meta">Meta description</label>
+        {pageId ? <DescriptionAssist pageId={pageId} field="meta" /> : null}
+      </div>
       <textarea
         ref={field}
         id="meta"
@@ -40,7 +54,7 @@ export function MetaDescriptionField({ defaultValue }: { defaultValue: string })
           grow(event.target);
         }}
       />
-      <p className="meta-count" data-state={state}>{left} left</p>
+      <p className="meta-count" data-state={state}>{characterCount(left)}</p>
     </>
   );
 }

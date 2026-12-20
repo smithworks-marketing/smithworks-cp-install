@@ -41,7 +41,7 @@ export async function saveModuleDefaultAction(form: FormData) {
   if (!caps.has("pages.draft") && !caps.has("pages.publish")) throw new Error("You cannot edit modules.");
   const module = text(form, "module");
   if (!isContentModule(module)) throw new Error("That module was not found.");
-  const field = module === "hero" ? "heroJson" : module === "cards" ? "cardsJson" : module === "rich-text" ? "richTextJson" : module === "author" ? "authorJson" : module === "headlines" ? "headlinesJson" : module === "form" ? "formJson" : module === "media" ? "mediaJson" : module === "listing" ? "listingJson" : module === "search" ? "searchJson" : "";
+  const field = module === "hero" ? "heroJson" : module === "cards" ? "cardsJson" : module === "rich-text" ? "richTextJson" : module === "author" ? "authorJson" : module === "headlines" ? "headlinesJson" : module === "recipe" ? "recipeJson" : module === "form" ? "formJson" : module === "media" ? "mediaJson" : module === "listing" ? "listingJson" : module === "search" ? "searchJson" : "";
   let settings: Record<string, unknown> = {};
   try {
     settings = JSON.parse(String(form.get(field) || "{}")) as Record<string, unknown>;

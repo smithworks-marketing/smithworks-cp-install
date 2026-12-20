@@ -15,6 +15,7 @@ import { PageVersions } from "@/components/PageVersions";
 import { activeTheme, getPage, listAllPeople, listDataTables, listFileFolders, listFontFiles, listForms, listGroups, listInstallPages, listLibraryFiles, listPageVersions, listProperties, listTagNames, scopeCompanyIds } from "@/lib/data/operations";
 import { readTags } from "@/lib/page-tags";
 import { fieldUsesProperty, pageAddress } from "@/lib/form-fields";
+import { isHeldPageSlug } from "@/lib/page-slug";
 import { scheduleParts } from "@/lib/schedule";
 import { listMenuLinks, listMenus, pageGroupIds, pageMenuLink } from "@/lib/menu";
 import { publicFormSections } from "@/components/PublicForm";
@@ -27,6 +28,7 @@ import { authorView, SAMPLE_AUTHOR } from "@/lib/author-render";
 import { publishedListingPages } from "@/lib/listing-catalog";
 import { getPersonProfile } from "@/lib/person-profile";
 import { readSummary } from "@/lib/page-summary";
+import { canUseMetaDescriptions, metaAssistReady } from "@/lib/ai-meta";
 import { readPageDocument, type ContentModule } from "@/lib/page-instances";
 import { loadSearchStudio } from "@/lib/search-panel";
 import { blankTemplate, pageRichText, readTemplate } from "@/lib/page-template";
@@ -62,6 +64,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
   }
   const { caps } = editor;
   const canDelete = caps.has("pages.draft") || caps.has("pages.publish");
+  const assistPageId = (await metaAssistReady()) && (await canUseMetaDescriptions(editor.person.id)) ? String(page.id) : "";
   const files = (await listLibraryFiles()).filter((file) => String(file.mime).startsWith("image/"));
   const folders = await listFileFolders();
   const libraryFiles = files.map((file) => ({ id: String(file.id), name: String(file.name), folderId: String(file.folder_id || ""), bytes: Number(file.bytes) }));
@@ -153,7 +156,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
           </>
         }
         modules={[]}
-        summary={<SummaryTab summary={readSummary(page.summary_json ? String(page.summary_json) : "")} instances={(readPageDocument(page.sections_json ? String(page.sections_json) : null) || { v: 2, bodyClass: "", instances: [] }).instances} files={libraryFiles} folders={libraryFolders} canDelete={canDelete} tags={readTags(page.tags_json ? String(page.tags_json) : "")} suggestions={tagNames} />}
+        summary={<SummaryTab summary={readSummary(page.summary_json ? String(page.summary_json) : "")} instances={(readPageDocument(page.sections_json ? String(page.sections_json) : null) || { v: 2, bodyClass: "", instances: [] }).instances} files={libraryFiles} folders={libraryFolders} canDelete={canDelete} tags={readTags(page.tags_json ? String(page.tags_json) : "")} suggestions={tagNames} pageId={assistPageId} />}
         initialTab={need === "meta" ? "meta" : need === "access" ? "access" : "content"}
         removedModules={[...(await removedModuleIds())]}
         studio={
@@ -180,6 +183,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
               listing: { defaultLayout: "list", layouts: [] },
               author: readModuleDefinition(themeKey, "author"),
               headlines: readModuleDefinition(themeKey, "headlines"),
+              recipe: readModuleDefinition(themeKey, "recipe"),
               search: readModuleDefinition(themeKey, "search"),
             }}
             forms={forms.map((form) => ({ id: String(form.id), title: String(form.title) }))}
@@ -213,6 +217,8 @@ export default async function EditPage({ params, searchParams }: { params: Promi
         authorLayouts={readModuleDefinition(themeKey, "author")}
         authorProfile={authorShown.name ? authorShown : SAMPLE_AUTHOR}
         headlinesHtml={readModuleFile(themeKey, "headlines", "html")}
+        recipeHtml={readModuleFile(themeKey, "recipe", "html")}
+        recipeLayouts={readModuleDefinition(themeKey, "recipe")}
         headlinesLayouts={readModuleDefinition(themeKey, "headlines")}
         headlineTags={readTags(page.tags_json ? String(page.tags_json) : "")}
         headlineWhen={String(page.published_at || "")}
@@ -248,11 +254,11 @@ export default async function EditPage({ params, searchParams }: { params: Promi
             <div className="label-row"><label htmlFor="title">Page title</label><FieldHelp label="Page title" text="The page title is the browser title. Saving a draft keeps the live browser title until you publish. A heading on the page comes from the content." /></div>
             <input id="title" name="title" defaultValue={String(page.title)} required />
             <div className="label-row"><label htmlFor="slug">URL</label><FieldHelp label="URL" text="The public address. A blank URL uses this type's pattern. [node-title] is the page title. Use / to make this the homepage. Changing a typed URL keeps the old address as a redirect. A URL that still follows the pattern follows the title and the type." /></div>
-            <input id="slug" name="slug" defaultValue={Number(page.is_homepage) ? "/" : String(page.slug)} />
+            <input id="slug" name="slug" defaultValue={Number(page.is_homepage) ? "/" : isHeldPageSlug(String(page.slug)) ? "" : String(page.slug)} />
             <div className="label-row"><label htmlFor="kind">Content type</label><FieldHelp label="Content type" text="The type used to filter the page list and to build a listing. Changing the type leaves the modules and the template. If this template is not offered for the new type, the page keeps it. If the URL still follows the pattern, it follows the new type. A URL you typed stays." /></div>
             <KindChangeNote kindKey={pageKind} templateId={currentTemplate?.id || ""} templateTitle={currentTemplate?.title || ""} kinds={kindChoices} />
             <Group id="page-meta" title="Meta" help="The description, robots, and canonical path for this page.">
-              <MetaDescriptionField defaultValue={String(page.meta_description || "")} />
+              <MetaDescriptionField defaultValue={String(page.meta_description || "")} pageId={assistPageId} />
               <div className="label-row"><strong>Robots</strong><FieldHelp label="Robots" text="Leave these unchecked to allow indexing and following." /></div>
               <label><input name="noindex" type="checkbox" defaultChecked={robots.noindex} /> No index</label>
               <label><input name="nofollow" type="checkbox" defaultChecked={robots.nofollow} /> No follow</label>

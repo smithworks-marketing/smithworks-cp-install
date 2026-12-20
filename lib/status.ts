@@ -119,6 +119,11 @@ export function offeredCoreVersions<T extends { canApply: boolean; version: stri
   return offered.length ? offered : candidates;
 }
 
+export function coreInstallerReady(installed: string, available: string) {
+  if (!VERSION.test(available)) return false;
+  return compareVersions(available, installed) > 0;
+}
+
 export function compareVersions(left: string, right: string) {
   const a = left.split(".").map(Number);
   const b = right.split(".").map(Number);
@@ -378,6 +383,10 @@ export function extensionsToInstall(id: string, installed: ReadonlySet<string>, 
   }
   walk(id);
   return ordered;
+}
+
+export function offeredFromThisBuild(input: { required: boolean; installed: boolean; removed: boolean; held: boolean; sitePackage: boolean }) {
+  return !input.required && !input.installed && !input.removed && !input.held && !input.sitePackage;
 }
 
 export function availableExtensions(releases: Release[], input: { channel: ReleaseChannel; testing: boolean; installed: ReadonlySet<string>; extensions: Array<{ id: string; name: string; summary: string; required: boolean; dependsOn: string[] }> }): AvailableExtension[] {

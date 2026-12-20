@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { DescriptionAssist } from "@/components/DescriptionAssist";
 import { FieldHelp } from "@/components/FieldHelp";
 import { SummaryTextEditor } from "@/components/SummaryTextEditor";
 import { FilePicker, type LibraryFile, type LibraryFolder } from "@/components/FilePicker";
@@ -61,6 +62,7 @@ export function SummaryTab({
   forTemplate = false,
   tags,
   suggestions = [],
+  pageId = "",
 }: {
   summary: PageSummary;
   instances: SummaryInstance[];
@@ -70,6 +72,7 @@ export function SummaryTab({
   forTemplate?: boolean;
   tags?: string[];
   suggestions?: string[];
+  pageId?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const [modules, setModules] = useState(instances);
@@ -102,6 +105,17 @@ export function SummaryTab({
     input.addEventListener("input", read);
     return () => input.removeEventListener("input", read);
   }, []);
+  useEffect(() => {
+    if (!pageId) return;
+    const apply = (event: Event) => {
+      const html = (event as CustomEvent<string>).detail;
+      if (typeof html !== "string" || !html) return;
+      setTextChoice("custom");
+      setText(html);
+    };
+    window.addEventListener("sw-summary-text", apply);
+    return () => window.removeEventListener("sw-summary-text", apply);
+  }, [pageId]);
   const choices = summaryChoices(modules);
   return (
     <div ref={root}>
@@ -122,6 +136,7 @@ export function SummaryTab({
       <div className="label-row">
         <label htmlFor="summary-text-choice">Summary text</label>
         <FieldHelp label="Summary text" text={forTemplate ? "Up to 500 characters. Bold, italic, underline, and paragraphs. Or the meta description of each page, or the text on a module." : "Up to 500 characters. Bold, italic, underline, and paragraphs. Or the meta description, or the text on a module."} />
+        {pageId && !forTemplate && textChoice === "custom" ? <DescriptionAssist pageId={pageId} field="summary" /> : null}
       </div>
       <SourceSelect id="summary-text-choice" name="summaryTextChoice" value={textChoice} onChange={setTextChoice} customLabel="Your summary text" meta options={choices.text} />
       <textarea className="summary-store" name="summaryText" value={text} readOnly tabIndex={-1} />

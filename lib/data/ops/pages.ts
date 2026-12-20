@@ -1,7 +1,7 @@
 import { kindKeyOf } from "../../content-kinds";
 import { readTags, tagKey } from "../../page-tags";
 import { applyPathPattern, normalizePagePath, pathPatternError, DEFAULT_PATH_PATTERN } from "../../path-pattern";
-import { RESERVED_PAGE_SLUGS, slugify } from "../../page-slug";
+import { RESERVED_PAGE_SLUGS, heldPageSlug, isHeldPageSlug, slugify } from "../../page-slug";
 import { pageDeleteReasons } from "../../page-delete";
 import { query } from "../db";
 import { createId, createToken, nowIso, sha256 } from "../ids";
@@ -66,7 +66,7 @@ async function replacePageSlug(pageId: string, next: string, custom: 0 | 1) {
   if (!first || RESERVED_PAGE_SLUGS.has(first) || await slugTaken(next, pageId)) throw new OperationError("That URL is already used.");
   await query("DELETE FROM aliases WHERE path = ? AND page_id = ?", [`/${next}`, pageId]);
   await query("UPDATE pages SET slug = ?, slug_custom = ? WHERE id = ?", [next, custom, pageId]);
-  await addAlias(pageId, `/${current}`);
+  if (!isHeldPageSlug(current)) await addAlias(pageId, `/${current}`);
   return next;
 }
 
@@ -86,6 +86,7 @@ export async function createPage(input: {
   kindKey?: string;
   title: string;
   slug?: string;
+  holdAddress?: boolean;
   authorId?: string | null;
   authorName: string;
   bodyHtml?: string;
@@ -98,9 +99,11 @@ export async function createPage(input: {
   if (asHome && input.contentType !== "public") throw new OperationError("The homepage has to be a public page.");
   const kindKey = await knownKindKey(input.kindKey || "page");
   const pattern = await pathPatternForKind(kindKey);
+  const id = createId();
   let slug = "";
   let slugCustom = 0;
-  if (!requested || asHome) slug = await uniquePatternSlug(pattern, input.title);
+  if (input.holdAddress) slug = heldPageSlug(id);
+  else if (!requested || asHome) slug = await uniquePatternSlug(pattern, input.title);
   else {
     const normalized = normalizePagePath(requested);
     if (normalized.error) throw new OperationError(normalized.error);
@@ -109,10 +112,9 @@ export async function createPage(input: {
   }
   if (asHome) slugCustom = 1;
   const first = slug.split("/")[0];
-  if (!first || RESERVED_PAGE_SLUGS.has(first) || (requested && !asHome && await slugTaken(slug))) throw new OperationError("That URL is already used.");
+  if (!first || RESERVED_PAGE_SLUGS.has(first) || (requested && !asHome && !input.holdAddress && await slugTaken(slug))) throw new OperationError("That URL is already used.");
   const maxRow = await query<Array<{ maxNid: number }>>("SELECT COALESCE(MAX(nid), 0) AS maxNid FROM pages");
   const nid = Number(maxRow[0]?.maxNid || 0) + 1;
-  const id = createId();
   const now = nowIso();
   await query(
     `INSERT INTO pages (id, nid, company_id, content_type, kind_key, title, slug, slug_custom, status, template_key, author_id, author_name,
@@ -208,19 +210,12 @@ export async function pageByNumber(nid: number) {
 export async function clonePage(pageId: string, actorId: string, actorName: string) {
   const page = await getPage(pageId);
   if (!page) throw new OperationError("That page was not found.");
-  const base = `${String(page.slug || "page")}-copy`.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "") || "page-copy";
-  let slug = base;
-  for (let attempt = 2; attempt < 30; attempt += 1) {
-    const taken = await query<Array<{ id: string }>>("SELECT id FROM pages WHERE slug = ?", [slug]);
-    if (!taken[0]) break;
-    slug = `${base}-${attempt}`;
-  }
   const id = await createPage({
     companyId: page.company_id ? String(page.company_id) : null,
     contentType: String(page.content_type || "public"),
     kindKey: String(page.kind_key || "page"),
     title: `${page.title} copy`,
-    slug,
+    holdAddress: true,
     authorId: actorId,
     authorName: actorName,
     bodyHtml: String(page.body_html || ""),
@@ -432,6 +427,10 @@ export async function restorePageVersion(pageId: string, versionId: string, acto
 export async function publishPage(pageId: string, actorId?: string) {
   const page = await getPage(pageId);
   if (!page) throw new OperationError("That page was not found.");
+  if (isHeldPageSlug(String(page.slug))) {
+    const next = await uniquePatternSlug(await pathPatternForKind(String(page.kind_key || "page")), String(page.title), pageId);
+    await replacePageSlug(pageId, next, 0);
+  }
   if (!String(page.meta_description || "").trim()) throw new OperationError("A meta description is required before publishing.");
   await query(
     "UPDATE pages SET status = 'published', previous_html = published_html, published_html = body_html, published_title = title, published_meta_description = meta_description, published_sections_json = sections_json, published_summary_json = summary_json, published_tags_json = tags_json, published_script_mode = script_mode, published_header_scripts = header_scripts, published_footer_scripts = footer_scripts, published_at = ?, publish_at = NULL, updated_at = ? WHERE id = ?",
@@ -648,6 +647,12 @@ export async function addAlias(pageId: string, aliasPath: string) {
 
 export async function removeAlias(aliasId: string) {
   await query("DELETE FROM aliases WHERE id = ?", [aliasId]);
+}
+
+export async function removePageAliases(pageId: string) {
+  const rows = await query<Array<{ id: string }>>("SELECT id FROM aliases WHERE page_id = ?", [pageId]);
+  if (rows.length) await query("DELETE FROM aliases WHERE page_id = ?", [pageId]);
+  return rows.length;
 }
 
 export async function pageCannotDeleteReasons(page: { id?: unknown; status?: unknown; is_homepage?: unknown; updated_at?: unknown }) {

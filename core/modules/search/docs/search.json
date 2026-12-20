@@ -19,7 +19,7 @@
       "kind": "ul",
       "items": [
         "Place it on a template or a page. New pages copy the template at the time they are created. A template change does not add the module to pages that already exist.",
-        "Extra-small and small screens stack Browse & filter in this module's place. Medium, large, and extra-large use the stacked or overlay choice on the Search extension. Overlay covers the left of the page and does not change module width.",
+        "Browse & filter covers the page from the edge at every width. It does not sit in the page, and the module does not print results. Using it opens Search.",
         "One Search module on a page is enough. The sections, their subtitles, and their order are set on the Search extension."
       ]
     }

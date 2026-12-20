@@ -16,28 +16,28 @@ async function allowed() {
 export async function saveAiKeyAction(form: FormData) {
   const person = await allowed();
   const provider = aiProvider(String(form.get("provider") || ""));
-  if (!provider) redirect("/admin/ai?error=provider");
+  if (!provider) redirect("/admin/extensions/ai?error=provider");
   const keys = readAiKeys(await getSetting("ai_keys"));
   let next = keys[provider.id] || "";
   try {
     next = nextAiKey(next, String(form.get("key") || ""));
   } catch (error) {
-    redirect(`/admin/ai?error=${error instanceof AiRequestError ? "key" : "key"}`);
+    redirect(`/admin/extensions/ai?error=${error instanceof AiRequestError ? "key" : "key"}`);
   }
-  if (!next) redirect("/admin/ai?error=key");
+  if (!next) redirect("/admin/extensions/ai?error=key");
   keys[provider.id] = next;
   await setSetting("ai_keys", JSON.stringify(keys));
   await recordAudit({ actorId: person.id, action: "ai.key.save", targetType: "extension", targetId: provider.id, result: "ok" });
-  redirect("/admin/ai?saved=1");
+  redirect("/admin/extensions/ai?saved=1");
 }
 
 export async function removeAiKeyAction(form: FormData) {
   const person = await allowed();
   const provider = aiProvider(String(form.get("provider") || ""));
-  if (!provider) redirect("/admin/ai?error=provider");
+  if (!provider) redirect("/admin/extensions/ai?error=provider");
   const keys = readAiKeys(await getSetting("ai_keys"));
   delete keys[provider.id];
   await setSetting("ai_keys", JSON.stringify(keys));
   await recordAudit({ actorId: person.id, action: "ai.key.remove", targetType: "extension", targetId: provider.id, result: "ok" });
-  redirect("/admin/ai?removed=1");
+  redirect("/admin/extensions/ai?removed=1");
 }

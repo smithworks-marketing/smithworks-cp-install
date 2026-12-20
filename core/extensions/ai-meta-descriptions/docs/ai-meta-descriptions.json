@@ -1,0 +1,32 @@
+{
+  "owner": "extension:ai-meta-descriptions",
+  "id": "ai-meta-descriptions",
+  "title": "AI - Meta Descriptions",
+  "place": "extensions",
+  "order": 310,
+  "routing": [
+    [
+      "A recommended summary or meta description",
+      "AI - Meta Descriptions"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when someone asks for a summary or a meta description from AI. The list of pages that have no description is Missing Descriptions, under Analytics, and it belongs to Pages."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "An AI enablement extension is named AI - Name. This one is AI - Meta Descriptions. It asks the AI extension. It does not keep a provider key.",
+        "Where: Extensions, then AI - Meta Descriptions, then Configure. Configure is on that screen, with on, off, and Access. Choose a connected provider and a model from the list, then Test. The extension does not use the first model the provider returns. The buttons stay hidden until that test succeeds for the provider and model that are saved, and until this person can use the extension. Turning AI off, removing that key, or changing the model hides the buttons again.",
+        "On a page, the AI label follows that standard. It sits on Meta description, which stores its own text. It sits on Summary text only while the choice is Your summary text. It is not shown when the summary uses the meta description or text from a module on the page, and it is not shown on a template. The Summary text dialog recommends only the summary. The Meta description dialog recommends only the meta description. Accept fills that field. Edit changes the text in the dialog. Accept does not save the page. Save draft or Publish does.",
+        "A meta description is one or two complete sentences, 155 characters or fewer. It says what the page is. A summary is the listing text, up to 500 characters, in the same voice. Accept stays unavailable while the meta description is over 155 characters.",
+        "Pages owns Analytics, then Missing Descriptions. This extension adds Generate. It does not own the lists or the summary choice. Meta Descriptions lists pages whose meta description is empty. Open goes to the page. Generate opens the dialog. Generate inside it recommends a meta description. Accept appears when a recommendation is there and saves the meta description only. It does not change the summary and it does not publish the page. Summary Text lists pages whose summary text is empty. The menu on that row can be Your summary text, the meta description, or text from a module on the page. Changing it saves, and the page stays on the list until the screen is refreshed. Generate appears on that row only when the choice is Your summary text and this extension can be used. Accept saves that summary and does not publish the page. Click Page or Content type to sort. Page starts A to Z. Turning this extension off leaves the screen and removes Generate.",
+        "Configure holds the training. An introduction states the purpose of the extension. Instruction sections each have a title, a purpose, and the instruction text. The index is built from the titles and purposes. A request sends the introduction, the index, and each section. Restore the starting training puts the shipped introduction and sections back.",
+        "Access sets who can use the extension. The default is Content Manager. Configure extension permissions and Configure extension stay with Admin. Staff can always use it and configure it. The buttons that ask for a recommendation are hidden from a person who cannot use it.",
+        "If a click fails after a successful test, the button stays. A timeout says this took too long. Another failure apologizes and names the reason when that reason is short and safe. Otherwise it asks them to contact the system admin if it continues. The provider key is not shown."
+      ]
+    }
+  ]
+}

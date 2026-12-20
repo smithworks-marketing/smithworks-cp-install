@@ -1,5 +1,5 @@
 import { HeadingHelp } from "@/components/HeadingHelp";
-import { activityHelp, activitySince, activityViewKey, activityViews, openedReport, savedReport, searchedReport, signedInReport } from "@/lib/activity-report";
+import { activityHelp, activitySince, activityViewKey, activityViews, openedReport, printedReport, savedReport, searchedReport, signedInReport } from "@/lib/activity-report";
 import { enabledExtensionIds } from "@/lib/extension-state";
 import { requireStaff } from "@/lib/session";
 import { notFound } from "next/navigation";
@@ -15,11 +15,12 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
   const view = activityViewKey(query.view, favoritesOn);
   const period = activitySince(query.range);
   const includeOwn = query.mine === "1";
-  const [opened, searched, saved, signedIn] = await Promise.all([
+  const [opened, searched, saved, signedIn, printed] = await Promise.all([
     view === "opened" ? openedReport(period.since, person.id, includeOwn) : Promise.resolve([]),
     view === "searched" ? searchedReport(period.since, person.id, includeOwn) : Promise.resolve([]),
     view === "favorited" ? savedReport(period.since, person.id, includeOwn) : Promise.resolve([]),
     view === "signed-in" ? signedInReport(period.since, person.id, includeOwn) : Promise.resolve([]),
+    view === "printed" ? printedReport(period.since, person.id, includeOwn) : Promise.resolve([]),
   ]);
   function href(next: { view?: string; range?: string; mine?: string }) {
     const params = new URLSearchParams();
@@ -47,7 +48,9 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
       {view === "searched" ? (
         searched.length ? <table className="data-table"><thead><tr><th>Words</th><th>Searches</th><th>Found nothing</th></tr></thead><tbody>{searched.map((row) => <tr key={row.words}><td>{row.words}</td><td>{row.n}</td><td>{row.misses}</td></tr>)}</tbody></table> : <p>No searches in this period.</p>
       ) : null}
-      {view === "printed" ? <p>Prints show here when a page can be printed.</p> : null}
+      {view === "printed" ? (
+        printed.length ? <table className="data-table"><thead><tr><th>Page</th><th>Prints</th></tr></thead><tbody>{printed.map((row) => <tr key={row.slug || row.title}><td>{row.title || row.slug}</td><td>{row.n}</td></tr>)}</tbody></table> : <p>No prints in this period.</p>
+      ) : null}
       {view === "favorited" ? (
         saved.length ? <table className="data-table"><thead><tr><th>Page</th><th>Favorited by</th></tr></thead><tbody>{saved.map((row, index) => <tr key={`${row.slug}-${index}`}><td>{row.title}</td><td>{row.name || row.email}</td></tr>)}</tbody></table> : <p>No favorites in this period.</p>
       ) : null}

@@ -9,7 +9,8 @@
     "/admin/menu",
     "/admin/announcements",
     "/admin/content",
-    "/admin/scripts"
+    "/admin/scripts",
+    "/admin/analytics/meta-descriptions"
   ],
   "order": 80,
   "configureHref": "/admin/pages"

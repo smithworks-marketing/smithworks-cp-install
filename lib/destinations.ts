@@ -44,6 +44,7 @@ export const DESTINATIONS: Destination[] = [
   { group: "Analytics", label: "Email", href: "/admin/analytics/email", summary: "See sent, opens, clicks, delivery, bounces, and unsubscribes for each email.", any: ["pages.publish", "install.settings", "operators.manage"], extensionId: "notifications" },
   { group: "Analytics", label: "App Analytics", href: "/admin/audit", summary: "Read the log of admin actions.", any: ["operators.manage", "install.settings"], extensionId: "audit" },
   { group: "Analytics", label: "Page not found", href: "/admin/analytics/not-found", summary: "See addresses that missed, send one to a page, and edit the page people see.", any: ["pages.draft", "pages.publish", "install.settings"], extensionId: "themes" },
+  { group: "Analytics", label: "Missing Descriptions", href: "/admin/analytics/meta-descriptions", summary: "Pages with no meta description or summary text. Choose a summary from the page. Generate is added when AI - Meta Descriptions can be used.", any: ["pages.draft", "pages.publish", "install.settings"], extensionId: "pages" },
   { group: "Settings & Operations", label: "Site information", href: "/admin/settings/site", summary: "Set the site name, the address, the phone, the email, the site admin, and the timezone.", any: ["install.settings"], extensionId: "admin" },
   { group: "Settings & Operations", label: "Privacy", href: "/admin/privacy", summary: "Tell visitors about cookies and scripts, and turn optional ones off when they are not accepted.", any: ["privacy.manage", "install.settings"], extensionId: "pages" },
   { group: "Settings & Operations", label: "Site scripts", href: "/admin/scripts", summary: "Add header and footer code for every content page, or for one content type.", any: ["scripts.approve", "install.settings"], extensionId: "pages" },
@@ -53,7 +54,6 @@ export const DESTINATIONS: Destination[] = [
   { group: "Settings & Operations", label: "Development", href: "/admin/development", summary: "See the published release and the work being tested on this development site.", any: ["install.settings"], extensionId: "development" },
   { group: "Settings & Operations", label: "HubSpot", href: "/admin/hubspot", summary: "Connect the site bucket to HubSpot and save the app credentials.", any: ["install.settings"], extensionId: "hubspot" },
   { group: "Settings & Operations", label: "Extensions", href: "/admin/extensions", summary: "Search extensions, turn one on or off, and see who can configure it.", any: ["install.settings"], extensionId: "admin" },
-  { group: "Settings & Operations", label: "AI", href: "/admin/ai", summary: "Save a provider key so another extension can ask a model.", any: [], extensionId: "ai", access: { set: "configure" } },
   { group: "Settings & Operations", label: "Cache", href: "/admin/cache", summary: "Turn the public cache on or off, or clear it.", any: ["install.settings"], extensionId: "cache" },
   { group: "Settings & Operations", label: "API keys", href: "/admin/keys", summary: "Choose which roles can create a key. A key follows that person's role.", any: ["install.settings"], extensionId: "management-api" },
 ];

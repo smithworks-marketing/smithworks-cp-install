@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { SearchPanel } from "@/components/SearchPanel";
-import type { SearchPlacement } from "@/lib/search-sections";
 
 type Card = { id: string; title: string; slug: string; homepage: boolean; tags: string[] };
 type Tag = { name: string; count: number };
@@ -23,7 +22,6 @@ const PANEL = {
 };
 
 export function SearchPlace({
-  breakpoints,
   sections,
   q,
   tags,
@@ -36,7 +34,6 @@ export function SearchPlace({
   savedPages,
   signedIn,
 }: {
-  breakpoints: { md: SearchPlacement; lg: SearchPlacement; xl: SearchPlacement };
   sections: Section[];
   q: string;
   tags: string[];
@@ -90,22 +87,7 @@ export function SearchPlace({
 
   const panel = { ...PANEL, sections, q, tags, authorId, typeKey, saved, allTags, authors, types, savedPages, signedIn };
   return (
-    <div className="search-place" data-md={breakpoints.md} data-lg={breakpoints.lg} data-xl={breakpoints.xl}>
-      <div className={open ? "search-flow is-open" : "search-flow"}>
-        <div className="container">
-          <button className="search-stack-button" type="button" aria-expanded={open} onClick={toggle}>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M9 4.5v15" fill="none" stroke="currentColor" strokeWidth="1.8" /><rect x="5.2" y="6.4" width="2.4" height="11.2" fill="currentColor" /></svg>
-            <span>{open ? "Hide filters" : "Browse & filter"}</span>
-          </button>
-          {open ? (
-            <div className="library search-inline">
-              <div className="library-side">
-                <SearchPanel scope="flow" {...panel} />
-              </div>
-            </div>
-          ) : null}
-        </div>
-      </div>
+    <div className="search-place">
       <div className="search-edge">
         <div className={open ? "search-drawer is-open" : "search-drawer"}>
           <div className="search-overlay library search-inline" id="search-drawer" inert={!open}>

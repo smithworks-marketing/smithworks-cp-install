@@ -1,17 +1,19 @@
 import { HeadingHelp } from "@/components/HeadingHelp";
 import { StatusBoard } from "@/components/StatusBoard";
+import { CoreStatus } from "@/components/CoreStatus";
 import { loadStatus } from "@/lib/status-store";
 import { requireStaff } from "@/lib/session";
 import { statusFeaturesReady } from "@/lib/status-sort";
 import { redirect } from "next/navigation";
 
-export default async function StatusPage({ searchParams }: { searchParams: Promise<{ q?: string; error?: string }> }) {
+export default async function StatusPage({ searchParams }: { searchParams: Promise<{ q?: string; error?: string; core?: string }> }) {
   const { caps } = await requireStaff();
   if (!caps.has("install.settings")) redirect("/admin");
-  const { q = "", error = "" } = await searchParams;
+  const { q = "", error = "", core: updatedCore = "" } = await searchParams;
   const query = q.trim().toLowerCase();
   const status = await loadStatus();
-  const rows = status.rows.filter((row) => !query || `${row.name} ${row.kindLabel}`.toLowerCase().includes(query));
+  const core = status.rows.find((row) => row.kind === "core");
+  const rows = status.rows.filter((row) => row.kind !== "core" && (!query || `${row.name} ${row.kindLabel}`.toLowerCase().includes(query)));
   const available = status.available.filter((row) => !query || `${row.name} ${row.summary}`.toLowerCase().includes(query));
   const sortReady = statusFeaturesReady(status.rows.find((row) => row.kind === "core")?.installed || "");
   const help = sortReady
@@ -30,6 +32,8 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
         </div>
         <p className="actions"><button type="submit">Search</button> {q ? <a href="/admin/status">Reset</a> : null}</p>
       </form>
+      {updatedCore ? <p>Core is now {updatedCore}.</p> : null}
+      {core && (!query || "core".includes(query) || core.name.toLowerCase().includes(query)) ? <CoreStatus row={core} /> : null}
       <StatusBoard rows={rows} available={available} backups={status.backups} error={error} />
     </main>
   );
