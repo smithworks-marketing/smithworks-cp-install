@@ -1,0 +1,9 @@
+{
+  "id": "identity",
+  "name": "Identity",
+  "summary": "Sign-in, sessions, invitations, and password reset.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [],
+  "order": 10
+}

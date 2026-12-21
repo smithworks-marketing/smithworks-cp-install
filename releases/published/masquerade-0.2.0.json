@@ -1,0 +1,39 @@
+{
+  "id": "masquerade-0.2.0",
+  "version": "0.2.0",
+  "level": "minor",
+  "storedLevel": "minor",
+  "importance": "recommended",
+  "build": false,
+  "migrations": [],
+  "items": [
+    {
+      "id": "masquerade",
+      "kind": "extension",
+      "version": "0.2.0",
+      "after": "0.1.0",
+      "needs": [],
+      "summary": "Staff sign in as another person from that account, then switch back from the admin bar.",
+      "importance": "recommended",
+      "files": [
+        "core/extensions/masquerade/docs/masquerade.json",
+        "core/extensions/masquerade/extension.json"
+      ],
+      "documentation": [],
+      "risks": [
+        "The visited person uses their own role until the staff account switches back."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/extensions/masquerade/docs/masquerade.json": "024737173c3d8f53a7eea190573f19fdfa131cabb1a0b0c6686933f462dc9957",
+    "core/extensions/masquerade/extension.json": "db037213e12869108872a111cf5d870505d50841ad61ecb400e04fc5a1fd769f"
+  },
+  "texts": {
+    "core/extensions/masquerade/docs/masquerade.json": "{\n  \"owner\": \"extension:masquerade\",\n  \"id\": \"masquerade\",\n  \"title\": \"Masquerade\",\n  \"place\": \"people\",\n  \"order\": 32,\n  \"routing\": [\n    [\n      \"Sign in as another person, or switch back\",\n      \"Masquerade\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"Use this section when Staff need to see the site as another person.\"\n    },\n    {\n      \"kind\": \"ul\",\n      \"items\": [\n        \"Where: People, then User Accounts, then the pencil for that person. Button: Sign in as this person. Staff can use it. The person has to be active. You cannot sign in as yourself, and you switch back before signing in as someone else.\",\n        \"The admin bar shows Logged in as and that person's name, to the left of the help mark, with a switch icon. The switch returns the staff account. The other person cannot use it to become someone else.\",\n        \"Pages, the editor, and the menus follow the person you are visiting. Switch back before you change your own staff account.\"\n      ]\n    }\n  ]\n}\n",
+    "core/extensions/masquerade/extension.json": "{\n  \"id\": \"masquerade\",\n  \"name\": \"Masquerade\",\n  \"version\": \"0.2.0\",\n  \"summary\": \"Staff sign in as another person, then switch back from the admin bar.\",\n  \"required\": false,\n  \"dependsOn\": [\"people\"],\n  \"routes\": [\"/admin/people\"],\n  \"order\": 32,\n  \"configureHref\": \"/admin/people/list\"\n}\n"
+  }
+}

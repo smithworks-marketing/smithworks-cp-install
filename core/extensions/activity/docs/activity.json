@@ -1,0 +1,16 @@
+{
+  "owner": "extension:activity",
+  "id": "activity",
+  "title": "Activity",
+  "place": "analytics",
+  "order": 161,
+  "routing": [["See how the collection is used", "Activity"]],
+  "parts": [
+    { "kind": "p", "text": "Use this section to see opened pages, searches, prints, favorites, and sign-ins." },
+    { "kind": "ul", "items": [
+      "Where: Analytics, then Activity. Views: Opened, Searched, Printed, Favorited, and Signed in. Favorited appears only while the Favorites extension is on. Ranges: 7 days, 30 days, and All.",
+      "Include my activity adds the person who is looking. Hiding it leaves that person out.",
+      "Printed lists recipe pages sent to print. Site visits still counts visits and time. App Analytics is still the admin log."
+    ] }
+  ]
+}

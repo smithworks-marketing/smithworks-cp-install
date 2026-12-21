@@ -1,0 +1,10 @@
+{
+  "id": "ai",
+  "name": "AI",
+  "version": "0.2.11",
+  "summary": "Save a provider key so another extension can ask a model. An AI - Name extension asks AI to print its model and training.",
+  "required": false,
+  "dependsOn": [],
+  "routes": ["/admin/ai"],
+  "order": 130
+}

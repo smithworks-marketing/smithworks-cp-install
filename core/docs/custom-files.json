@@ -1,0 +1,35 @@
+{
+  "owner": "core",
+  "id": "custom-files",
+  "title": "Site custom files",
+  "place": "settings",
+  "order": 290,
+  "routing": [
+    [
+      "A custom module, theme file, or extension after an update",
+      "Site custom files"
+    ],
+    [
+      "The version of a custom module or a custom extension",
+      "Versions"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when a module, a stylesheet, or an extension belongs to this site and should stay in place when core is updated."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "A site's own modules, theme files, and extensions live outside the application. A new site starts with empty modules, themes, and extensions folders. Update core replaces the published application and leaves those folders in place.",
+        "A module is drawn from the site folder first. The theme copy is next. The core copy is last. The site stylesheet in that folder is the one the public page uses. The stylesheet shipped with the theme stays the empty comment.",
+        "Daily and manual backups include the site modules, the site theme files, and the site extensions. A weekly backup uses the same copy. Restore puts those three folders back. It also restores the database and the uploaded files. It does not replace the published application.",
+        "A backup saved before the site folder existed does not remove a site folder that is there now.",
+        "A custom module or a custom extension keeps its own version in module.json or extension.json. A new custom item starts at 0.1.0. That version is separate from core. A core update leaves it as it is. Versions is the rule for raising that number.",
+        "A custom extension that asks AI declares AI enablement in its extension.json and keeps its starting training in its own folder. AI prints the model, Test, and the training on that extension's Configure tab. The job stays with the custom extension. Files that job needs in the application sit in that extension's include folder. The site build copies those files in. A core update leaves the custom folder in place.",
+        "A site's own template and stylesheet stay in that site's folder. A core update does not install them on another site."
+      ]
+    }
+  ]
+}
