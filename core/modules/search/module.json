@@ -1,0 +1,12 @@
+{
+  "id": "search",
+  "name": "Search",
+  "version": "0.2.6",
+  "defaultLayout": "default",
+  "layouts": [
+    {
+      "id": "default",
+      "name": "Default"
+    }
+  ]
+}

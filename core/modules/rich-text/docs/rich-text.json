@@ -1,0 +1,29 @@
+{
+  "owner": "module:rich-text",
+  "id": "rich-text",
+  "title": "Rich text",
+  "place": "content",
+  "order": 115,
+  "routing": [
+    [
+      "Headings and text with no picture",
+      "Rich text"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Rich text module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Rich text exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Rich text has a headings repeater and one text box. It has no buttons, so it does not use the 15 pixel gap under the text or the button row. It has no content box, so it has no content box spacing, no content box border, and no blur. Use Media when the page also needs a picture, a video, or buttons.",
+        "The Layout tab starts with one layout, named Default. The headings sit above the text. A theme can add a layout in the module file. Do not copy the hero layouts onto this module.",
+        "Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 40 above, 0 on the right, 40 below, and 0 on the left. Those are the starting numbers for this module.",
+        "Style holds Module outer, Module inner, and Content styles. Content styles color headings set to Auto and the text. A heading with its own color keeps it. Words that already have a color keep it.",
+        "The page template and Page not found both call this module. The theme file is used when it exists, and the core file is used when it does not. A change to that file is what both print. A page that already has body text keeps that text in this module, with the standard outer and inner, before the page is saved again."
+      ]
+    }
+  ]
+}

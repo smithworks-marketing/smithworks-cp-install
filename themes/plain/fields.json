@@ -1,0 +1,32 @@
+{
+  "groups": [
+    {
+      "name": "Brand Kit",
+      "fields": [
+        { "id": "logoText", "label": "Logo text", "type": "text", "help": "Shown when the light-background logo is empty. This is also the alt text for both logos." },
+        { "id": "logoLight", "label": "Logo for light backgrounds", "type": "image", "help": "Also used in the header." },
+        { "id": "logoDark", "label": "Logo for dark backgrounds", "type": "image" },
+        { "id": "iconOne", "label": "Icon", "type": "image", "help": "Used wherever a module asks for an icon." },
+        { "id": "iconTwo", "label": "Second icon", "type": "image", "help": "The favicon is this icon or the first icon." },
+        {
+          "id": "faviconIcon",
+          "label": "Favicon",
+          "type": "choice",
+          "default": "one",
+          "help": "Also the default when a module uses the theme icon.",
+          "options": [
+            { "value": "one", "label": "First icon" },
+            { "value": "two", "label": "Second icon" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Colors",
+      "fields": [
+        { "id": "primary", "label": "Primary", "type": "color" },
+        { "id": "body_color", "label": "Body color", "type": "color" }
+      ]
+    }
+  ]
+}

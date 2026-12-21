@@ -1,0 +1,23 @@
+{
+  "owner": "core",
+  "id": "files",
+  "title": "Files",
+  "place": "content",
+  "order": 120,
+  "routing": [
+    [
+      "Uploads",
+      "Files"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Content, then Files. This screen is the same file manager used while editing. Search filters the open folder. Thumbnails and List are the two views. List shows the preview, the pixel size, the file size, and the public address. New folder, Upload, Move to folder, Swap file, and Delete work here. The editor accepts JPG, PNG, WebP, and SVG. A video field accepts MP4 and WebM. This screen also accepts PDF, WOFF2, MP4, and WebM. A file larger than 20 MB is refused before the upload starts.",
+        "Images are stored outside the application, in their own folder on the server. That folder is not part of the site, the file view cannot open application files, and the folder can be backed up on its own. JPG, PNG, WebP, SVG, MP4, and WebM are public. PDFs are private and require sign-in to download.",
+        "An image used in a page body is requested with ?inline=1 so it displays instead of downloading."
+      ]
+    }
+  ]
+}

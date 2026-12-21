@@ -1,0 +1,32 @@
+{
+  "owner": "core",
+  "id": "site-information",
+  "title": "Site information",
+  "place": "settings",
+  "order": 200,
+  "routing": [
+    [
+      "The site name, the site admin, or the timezone",
+      "Site information"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the name of this install, the person who administers it, and the timezone used when a date is shown."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Site information. The top holds Site name, Site description, Site Default Email, and Site admin, with Default featured image and Timezone on the right. A line separates that from Address 1 and Address 2 on one row, then City, State, Postal code, and Country on one row, then Phone. Button: Save. Save stays gray until a value on the form has changed. Changing a value back leaves Save gray. Address 1, city, state, postal code, country, phone, and Site Default Email are required. Address 2 can stay blank. Save stays blocked until each required field is filled. The old Time screen opens this one.",
+        "Site name starts as Smithworks CP. It is the name of this install. A page keeps its own title. The logo keeps its own text. The footer icon alt text and the copyright name use this site name until each one is overridden. The rich text editor Variable list uses this screen for the site name, address 1, address 2, the city, the state, the postal code, the country, the phone, and the email. Site logo uses the light logo in Brand Kit.",
+        "Description starts as Customer portal. It is the short line used with the site name. A page with its own meta description keeps that.",
+        "Default featured image is a JPEG, PNG, or WebP. A page or a template chooses it from Featured image. A template can choose Your image instead. A new page starts with that picture.",
+        "Site admin is a person on this site. The list is each active person, with the name and the email. It starts as the install administrator.",
+        "Timezone starts at America/Boise. Forms, submissions, and other site dates use it. A date looks like 12/13/2016, 4:55pm.",
+        "This screen does not choose what / shows or who can sign in. That process is in Front door. How long a page is kept, and the form limit, stay as they were installed. They are not on this screen.",
+        "A new copy asks the admin to choose a new site or a restore. A new site asks for the database host, port, name, user, and password. A restore asks for those same values and the whole backup zip from the other site. That download is one zip. The separate Database, Code, and Files downloads are not used there. The first staff account comes next. After that account, the wizard asks for the site name, the description, and the organization. The wizard starts like this site: a public homepage, a blog at /blog, email, and a contact form. HubSpot, AI, and Google Analytics start off. Changing one of those answers changes only what that answer needs. The logo is added later on the theme screen. A site that already has a staff account does not see the wizard."
+      ]
+    }
+  ]
+}

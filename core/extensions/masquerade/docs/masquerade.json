@@ -1,0 +1,27 @@
+{
+  "owner": "extension:masquerade",
+  "id": "masquerade",
+  "title": "Masquerade",
+  "place": "people",
+  "order": 32,
+  "routing": [
+    [
+      "Sign in as another person, or switch back",
+      "Masquerade"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when Staff need to see the site as another person."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: People, then User Accounts, then the pencil for that person. Button: Sign in as this person. Staff can use it. The person has to be active. You cannot sign in as yourself, and you switch back before signing in as someone else.",
+        "The admin bar shows Logged in as and that person's name, to the left of the help mark, with a switch icon. The switch returns the staff account. The other person cannot use it to become someone else.",
+        "Pages, the editor, and the menus follow the person you are visiting. Switch back before you change your own staff account."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ai-meta-descriptions-0.2.10",
+  "version": "0.2.10",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "optional",
+  "build": false,
+  "migrations": [],
+  "items": [
+    {
+      "id": "ai-meta-descriptions",
+      "kind": "extension",
+      "version": "0.2.10",
+      "after": "0.2.9",
+      "needs": [],
+      "summary": "The standard for an AI enablement extension shows that a successful test is required before its AI buttons appear.",
+      "importance": "optional",
+      "files": [
+        "core/extensions/ai-meta-descriptions/extension.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-name.json"
+      ],
+      "documentation": [
+        "AI - Meta Descriptions",
+        "AI - Name"
+      ],
+      "risks": [
+        "Configure shows that a successful test is required before the AI buttons appear. After the model replies, that status says the buttons can appear on pages."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/extensions/ai-meta-descriptions/extension.json": "0b493bc426ba6eb8936394e2fc24ab7d431f907d460d17f34a9ea41bbd710576",
+    "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json": "29e1da8434fa63ca0293550eea7e6184166da56f85bd02fb022a5b35cffd462e",
+    "core/extensions/ai-meta-descriptions/docs/ai-name.json": "3bce84e88c9be1372ce4f38509750a7e14dcb96a00f089459c075a51baa08534"
+  },
+  "texts": {
+    "core/extensions/ai-meta-descriptions/extension.json": "{\n  \"id\": \"ai-meta-descriptions\",\n  \"name\": \"AI - Meta Descriptions\",\n  \"version\": \"0.2.10\",\n  \"summary\": \"Add a recommendation for the summary and the meta description. The page is saved the usual way.\",\n  \"required\": false,\n  \"dependsOn\": [\"ai\", \"pages\"],\n  \"routes\": [\"/admin/ai/meta-descriptions\"],\n  \"order\": 131,\n  \"configureHref\": \"/admin/ai/meta-descriptions\"\n}\n",
+    "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json": "{\n  \"owner\": \"extension:ai-meta-descriptions\",\n  \"id\": \"ai-meta-descriptions\",\n  \"title\": \"AI - Meta Descriptions\",\n  \"place\": \"extensions\",\n  \"order\": 310,\n  \"routing\": [\n    [\n      \"A recommended summary or meta description\",\n      \"AI - Meta Descriptions\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"Use this section when someone asks for a summary or a meta description from AI. The list of pages that have no description is Missing Descriptions, under Analytics, and it belongs to Pages.\"\n    },\n    {\n      \"kind\": \"ul\",\n      \"items\": [\n        \"An AI enablement extension is named AI - Name. This one is AI - Meta Descriptions. It asks the AI extension. It does not keep a provider key.\",\n        \"Where: Extensions, then AI - Meta Descriptions, then Configure. Configure is on that screen, with on, off, and Access. Choose a connected provider and a model from the list, then Test. The extension does not use the first model the provider returns. Beside Test, the status says a successful test is required to enable the AI function of this extension until the model replies. Then it says the model replied and the buttons can appear on pages. The buttons stay hidden until that test succeeds for the provider and model that are saved, and until this person can use the extension. Turning AI off, removing that key, or changing the model hides the buttons again.\",\n        \"On a page, the AI label follows that standard. It sits on Meta description, which stores its own text. It sits on Summary text only while the choice is Your summary text. It is not shown when the summary uses the meta description or text from a module on the page, and it is not shown on a template. The Summary text dialog recommends only the summary. The Meta description dialog recommends only the meta description. Accept fills that field. Edit changes the text in the dialog. Accept does not save the page. Save draft or Publish does.\",\n        \"A meta description is one or two complete sentences, 155 characters or fewer. It says what the page is. A summary is the listing text, up to 500 characters, in the same voice. Accept stays unavailable while the meta description is over 155 characters.\",\n        \"Pages owns Analytics, then Missing Descriptions. This extension adds Generate. It does not own the lists or the summary choice. Meta Descriptions lists pages whose meta description is empty. Open goes to the page. Generate opens the dialog. Generate inside it recommends a meta description. Accept appears when a recommendation is there and saves the meta description only. It does not change the summary and it does not publish the page. Summary Text lists pages whose summary text is empty. The menu on that row can be Your summary text, the meta description, or text from a module on the page. Changing it saves, and the page stays on the list until the screen is refreshed. Generate appears on that row only when the choice is Your summary text and this extension can be used. Accept saves that summary and does not publish the page. Click Page or Content type to sort. Page starts A to Z. Turning this extension off leaves the screen and removes Generate.\",\n        \"Configure holds the training. An introduction states the purpose of the extension. Instruction sections each have a title, a purpose, and the instruction text. The index is built from the titles and purposes. A request sends the introduction, the index, and each section. Restore the starting training puts the shipped introduction and sections back.\",\n        \"Access sets who can use the extension. The default is Content Manager. Configure extension permissions and Configure extension stay with Admin. Staff can always use it and configure it. The buttons that ask for a recommendation are hidden from a person who cannot use it.\",\n        \"If a click fails after a successful test, the button stays. A timeout says this took too long. Another failure apologizes and names the reason when that reason is short and safe. Otherwise it asks them to contact the system admin if it continues. The provider key is not shown.\"\n      ]\n    }\n  ]\n}\n",
+    "core/extensions/ai-meta-descriptions/docs/ai-name.json": "{\n  \"owner\": \"extension:ai-meta-descriptions\",\n  \"id\": \"ai-name\",\n  \"title\": \"AI - Name\",\n  \"place\": \"extensions\",\n  \"order\": 301,\n  \"attachesTo\": \"ai\",\n  \"routing\": [\n    [\n      \"How an AI - Name extension keeps its own instructions\",\n      \"AI\"\n    ],\n    [\n      \"Opening AI on a field\",\n      \"AI\"\n    ],\n    [\n      \"What an AI extension is allowed to add\",\n      \"AI\"\n    ],\n    [\n      \"The standard for an AI extension\",\n      \"AI - Name\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"An AI enablement extension is named AI - Name. It asks this extension. It does not keep a second key. It keeps its own tested model and its own training on its Configure tab, under Extensions, then that extension. That screen is not under Development. It does not use the first model the provider returns. Test has to succeed for the saved provider and model before the recommendation buttons appear. Beside Test, a status shows whether that test has succeeded. Before it succeeds, the status says a successful test is required to enable the AI function of this extension. After the model replies, the status says the model replied and the buttons can appear on pages. That status is the standard for an AI - Name extension. The calling extension keeps an index of instruction files for its job. The first use copies those files into site storage. An admin edits that copy on the Configure tab. A later update of the extension does not replace an edited file. Restore the starting file puts the shipped file back. A request sends the index and the files that job needs.\"\n    },\n    {\n      \"kind\": \"p\",\n      \"text\": \"An AI - Name extension adds the recommendation to a screen that already exists. It does not own that screen. Missing Descriptions belongs to Pages. This extension adds Generate there, and the AI label on the page. Turning this extension off leaves Missing Descriptions in place. A particular use of AI is opened from the field that stores the result. The control is a small AI label on that field's label row, beside the help mark. Every field that can take a recommendation uses that same label. It opens a dialog for that field and does not write yet. Generate writes the first recommendation. Accept appears when a recommendation is there and fills that field. Regenerate asks again. The label is not on a field that is filled from somewhere else, because the recommendation would have nowhere to go. AI - Meta Descriptions is the first use of this label.\"\n    }\n  ]\n}\n"
+  }
+}

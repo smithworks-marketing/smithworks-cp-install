@@ -1,0 +1,63 @@
+{{#default}}
+<section class="sw-module sw-recipe {{layoutClass}} {{cover}} {{heightClass}} {{moduleClass}} {{contentColorClass}}{{#hasPhoto}} has-photo{{/hasPhoto}}"{{#moduleId}} id="{{moduleId}}"{{/moduleId}}{{#linkContext}} data-link-color="{{linkContext}}"{{/linkContext}} data-recipe-scale data-page-id="{{pageId}}" style="{{sectionStyle}}">
+  <div class="sw-recipe-outer sw-width-{{outerWidth}}" style="{{outerStyle}}">
+    {{#overlay}}<span class="sw-recipe-overlay" aria-hidden="true"></span>{{/overlay}}
+    <div class="sw-recipe-inner sw-width-{{innerWidth}} sw-align-{{textAlign}}" style="{{innerStyle}}">
+      {{#innerOverlay}}<span class="sw-recipe-overlay" aria-hidden="true"></span>{{/innerOverlay}}
+      <button class="sw-recipe-print" type="button" data-recipe-print aria-label="Print recipe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3.5h10V8"/><path d="M7 17.5H4.5A1.5 1.5 0 0 1 3 16v-5A1.5 1.5 0 0 1 4.5 9.5h15A1.5 1.5 0 0 1 21 11v5a1.5 1.5 0 0 1-1.5 1.5H17"/><path d="M7 14h10v6.5H7z"/></svg></button>
+      {{#photo}}<img class="sw-recipe-photo" src="{{photo}}" alt="">{{/photo}}
+      {{#introduction}}<div class="sw-recipe-intro sw-recipe-copy">{{{introduction}}}</div>{{/introduction}}
+      {{#hasColumns}}
+      <div class="sw-recipe-columns">
+        {{#hasSide}}
+        <div class="sw-recipe-facts">
+          {{#factPairs}}
+          <div class="sw-recipe-fact-pair">
+            {{#items}}<div><h2>{{label}}</h2><p>{{value}}</p></div>{{/items}}
+          </div>
+          {{/factPairs}}
+          {{#hasIngredients}}
+          <div class="sw-recipe-ingredients-block">
+            <h2>Ingredients</h2>
+            {{#canScale}}
+            <div class="sw-recipe-scale">
+              <label>Scale</label>
+              <input type="number" min="0" step="any" value="1" data-scale-input aria-label="Scale amount">
+              <button type="button" data-scale="0.5" aria-pressed="false">½×</button>
+              <button type="button" data-scale="1" aria-pressed="true">1×</button>
+              <button type="button" data-scale="2" aria-pressed="false">2×</button>
+              <button type="button" data-scale="3" aria-pressed="false">3×</button>
+            </div>
+            {{/canScale}}
+            <ul class="sw-recipe-ingredients">
+              {{#ingredients}}<li>{{#shown}}<span data-amount="{{amount}}" data-unit="{{unit}}"><span class="amount">{{shown}}</span></span> {{/shown}}{{item}}</li>{{/ingredients}}
+            </ul>
+          </div>
+          {{/hasIngredients}}
+        </div>
+        {{#hasMethod}}
+        <div class="sw-recipe-split">
+          <span class="sw-recipe-split-line" aria-hidden="true"></span>
+          <button type="button" class="sw-recipe-split-handle" data-recipe-split aria-label="Ingredients column width"><span></span><span></span><span></span></button>
+        </div>
+        {{/hasMethod}}
+        {{/hasSide}}
+        {{#hasMethod}}
+        <div class="sw-recipe-method">
+          {{#hasNutrition}}
+          <h2>Nutrition information</h2>
+          <dl class="sw-recipe-nutrition">
+            {{#nutrition}}<div><dt>{{label}}</dt><dd>{{value}}</dd></div>{{/nutrition}}
+          </dl>
+          {{/hasNutrition}}
+          {{#instructions}}<h2>Instructions</h2><div class="sw-recipe-copy">{{{instructions}}}</div>{{/instructions}}
+          {{#notes}}<h2>Notes</h2><div class="sw-recipe-copy">{{{notes}}}</div>{{/notes}}
+        </div>
+        {{/hasMethod}}
+      </div>
+      {{/hasColumns}}
+    </div>
+  </div>
+</section>
+<script src="/recipe.js" defer></script>
+{{/default}}

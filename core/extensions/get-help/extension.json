@@ -1,0 +1,9 @@
+{
+  "id": "get-help",
+  "name": "Get help",
+  "summary": "A Smithworks drawer for feedback, a feature request, or support. Staff and Admin always have it.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [],
+  "order": 210
+}

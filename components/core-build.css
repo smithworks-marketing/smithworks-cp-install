@@ -1,0 +1,54 @@
+.core-rollback { margin: 1.25rem 0; }
+.core-rollback summary { cursor: pointer; font-weight: 600; width: fit-content; }
+.core-rollback .panel { margin-top: 0.75rem; }
+
+.core-forge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  text-align: center;
+}
+
+.core-forge-smith {
+  display: block;
+  width: min(130px, 30vw);
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.core-forge-line {
+  max-width: 42rem;
+  min-height: 1.6em;
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.core-forge-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  background: currentColor;
+  vertical-align: text-bottom;
+  animation: core-forge-blink 1s steps(1) infinite;
+}
+
+.core-forge-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes core-forge-blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .core-forge-caret { animation: none; }
+}

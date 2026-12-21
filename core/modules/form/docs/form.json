@@ -1,0 +1,27 @@
+{
+  "owner": "module:form",
+  "id": "form",
+  "title": "Form module",
+  "place": "content",
+  "order": 117,
+  "routing": [
+    [
+      "The form module on a page",
+      "Form module"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Form module module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Form module exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The form module prints one saved form. It has a headings repeater and one text box above the form. It has no button repeater. Send is the form's own button. The headings, the text, and the form sit in one content box. The text box has 15 pixels below it, and the form sits under that. A label has 0.35rem under it and a field has 1rem under it. Those spaces come from the theme. The module does not add its own space under a field.",
+        "The Layout tab starts with one layout, named Default. Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 40 above, 0 on the right, 40 below, and 0 on the left. Content box spacing is the margin above and below the box, and the padding inside it. Left and right padding start at 0.",
+        "Style holds Module outer, Module inner, Content box, Content styles, and Button. The content box has a background, a blur, and a four-side border. That box wraps the headings, the text, and the form. Content styles color headings set to Auto and the text, and set their alignment. The form sits outside those styles. Left is the start. A heading with its own color keeps it. Words that already have a color keep it. Button alignment is Left, Center, or Right, and Left is the start. It moves Send only. A page with no saved form, no headings, no text, and no picture or color does not print the module. Off hides it and keeps the choice."
+      ]
+    }
+  ]
+}

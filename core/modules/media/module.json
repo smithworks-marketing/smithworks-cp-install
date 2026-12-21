@@ -1,0 +1,20 @@
+{
+  "id": "media",
+  "name": "Media",
+  "version": "0.1.0",
+  "defaultLayout": "default",
+  "layouts": [
+    {
+      "id": "default",
+      "name": "Default"
+    },
+    {
+      "id": "media-left",
+      "name": "Media left"
+    },
+    {
+      "id": "media-right",
+      "name": "Media right"
+    }
+  ]
+}
