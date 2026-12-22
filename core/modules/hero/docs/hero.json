@@ -1,0 +1,27 @@
+{
+  "owner": "module:hero",
+  "id": "hero",
+  "title": "Hero",
+  "place": "content",
+  "order": 112,
+  "routing": [
+    [
+      "The hero module",
+      "Hero"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the hero module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a hero exception is written. A hero update replaces this file. It does not edit Module standards or Pages."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The layouts are Text Left, Text Center, and Text Right. Text Left is the start. Each uses the same content box. Text Center places that box in the center. Text Right places it on the right. On a tablet and a phone the box is already full width, so the three layouts sit in the same place.",
+        "Content holds a headings repeater, one text box, and a button repeater. Content style sits under the text. The choices are Default, Large (text balanced), Large (text full-width), and Small.",
+        "An empty hero shows the word Hero in the editor and is left off the public page."
+      ]
+    }
+  ]
+}

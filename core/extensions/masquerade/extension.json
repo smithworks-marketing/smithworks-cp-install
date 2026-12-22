@@ -1,0 +1,11 @@
+{
+  "id": "masquerade",
+  "name": "Masquerade",
+  "version": "0.2.0",
+  "summary": "Staff sign in as another person, then switch back from the admin bar.",
+  "required": false,
+  "dependsOn": ["people"],
+  "routes": ["/admin/people"],
+  "order": 32,
+  "configureHref": "/admin/people/list"
+}

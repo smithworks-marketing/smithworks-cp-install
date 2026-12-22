@@ -1,0 +1,42 @@
+{
+  "id": "search-0.2.0",
+  "version": "0.2.0",
+  "level": "minor",
+  "storedLevel": "minor",
+  "importance": "recommended",
+  "build": false,
+  "migrations": [],
+  "items": [
+    {
+      "id": "search",
+      "kind": "module",
+      "version": "0.2.0",
+      "after": "0.1.0",
+      "needs": [],
+      "summary": "The Search module is available while the Search extension is on. Turning Search off removes it from pages and templates.",
+      "importance": "recommended",
+      "files": [
+        "core/modules/search/docs/search.json",
+        "core/modules/search/module.html",
+        "core/modules/search/module.json"
+      ],
+      "documentation": [],
+      "risks": [
+        "Turning Search off removes the module from drafts, published pages, and templates. Turning it back on does not put it back."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/modules/search/docs/search.json": "697bfd0e1dc41885a5187a09f9be84c2ae33aaf97645e6de9ad8bf6c068a5f63",
+    "core/modules/search/module.html": "b6e2f8a21b791e4346ac8707d34af1de015580de49b60f05ed94c56896d16e70",
+    "core/modules/search/module.json": "685dc5ba203f5041a4e49dc3f8dc9b508717a7cee34a74e7def056564ea3487e"
+  },
+  "texts": {
+    "core/modules/search/docs/search.json": "{\n  \"owner\": \"module:search\",\n  \"id\": \"search-module\",\n  \"title\": \"Search module\",\n  \"place\": \"content\",\n  \"order\": 132,\n  \"routing\": [\n    [\n      \"The Search module on a page\",\n      \"Search module\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"Use this section for the Search module. It is available while the Search extension is on. Turning Search off removes the module from pages and templates.\"\n    },\n    {\n      \"kind\": \"ul\",\n      \"items\": [\n        \"Place it on a template or a page. New pages copy the template at the time they are created. A template change does not add the module to pages that already exist.\",\n        \"Extra-small and small screens stack Browse & filter in this module's place. Medium, large, and extra-large use the stacked or overlay choice on the Search extension. Overlay covers the left of the page and does not change module width.\",\n        \"One Search module on a page is enough. The sections, their subtitles, and their order are set on the Search extension.\"\n      ]\n    }\n  ]\n}\n",
+    "core/modules/search/module.html": "<!-- Search is drawn by the application. This file keeps the module in the theme list. -->\n",
+    "core/modules/search/module.json": "{\n  \"id\": \"search\",\n  \"name\": \"Search\",\n  \"version\": \"0.2.0\",\n  \"defaultLayout\": \"default\",\n  \"layouts\": [\n    {\n      \"id\": \"default\",\n      \"name\": \"Default\"\n    }\n  ]\n}\n"
+  }
+}

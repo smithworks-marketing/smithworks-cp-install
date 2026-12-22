@@ -1,0 +1,42 @@
+{
+  "owner": "core",
+  "id": "extensions",
+  "title": "Extensions",
+  "place": "extensions",
+  "order": 230,
+  "routing": [
+    [
+      "Turning an extension on or off",
+      "Extensions"
+    ],
+    [
+      "Where an extension keeps data for a signed-in person",
+      "Person data"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is which extensions are on, or whether one can be turned off."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Extensions. Search finds an extension by name. Status limits the list to On, Off, or Update available. Category limits the list to Provided or Custom. Any shows every installed extension. Provided is an extension that comes with the core. Custom is an extension in this site's custom folder. Columns: Name, Category, Summary, Status, Required by, and a pencil. Click a heading to sort that column. A heading shows an arrow for the current sort. Name starts in ascending order. The pencil opens that extension. The tabs are Configure and Access. Configure holds the status, Enable or Disable, and a link to that extension's screen when it has one. Disable asks first. Enable does not. Access holds the roles. Save access stays gray until a role changes.",
+        "This page lists the extensions this site has installed. It does not install one and it does not delete tables. An optional extension that is not installed is listed on Status under Available. Install there copies that extension and its documentation and turns it on. When Status can apply an update for an extension, Status says Update available. Those words open Status. An update that is only waiting does not say Update available. Turning an extension off is saved for this install. It stays installed. A new deploy does not turn it back on and does not remove it. Remove, on Status, deletes that extension's documentation and records it removed. The Remove confirmation links the word Disable to that extension's Configure tab. Deleting the extension folder does not disable it and does not remove it. The next build puts the folder back, and the extension turns on with its documentation, unless Remove was used.",
+        "The core requires Identity, Organizations, People, Permissions, Admin, Placement, Themes, Pages, Cache, and App Analytics. Status says On. Required by says Core. Those stay enabled. The view offers no Disable.",
+        "Data Tables, Files, Forms, Search, Dashboards, the Management API, and AI can be disabled when no enabled extension depends on them.",
+        "AI can save a key for Grok, OpenAI, and Anthropic at the same time. Another extension chooses one provider for each request and can send a separate request to each connected provider. The request names the calling extension, the provider, the model, the input, and resources. Resources are prevent, encourage, or require. AI sends that request and returns the text with the same provider, the same model, and the same resources choice. It does not switch provider and it does not send one request to more than one provider. The calling extension keeps the instructions. A module asks its own extension. The AI section is that contract. Anthropic requires a length, so the request sends 4096 when the caller does not name one.",
+        "An AI - Name extension declares AI enablement. AI prints that extension's provider, model, Test, and training on its Configure tab. The calling extension keeps its own job. A custom extension follows the same declaration. Versions is the rule for that custom extension's version.",
+        "Resend and Notifications turn on and off together. Turning Resend on turns Notifications on. Turning Resend off turns Notifications off. Notifications has no Enable until Resend is on, and it has no Disable while Resend is on. The Notifications extension says whether Resend is ready to send, and it links to Emails. Forms does not require Notifications. Search depends on Pages and Files. Data Tables, Dashboards, and the Management API depend on Pages. Enabling an installed extension enables an installed dependency. It does not install a dependency that this site has not installed. A dependency offers no Disable while the extension that needs it is on.",
+        "Disabling an extension hides its admin screens and its public route. Data table listings hide with Data Tables. The customer home stays available when Dashboards is off. Published file addresses stay available when Files is off, and new uploads stop.",
+        "Every extension has an Access tab. Configure extension permissions and Configure extension each have a selected role. Staff can always do both. A role has to be selected. If it were not, only Staff could. The role on Configure extension permissions can change these roles. Save access stays gray until one of those roles changes.",
+        "Some extensions also show Use extension or Edit extension when those are different jobs. Files can be used by an authenticated person and edited by a Content Manager. Dashboards can be used by an authenticated person and edited by a Dashboard Manager. Forms can be edited by a Content Manager. Search can be used by an authenticated person.",
+        "People starts with User Manager on Configure extension. Pages and Placement start with Content Manager. Dashboards start with Dashboard Manager. The rest start with Admin. Those roles are visible on the extension.",
+        "Identity and Placement have no separate configure screen. Placement fields stay on the page editor. Announcements and site scripts belong to Pages. Privacy is its own screen. Resend is the extension page. Its tabs are Resend Connect, API Connect, Access, and Organizations. Both of its roles start as Admin. It has no Use extension, because sending is that page.",
+        "Where a screen goes is the rule for which Admin group a new extension joins.",
+        "The extension that owns a feature owns the data saved for a signed-in person. Another module uses that extension's route. It does not keep a second copy. Person data is the rule."
+      ]
+    }
+  ]
+}

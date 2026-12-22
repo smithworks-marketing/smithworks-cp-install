@@ -1,0 +1,32 @@
+{
+  "owner": "core",
+  "id": "screen-place",
+  "title": "Where a screen goes",
+  "place": "extensions",
+  "order": 260,
+  "routing": [
+    [
+      "Where a new extension's screen goes in the Admin menu",
+      "Where a screen goes"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when a new extension needs a place in the Admin menu. One screen belongs to one group. The group is the job the person is doing when they open it. The names below are the screens on this install, in menu order. A new group is a new job that fits none of these. Documentation for that screen follows Documentation files."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "extension.json names the route. The menu line is added with the other screens in that group. The screen stays out of the menu while the extension is off. An extension whose only screen is its own setup stays on Settings, then Extensions. Resend is that kind of extension. Get help is the ? menu and the button at the bottom of every page. That button can be moved or hidden from the Get help extension.",
+        "Writing or publishing something the site shows or sends goes in Content. The screens are Pages, Emails, Subscriptions, Dashboards, Announcements, Forms, Templates, Modules, Panels, Menus, Data tables, and Files.",
+        "A person, a company, a list, or the sale around that account goes in Contacts. The screens are Contacts, Lists, and Properties. Leads, deals, orders, and licenses are not screens on this install.",
+        "A sign-in account, an organization, a team, a role, or how someone signs in goes in People. The screens are User Accounts, Organizations, Email sending, HubSpot, Teams, and Permissions. The Permissions page is titled Permissions and Roles. HubSpot here connects one organization. Google sign-in and MFA are not on this install.",
+        "The logo, the colors, the type, the header, the footer, the login screen, or the unsubscribe page goes in Appearance. The screens are Theme, Header, Footer, Login, and Unsubscribe.",
+        "A count over time, or the log of admin actions, goes in Analytics. The screens are Site visits, Email, App Analytics, and Page not found. Site visits is the traffic report. Email is one row per sent email. App Analytics is the admin action log. Page not found holds the missed-address report and the page people see.",
+        "Changing the install goes in Settings. The screens are Site information, Privacy, Site scripts, Google Analytics, Backups, Status, HubSpot, Extensions, Cache, and API keys. HubSpot here connects the site bucket. API keys on that screen chooses which roles can create a key.",
+        "A person's own account goes under the user icon, not under Admin. The tabs are User Settings, API Keys, and Preferences. API Keys there is that person's own keys. Preferences holds Subscriptions."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "owner": "extension:five-star",
+  "id": "five-star",
+  "title": "5 Star",
+  "place": "pages",
+  "order": 132,
+  "routing": [
+    ["Rate a page, or show that page's stars", "5 Star"],
+    ["A module that prints the 5 Star rating", "5 Star"],
+    ["Search for top rated pages", "5 Star"]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when a page collects a star rating, or when another module prints that same rating."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Extensions, then 5 Star. On the development site, Development also opens 5 Star settings. Configure holds Commenting. Off stores stars only. Collect stores a comment with the rating and does not print it. Collect and display prints a comment where a placement asks for comments. Rated star color starts as Utility Colors / Warning. Not-rated star color starts as Utility Colors / Light. An admin can change both colors. Access holds See ratings and Give a rating. See ratings starts at Anonymous User. Give a rating starts at Authenticated User. Anonymous User cannot give a rating. An unverified account is treated with a signed-out visitor.",
+        "A rating belongs to the page. One person has one rating on that page, and that person can change it. Stars are whole numbers from 1 to 5. The total is the average and the count. Two placements on the same page show the same total.",
+        "The 5 Star module is offered while 5 Star is on. Turning 5 Star off hides that module and every rating slot. The saved ratings stay. Turning 5 Star back on returns them.",
+        "Rating opens a dialog. After a person rates, that person's stars are stored. A signed-out visitor who cannot rate is asked to sign in. Request an account appears only when Appearance, then Login, has Request an account on. That request is saved and waits for a staff member. It does not create the account in the dialog.",
+        "Another module or extension uses this same system. It does not keep its own stars, comments, or totals. It checks that 5 Star is on. If 5 Star is off, it leaves the rating out and keeps the rest of its layout. It asks 5 Star for that page's rating. It prints only the pieces that module needs. A click that rates opens the same 5 Star dialog. The save, the one-rating-per-person rule, commenting, Sign in, and Request an account stay in 5 Star.",
+        "The host chooses placement and display. 5 Star chooses who can see, who can rate, and whether comments are collected or collected and displayed. A host cannot print comments when Commenting is Collect, and it cannot let a visitor rate when Give a rating does not include that visitor.",
+        "A host prints this slot: a box with data-five-star, data-page-id set to the page id, and data-display set to stars, total, comments, or people. Stars prints the stars. Total prints the stars, the average, and the count. Comments adds the comments when Collect and display is on. People adds each person's stars and comment when Collect and display is on. The page script fills that slot. A custom module in the site folder uses the same slot. A core update leaves that custom folder in place. The custom module keeps its own version. It does not copy 5 Star files into the custom folder.",
+        "A page header can print the stars beside the other facts on that header. The header asks 5 Star for the page rating and opens the same rating dialog. Comments can stay off that header and appear in the 5 Star module lower on the page. The header switch for that rating shows while 5 Star is on. Off, or 5 Star off, the header prints with no rating slot.",
+        "When 5 Star is on, Search can include a Top rated section. That section starts off. Turning it on lists pages that have a rating, highest average first, and Only top rated limits Search results to those pages. A visitor who cannot see ratings does not see that section. Turning 5 Star off hides the section. Turning 5 Star back on returns it in its saved place."
+      ]
+    }
+  ]
+}

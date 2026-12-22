@@ -1,0 +1,12 @@
+{
+  "id": "permissions",
+  "name": "Permissions",
+  "summary": "Groups and the presets they grant.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/groups"
+  ],
+  "order": 40,
+  "configureHref": "/admin/groups"
+}

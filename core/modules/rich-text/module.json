@@ -1,0 +1,12 @@
+{
+  "id": "rich-text",
+  "name": "Rich text",
+  "version": "0.1.0",
+  "defaultLayout": "default",
+  "layouts": [
+    {
+      "id": "default",
+      "name": "Default"
+    }
+  ]
+}

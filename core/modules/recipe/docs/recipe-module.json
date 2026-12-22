@@ -1,0 +1,34 @@
+{
+  "owner": "module:recipe",
+  "id": "recipe-module",
+  "title": "Recipe module",
+  "place": "content",
+  "order": 119,
+  "routing": [
+    [
+      "A recipe page, or scaling ingredients",
+      "Recipe module"
+    ],
+    [
+      "Changing the width of the ingredients column",
+      "Recipe module"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Recipe module. The page title, the author, the favorite, and the tags stay on Headlines. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Recipe module exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Content holds the picture, the introduction, prep time, cook time, servings, serving size, ingredient rows, instructions, notes, and nutrition. The picture sits beside the title and stays off the page when empty. An ingredient row has an amount, a unit, and the item. A row with only words is a line in the list. Nutrition is calories, carbs, fiber, sugar, fat, and protein. An empty nutrition field stays off the page.",
+        "The Layout tab starts with one layout, named Default. Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 40 above, 0 on the right, 40 below, and 0 on the left.",
+        "Scale changes the amounts in the browser. The choices are one half, one, two, three, and any number. Grams round to a whole number. Other amounts keep two decimals. Words stay as written.",
+        "A handle on the line between the ingredients and the instructions changes the ingredients column width. The line stays quiet. The handle is easy to see. The column starts at its narrow width and can be made wider, up to 500 pixels. That width is kept for every recipe page in this browser. A new visitor, or a browser with no saved width, starts at the narrow width. The handle is left off when the columns are stacked.",
+        "Print sends the page to the printer and records that print in Activity.",
+        "Search finds the introduction, the times, the servings, the ingredients, the instructions, the notes, and the nutrition fields along with the page title and tags."
+      ]
+    }
+  ]
+}
