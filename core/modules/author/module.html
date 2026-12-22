@@ -1,0 +1,22 @@
+{{#default}}
+<section class="sw-module sw-author {{layoutClass}} {{cover}} {{heightClass}} {{moduleClass}} {{contentColorClass}}"{{#moduleId}} id="{{moduleId}}"{{/moduleId}}{{#linkContext}} data-link-color="{{linkContext}}"{{/linkContext}} style="{{sectionStyle}}">
+  <div class="sw-author-outer sw-width-{{outerWidth}}" style="{{outerStyle}}">
+    {{#overlay}}<span class="sw-author-overlay" aria-hidden="true"></span>{{/overlay}}
+    <div class="sw-author-inner sw-width-{{innerWidth}} sw-align-{{textAlign}}" style="{{innerStyle}}">
+      {{#innerOverlay}}<span class="sw-author-overlay" aria-hidden="true"></span>{{/innerOverlay}}
+      <div class="sw-author-card">
+        {{#showImage}}
+        <div class="sw-author-photo">
+          {{#image}}<img src="{{image}}" alt="{{name}}">{{/image}}
+          {{^image}}<span class="sw-author-initials" aria-hidden="true">{{initials}}</span>{{/image}}
+        </div>
+        {{/showImage}}
+        <div class="sw-author-copy">
+          {{#showName}}{{#name}}<h3>About {{#nameHref}}<a href="{{nameHref}}">{{name}}</a>{{/nameHref}}{{^nameHref}}{{name}}{{/nameHref}}</h3>{{/name}}{{/showName}}
+          {{#showBio}}{{#bioHtml}}<div class="sw-author-bio {{textStyleClass}}">{{{bioHtml}}}</div>{{/bioHtml}}{{/showBio}}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{/default}}

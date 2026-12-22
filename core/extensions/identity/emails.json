@@ -1,0 +1,13 @@
+[
+  {
+    "key": "password-reset",
+    "title": "Password reset",
+    "type": "confirmation",
+    "subject": "Reset your Smithworks password",
+    "instances": [
+      { "id": "reset-heading", "module": "headers", "settings": { "text": "Reset your password", "level": "h1" } },
+      { "id": "reset-copy", "module": "rich-text", "settings": { "html": "<p>Set a new password for your account.</p><p>This link works for one hour. If you did not ask for it, you can ignore this email.</p>" } },
+      { "id": "reset-button", "module": "buttons", "settings": { "label": "Choose a new password", "href": "{link}", "align": "left" } }
+    ]
+  }
+]

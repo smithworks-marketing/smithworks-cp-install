@@ -1,0 +1,42 @@
+.sw-listing { display: grid; gap: 0.75rem; }
+.sw-listing ul { margin: 0; padding-left: 1.2rem; }
+.public-frame .sw-listing.is-list .sw-listing-simple { list-style: none; margin: 0; padding: 0; display: grid; }
+.public-frame .sw-listing.is-list .sw-listing-simple li { border-bottom: 1px solid var(--borders, #e5e7ea); }
+.public-frame .sw-listing.is-list .sw-listing-simple li:last-child { border-bottom: 0; }
+.public-frame .sw-listing.is-list .sw-listing-simple a { display: block; padding: 0.85rem 0; }
+.public-frame .sw-listing-pager { display: flex; gap: 1rem; margin: 1rem 0 0; }
+.public-frame .sw-listing.is-section .sw-listing-rows { display: grid; gap: 2rem; }
+.public-frame .sw-section-hit,
+.public-frame .sw-section-row { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.5rem; align-items: center; color: inherit; text-decoration: none; }
+.public-frame .sw-section.is-right .sw-section-hit,
+.public-frame .sw-section.is-right .sw-section-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.public-frame .sw-section.is-right .sw-section-media { order: 2; }
+.public-frame .sw-section.is-copy .sw-section-hit,
+.public-frame .sw-section.is-copy .sw-section-row { grid-template-columns: 1fr; }
+.public-frame .sw-section-media img { display: block; width: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; border-radius: var(--bs-border-radius, var(--border_radius, 4px)); }
+.public-frame .sw-section-copy h3 { margin: 0 0 0.5rem; }
+.public-frame .sw-section-actions { margin: 1rem 0 0; }
+.public-frame .sw-listing.is-section a.sw-section-hit:not(.btn),
+.public-frame .sw-listing.is-section a.sw-section-hit:not(.btn):hover,
+.public-frame .sw-listing.is-section a.sw-section-hit:not(.btn):focus,
+.public-frame .sw-listing.is-section a.sw-section-hit:not(.btn):active,
+.public-frame .sw-listing.is-section a.sw-section-hit:not(.btn):visited,
+.public-frame .sw-listing.is-section a.sw-section-hit a:not(.btn),
+.public-frame .sw-listing.is-section a.sw-section-hit a:not(.btn):hover,
+.public-frame .sw-listing.is-section a.sw-section-hit a:not(.btn):focus,
+.public-frame .sw-listing.is-section a.sw-section-hit a:not(.btn):active,
+.public-frame .sw-listing.is-section a.sw-section-hit a:not(.btn):visited {
+  color: inherit;
+  font-family: inherit;
+  text-decoration: none;
+}
+.public-frame .sw-listing.is-section a.sw-section-hit .sw-card-tag,
+.public-frame .sw-listing.is-section a.sw-section-hit:hover .sw-card-tag { background: #fff; color: var(--primary, #005287); border-color: var(--primary, #005287); }
+.public-frame .sw-listing.is-section a.sw-section-hit .sw-card-tag:hover { background: var(--primary, #005287); color: #fff; border-color: #fff; }
+@media (max-width: 767px) {
+  .public-frame .sw-section-hit,
+  .public-frame .sw-section-row,
+  .public-frame .sw-section.is-right .sw-section-hit,
+  .public-frame .sw-section.is-right .sw-section-row { grid-template-columns: 1fr; }
+  .public-frame .sw-section.is-right .sw-section-media { order: 0; }
+}

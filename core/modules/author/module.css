@@ -1,0 +1,19 @@
+.public-frame .sw-author { position: relative; isolation: isolate; width: 100%; display: flex; flex-direction: column; }
+.public-frame .sw-author-outer { flex: 1 1 auto; display: flex; flex-direction: column; background-color: var(--sw-hero-bg, transparent); background-image: var(--sw-hero-image, none); background-repeat: no-repeat; background-size: cover; background-position: var(--sw-hero-position, center center); }
+.public-frame .sw-author-inner { background-color: var(--sw-inner-bg, transparent); background-image: var(--sw-inner-image, none); background-repeat: no-repeat; background-size: cover; background-position: var(--sw-inner-position, center center); border-radius: var(--bs-border-radius, var(--border_radius, 4px)); }
+.public-frame .sw-author-overlay { position: absolute; inset: 0; z-index: 0; background: var(--sw-hero-overlay, transparent); pointer-events: none; }
+.public-frame .sw-author-inner > .sw-author-overlay { background: var(--sw-inner-overlay, transparent); }
+.public-frame .sw-author-outer, .public-frame .sw-author-inner { position: relative; z-index: 1; margin-left: auto; margin-right: auto; }
+.public-frame .sw-author-card { position: relative; z-index: 1; display: flex; gap: 1.25rem; align-items: flex-start; background: var(--light, #fff); color: var(--body_color, #182120); padding: 25px; border: 1px solid var(--borders, rgba(24, 33, 32, 0.25)); border-radius: var(--bs-border-radius, var(--border_radius, 4px)); }
+.public-frame .sw-author-photo { flex: 0 0 auto; }
+.public-frame .sw-author-photo img, .public-frame .sw-author-initials { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.public-frame .sw-author-initials { display: grid; place-items: center; background: var(--primary, #005287); color: #fff; font-weight: 700; }
+.public-frame .sw-author-copy { min-width: 0; }
+.public-frame .sw-author-copy h3 { margin: 0 0 0.5rem; }
+.public-frame .sw-author-bio > :first-child { margin-top: 0; }
+.public-frame .sw-author-bio > :last-child { margin-bottom: 0; }
+.public-frame .sw-author.has-content-color .sw-author-copy,
+.public-frame .sw-author.has-content-color .sw-author-copy h3 { color: var(--sw-content-color); }
+@media (max-width: 767px) {
+  .public-frame .sw-author-card { flex-direction: column; }
+}

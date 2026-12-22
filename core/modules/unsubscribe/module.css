@@ -1,0 +1,41 @@
+.public-frame .sw-unsubscribe { position: relative; isolation: isolate; width: 100%; display: flex; flex-direction: column; }
+.public-frame .sw-unsubscribe-outer { flex: 1 1 auto; display: flex; flex-direction: column; background-color: var(--sw-hero-bg, transparent); background-image: var(--sw-hero-image, none); background-repeat: no-repeat; background-size: cover; background-position: var(--sw-hero-position, center center); }
+.public-frame .sw-unsubscribe-inner { background-color: var(--sw-inner-bg, transparent); background-image: var(--sw-inner-image, none); background-repeat: no-repeat; background-size: cover; background-position: var(--sw-inner-position, center center); border-radius: var(--bs-border-radius, var(--border_radius, 4px)); }
+.public-frame .sw-unsubscribe.has-cover { min-height: 18rem; }
+.public-frame .sw-unsubscribe.sw-height-custom { min-height: var(--sw-height, 700px); }
+.public-frame .sw-unsubscribe.sw-height-full { min-height: 100vh; }
+.public-frame .sw-unsubscribe.sw-valign-top, .public-frame .sw-unsubscribe.sw-valign-top > .sw-unsubscribe-outer { justify-content: flex-start; }
+.public-frame .sw-unsubscribe.sw-valign-middle, .public-frame .sw-unsubscribe.sw-valign-middle > .sw-unsubscribe-outer { justify-content: center; }
+.public-frame .sw-unsubscribe.sw-valign-bottom, .public-frame .sw-unsubscribe.sw-valign-bottom > .sw-unsubscribe-outer { justify-content: flex-end; }
+.public-frame .sw-unsubscribe-overlay { position: absolute; inset: 0; z-index: 0; background: var(--sw-hero-overlay, transparent); pointer-events: none; }
+.public-frame .sw-unsubscribe-inner > .sw-unsubscribe-overlay { background: var(--sw-inner-overlay, transparent); }
+.public-frame .sw-unsubscribe-outer, .public-frame .sw-unsubscribe-inner { position: relative; z-index: 1; margin-left: auto; margin-right: auto; }
+.public-frame .sw-unsubscribe-inner > :not(.sw-unsubscribe-overlay) { position: relative; z-index: 1; }
+.public-frame .sw-unsubscribe.has-content-color,
+.public-frame .sw-unsubscribe.has-content-color .sw-unsubscribe-intro { color: var(--sw-content-color); }
+.public-frame .sw-unsubscribe[data-link-color="dark"] a:not([style*="color"]) { color: var(--link_color_dark_bg, #a6cee4); }
+.public-frame .sw-unsubscribe[data-link-color="light"] a:not([style*="color"]) { color: var(--link_color, #0072b2); }
+.public-frame .sw-unsubscribe-intro { margin: 0 0 1rem; }
+.public-frame .sw-unsubscribe-form { margin: 0; }
+.public-frame .sw-unsubscribe-choice { display: block; margin: 0.6rem 0; }
+.public-frame .sw-unsubscribe-inner.sw-align-center .sw-unsubscribe-form .actions { justify-content: center; }
+.public-frame .sw-unsubscribe-inner.sw-align-right .sw-unsubscribe-form .actions { justify-content: flex-end; }
+@media (min-width: 992px) and (max-width: 1199px) {
+  .public-frame .sw-unsubscribe.has-height-desktop.sw-height-desktop-default { min-height: 0; }
+  .public-frame .sw-unsubscribe.has-height-desktop.sw-height-desktop-custom { min-height: var(--sw-height-desktop, 700px); }
+  .public-frame .sw-unsubscribe.has-height-desktop.sw-height-desktop-full { min-height: 100vh; }
+}
+@media (max-width: 991px) {
+  .public-frame .sw-unsubscribe.has-height-tablet.sw-height-tablet-default { min-height: 0; }
+  .public-frame .sw-unsubscribe.has-height-tablet.sw-height-tablet-custom { min-height: var(--sw-height-tablet, 700px); }
+  .public-frame .sw-unsubscribe.has-height-tablet.sw-height-tablet-full { min-height: 100vh; }
+  .public-frame .sw-unsubscribe-outer { background-image: var(--sw-hero-image-md, var(--sw-hero-image, none)); background-position: var(--sw-hero-position-md, var(--sw-hero-position, center center)); }
+  .public-frame .sw-unsubscribe-inner { background-image: var(--sw-inner-image-md, var(--sw-inner-image, none)); background-position: var(--sw-inner-position-md, var(--sw-inner-position, center center)); }
+}
+@media (max-width: 767px) {
+  .public-frame .sw-unsubscribe.has-height-mobile.sw-height-mobile-default { min-height: 0; }
+  .public-frame .sw-unsubscribe.has-height-mobile.sw-height-mobile-custom { min-height: var(--sw-height-mobile, 700px); }
+  .public-frame .sw-unsubscribe.has-height-mobile.sw-height-mobile-full { min-height: 100vh; }
+  .public-frame .sw-unsubscribe-outer { background-image: var(--sw-hero-image-sm, var(--sw-hero-image-md, var(--sw-hero-image, none))); background-position: var(--sw-hero-position-sm, var(--sw-hero-position-md, var(--sw-hero-position, center center))); }
+  .public-frame .sw-unsubscribe-inner { background-image: var(--sw-inner-image-sm, var(--sw-inner-image-md, var(--sw-inner-image, none))); background-position: var(--sw-inner-position-sm, var(--sw-inner-position-md, var(--sw-inner-position, center center))); }
+}

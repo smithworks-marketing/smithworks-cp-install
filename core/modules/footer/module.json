@@ -1,0 +1,12 @@
+{
+  "id": "footer",
+  "name": "Footer",
+  "version": "0.1.0",
+  "defaultLayout": "stacked",
+  "layouts": [
+    {
+      "id": "stacked",
+      "name": "Stacked"
+    }
+  ]
+}

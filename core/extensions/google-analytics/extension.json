@@ -1,0 +1,10 @@
+{
+  "id": "google-analytics",
+  "name": "Google Analytics",
+  "summary": "Add a measurement ID or a Tag Manager container. Only one tag runs, on content pages after Analytics is accepted.",
+  "required": false,
+  "dependsOn": [],
+  "routes": ["/admin/google-analytics"],
+  "order": 128,
+  "configureHref": "/admin/google-analytics"
+}

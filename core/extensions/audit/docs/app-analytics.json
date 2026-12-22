@@ -1,0 +1,25 @@
+{
+  "owner": "extension:audit",
+  "id": "app-analytics",
+  "title": "App Analytics",
+  "place": "settings",
+  "order": 254,
+  "routing": [
+    [
+      "The admin action log",
+      "App Analytics"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the log of admin actions. A row cannot be edited or deleted from this screen."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Analytics, then App Analytics. Filter uses Action and Organization. Filter applies them. All leaves the organization open. Search covers the action and the target. Columns are Time, Action, Target, Result, and Organization. Columns can be shown, hidden, sorted, and reordered. That layout is saved for the person who set it. Time uses the stored time. An organization that is not on the row is a dash."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "owner": "module:media",
+  "id": "media",
+  "title": "Media",
+  "place": "content",
+  "order": 114,
+  "routing": [
+    [
+      "A picture or video module",
+      "Media"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Media module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Media exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Media is the module to use when a page needs a picture or a video with writing and buttons. Rich text stays for a page that only needs headings and text.",
+        "Content holds a headings repeater, one media choice, one text box, and a button repeater. The media choice is an image from the file library, a YouTube or Vimeo link or embed code, or an uploaded MP4 or WebM from the file library. One of those shows at a time. A link from another site is left out. The text box has 15 pixels below it when buttons follow.",
+        "The Layout tab starts with Default, Media left, and Media right. Default stacks the headings, the media, the text, and the buttons. Media left and Media right put the media beside that writing. On a phone the media stacks above the writing. Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 40 above, 0 on the right, 40 below, and 0 on the left. Module height includes Full Screen.",
+        "Style holds Module outer, Module inner, and Content styles. Content styles color headings set to Auto and the text, and set the alignment. Left is the start. A heading with its own color keeps it. Words that already have a color keep it.",
+        "The page template calls this module. A page that already has a heading, text, and an image in the older text and media fields keeps those in this module, with the image on the side it had, before the page is saved again."
+      ]
+    }
+  ]
+}

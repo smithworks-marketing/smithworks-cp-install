@@ -1,0 +1,14 @@
+{
+  "id": "data-tables",
+  "name": "Data Tables",
+  "summary": "Company tables and table listings.",
+  "required": false,
+  "dependsOn": [
+    "pages"
+  ],
+  "routes": [
+    "/admin/tables"
+  ],
+  "order": 90,
+  "configureHref": "/admin/tables"
+}

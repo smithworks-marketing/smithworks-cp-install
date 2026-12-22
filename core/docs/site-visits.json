@@ -1,0 +1,30 @@
+{
+  "owner": "core",
+  "id": "site-visits",
+  "title": "Site visits",
+  "place": "settings",
+  "order": 250,
+  "routing": [
+    [
+      "Visits, sources, bounce rate, or time on a page",
+      "Site visits"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is about visits, where they came from, or how long people stayed."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Analytics, then Site visits. The ranges are Last 7 days, Last 28 days, and Last 90 days. Last 28 days is the start. The tabs are Overview, Pages, and Visitors.",
+        "Overview lists visits, visitors, sessions, bounce rate, and average time on page. It also lists how many visitors are new and how many are returning. Sources are Direct, Search, Referral, Email, Answer engines, and Social. Sessions is how many visits from that source started a session. A campaign is listed when the address carried one. Device is Desktop, Mobile, or Tablet.",
+        "A session lasts 30 minutes. Another page in that time stays in the same session and keeps the source from the first page. Bounce rate is the share of sessions that opened one page. On Pages, bounce rate is the share of entrances that were the only page in the session. Average time is how long a page stayed open. It stops at 30 minutes. A page that never reported a time is left out of the average.",
+        "Pages lists each address with the title, visits, visitors, entrances, bounce rate, and average time. Entrances is how many sessions started on that page. Search covers the address and the title. Click a heading to sort that column.",
+        "Visitors lists a signed-in person, the email, the visits, and the last time. Last seen uses the site timezone. Someone who is not signed in is counted on Overview and is not a row here.",
+        "A visit is recorded on a public page when measuring visits is allowed. Admin screens are left out. With the privacy choice on, a visitor who has not accepted analytics is left out. A signed-in person is included. The same visit is not counted again when the session refreshes."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "version": "0.1.0",
+  "tag": "v0.1.0",
+  "commit": "29008f416be5d9f62f89c74c41a26d26112b2fa9",
+  "testing": true,
+  "ahead": true,
+  "developmentHosts": ["cp.smithworks.marketing"]
+}
