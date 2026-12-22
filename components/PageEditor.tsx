@@ -44,6 +44,8 @@ export function PageEditor({
   headlinesLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
   recipeHtml = "",
   recipeLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
+  fiveStarHtml = "",
+  fiveStarLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
   headlineTags,
   headlineWhen = "",
   richTextOnly = false,
@@ -86,6 +88,8 @@ export function PageEditor({
   headlinesLayouts?: ModuleLayouts;
   recipeHtml?: string;
   recipeLayouts?: ModuleLayouts;
+  fiveStarHtml?: string;
+  fiveStarLayouts?: ModuleLayouts;
   headlineTags?: string[];
   headlineWhen?: string;
   richTextOnly?: boolean;
@@ -225,7 +229,7 @@ export function PageEditor({
           ))}
         </div>
         <div className={size === "xl" ? "editor-canvas is-full" : "editor-canvas"}>
-          <EditorPreview width={PREVIEW_WIDTH[size]} size={size} themeVars={themeVars} bootstrapCss={bootstrapCss} fontCss={fontCss} themeCss={themeCss} model={{ ...preview, blocks: preview.blocks?.filter((block) => !removedModules.includes(block.module)) }} selected={selected} onSelect={(id) => { setTab("content"); setSelected(id); formRef.current?.dispatchEvent(new CustomEvent("preview-module", { detail: id })); }} heroHtml={heroHtml} heroLayouts={heroLayouts} mediaHtml={mediaHtml} mediaLayouts={mediaLayouts} cardsHtml={cardsHtml} cardsLayouts={cardsLayouts} richTextHtml={richTextHtml} richTextLayouts={richTextLayouts} listingHtml={listingHtml} listingPages={listingPages} authorHtml={authorHtml} authorLayouts={authorLayouts} authorProfile={authorProfile} headlinesHtml={headlinesHtml} headlinesLayouts={headlinesLayouts} recipeHtml={recipeHtml} recipeLayouts={recipeLayouts} headlineTags={headlineTags} headlineWhen={headlineWhen} richTextOnly={richTextOnly} searchStudio={searchStudio} />
+          <EditorPreview width={PREVIEW_WIDTH[size]} size={size} themeVars={themeVars} bootstrapCss={bootstrapCss} fontCss={fontCss} themeCss={themeCss} model={{ ...preview, blocks: preview.blocks?.filter((block) => !removedModules.includes(block.module)) }} selected={selected} onSelect={(id) => { setTab("content"); setSelected(id); formRef.current?.dispatchEvent(new CustomEvent("preview-module", { detail: id })); }} heroHtml={heroHtml} heroLayouts={heroLayouts} mediaHtml={mediaHtml} mediaLayouts={mediaLayouts} cardsHtml={cardsHtml} cardsLayouts={cardsLayouts} richTextHtml={richTextHtml} richTextLayouts={richTextLayouts} listingHtml={listingHtml} listingPages={listingPages} authorHtml={authorHtml} authorLayouts={authorLayouts} authorProfile={authorProfile} headlinesHtml={headlinesHtml} headlinesLayouts={headlinesLayouts} recipeHtml={recipeHtml} recipeLayouts={recipeLayouts} fiveStarHtml={fiveStarHtml} fiveStarLayouts={fiveStarLayouts} headlineTags={headlineTags} headlineWhen={headlineWhen} richTextOnly={richTextOnly} searchStudio={searchStudio} />
         </div>
       </div>
       <div

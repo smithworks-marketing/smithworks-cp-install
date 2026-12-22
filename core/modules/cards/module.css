@@ -180,3 +180,7 @@
 .public-frame[data-preview-size="sm"] .sw-cards-footer.sw-align-sm-left { justify-content: flex-start; }
 .public-frame[data-preview-size="sm"] .sw-cards-footer.sw-align-sm-center { justify-content: center; }
 .public-frame[data-preview-size="sm"] .sw-cards-footer.sw-align-sm-right { justify-content: flex-end; }
+.public-frame .sw-cards.is-section .sw-section-rows { display: grid; gap: 2rem; }
+.public-frame .sw-cards.is-section .sw-section-copy :is(h1, h2, h3, h4, h5, h6, p) { margin: 0 0 0.5rem; }
+.public-frame .sw-cards.is-section .sw-section-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+.public-frame .sw-cards.is-section .sw-section-actions.is-stack { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; }

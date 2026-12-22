@@ -3,7 +3,7 @@ import path from "node:path";
 import { EXTENSIONS } from "@/lib/extensions";
 import { loadManifest } from "@/lib/data/manifest";
 import { themeInfo } from "@/lib/theme-fields";
-import { parseRelease, writableReleaseFile, type InstalledItem, type Release, type ReleaseChannel } from "@/lib/status";
+import { compareVersions, parseRelease, writableReleaseFile, type InstalledItem, type Release, type ReleaseChannel } from "@/lib/status";
 
 export type PublishedPointer = {
   version: string;
@@ -16,6 +16,7 @@ export type PublishedPointer = {
 
 const REPO = "smithworks-marketing/smithworks-cp";
 const CANONICAL = "https://cp.smithworks.marketing/api/releases";
+const CLIENT_CATALOG_LIMIT = 200000;
 
 export function readPublishedPointer(root = process.cwd()): PublishedPointer {
   const file = path.join(root, "install", "published.json");
@@ -77,6 +78,42 @@ export function readLocalReleases(root = process.cwd()) {
     ...readReleaseDir(path.join(root, "releases", "published"), true),
     ...readReleaseDir(path.join(root, "releases", "held"), false),
   ];
+}
+
+function withoutTexts(release: Release): Release {
+  return { ...release, texts: {} };
+}
+
+export function publishedCatalogBody(pointer: { version: string; tag: string; commit: string }, releases: Release[]) {
+  const newest = new Map<string, string>();
+  for (const release of releases) {
+    if (release.build) continue;
+    for (const item of release.items) {
+      const key = `${item.kind}:${item.id}`;
+      const current = newest.get(key);
+      if (!current || compareVersions(item.version, current) > 0) newest.set(key, item.version);
+    }
+  }
+  let slim = releases.map((release) => {
+    if (release.build) return withoutTexts(release);
+    const current = release.items.some((item) => newest.get(`${item.kind}:${item.id}`) === item.version);
+    return current ? release : withoutTexts(release);
+  });
+  const bodyFor = (list: Release[]) => JSON.stringify({
+    publishedVersion: pointer.version,
+    tag: pointer.tag,
+    commit: pointer.commit,
+    releases: list,
+  });
+  let body = bodyFor(slim);
+  if (body.length <= CLIENT_CATALOG_LIMIT) return body;
+  const ranked = slim.map((release, index) => ({ index, size: JSON.stringify(release.texts).length })).filter((item) => item.size > 2).sort((left, right) => right.size - left.size);
+  for (const item of ranked) {
+    slim = slim.map((release, index) => index === item.index ? withoutTexts(release) : release);
+    body = bodyFor(slim);
+    if (body.length <= CLIENT_CATALOG_LIMIT) return body;
+  }
+  return body;
 }
 
 export function extensionFileVersion(root: string, id: string) {

@@ -48,7 +48,7 @@ export default async function DashboardEditorPage({ params }: { params: Promise<
   return (
     <main className="editor-page">
       <DashboardStudio
-        modules={(await offeredContentModules()).filter((module) => module !== "search" && module !== "headlines")}
+        modules={(await offeredContentModules()).filter((module) => module !== "search" && module !== "headlines" && module !== "five-star")}
         id={dashboard.id}
         title={dashboard.title}
         personalizable={dashboard.personalizable}

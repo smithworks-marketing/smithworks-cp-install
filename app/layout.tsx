@@ -8,6 +8,7 @@ import { CardsSliderBoot } from "@/components/CardsSliderBoot";
 import { FormSubmitBoot } from "@/components/FormSubmitBoot";
 import { DocumentFrame } from "@/components/DocumentFrame";
 import { SessionRefresh } from "@/components/SessionRefresh";
+import { StaleBuildReload } from "@/components/StaleBuildReload";
 import { GetHelp } from "@/components/GetHelp";
 import { activeTheme, getSetting, highestRoleRank, listFontFiles } from "@/lib/data/operations";
 import { canOpenHelp } from "@/lib/extension-access";
@@ -84,6 +85,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CardsSliderBoot />
         <FormSubmitBoot />
         <SessionRefresh />
+        <StaleBuildReload />
         {measure ? <VisitBeacon /> : null}
         {extensionOff ? (
           <main className={pathname.startsWith("/admin") ? "wrap admin-theme" : "wrap"} id="content">

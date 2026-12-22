@@ -1,4 +1,5 @@
 import { registerFavoritesSearchSection } from "@/core/extensions/favorites/section";
+import { registerFiveStarSearchSection } from "@/core/extensions/five-star/section";
 
 let ready = false;
 
@@ -8,4 +9,5 @@ export function ensureSearchSections() {
   if (ready) return;
   ready = true;
   registerFavoritesSearchSection();
+  registerFiveStarSearchSection();
 }

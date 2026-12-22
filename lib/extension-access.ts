@@ -30,13 +30,13 @@ export const EXTENSION_ACCESS: Record<string, ExtensionAccessSet[]> = {
   forms: [permissions(), configure(), edit("content-manager")],
   notifications: [permissions(), configure()],
   search: [permissions(), configure(), use("authenticated")],
+  "five-star": [permissions(), configure(), { key: "use", label: "See ratings", defaultRole: "anonymous" }, { key: "edit", label: "Give a rating", defaultRole: "authenticated" }],
   dashboards: [permissions(), configure("dashboard-manager"), use("authenticated"), edit("dashboard-manager")],
   "data-tables": [permissions(), configure("content-manager")],
   "management-api": [permissions(), configure()],
   resend: [permissions(), configure()],
   ai: [permissions(), configure()],
   "ai-meta-descriptions": [permissions(), configure(), use("content-manager")],
-  "ai-nutrition": [permissions(), configure(), use("content-manager")],
   crm: [
     permissions(),
     configure("content-manager"),
@@ -89,6 +89,7 @@ export function readExtensionAccess(raw: string | null): ExtensionAccessMap {
       const sets: Partial<Record<AccessSet, string>> = {};
       for (const [key, role] of Object.entries(value)) {
         if (id === "search" && key === "use" && role === "anonymous") sets.use = "anonymous";
+        else if (id === "five-star" && key === "use" && role === "anonymous") sets.use = "anonymous";
         else if ((key === "permissions" || key === "configure" || key === "use" || key === "edit") && typeof role === "string" && accessRole(role)) sets[key] = role;
       }
       map[id] = sets;
@@ -109,6 +110,7 @@ export function extensionSetRole(stored: ExtensionAccessMap, id: string, key: Ac
   if (id === "get-help" && key === "permissions") return "admin";
   if (id === "get-help" && chosen === "staff") return "admin";
   if (id === "search" && key === "use" && chosen === "anonymous") return "anonymous";
+  if (id === "five-star" && key === "use" && (!chosen || chosen === "anonymous")) return "anonymous";
   if (chosen && accessRole(chosen)) return chosen;
   return spec?.defaultRole || "staff";
 }

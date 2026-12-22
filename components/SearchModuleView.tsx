@@ -14,6 +14,7 @@ export async function SearchModuleView() {
     author: params.get("author") || "",
     type: params.get("type") || "",
     saved: params.get("saved") || "",
+    top: params.get("top") || "",
     record: false,
   });
   return (
@@ -25,10 +26,12 @@ export async function SearchModuleView() {
         authorId={data.authorId}
         typeKey={data.type}
         saved={data.saved}
+        top={data.top}
         allTags={data.allTags}
         authors={data.authors}
         types={data.types}
         savedPages={data.savedPages}
+        ratedPages={data.ratedPages}
         signedIn={Boolean(data.person)}
       />
     </>

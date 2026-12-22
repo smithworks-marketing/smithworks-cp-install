@@ -107,12 +107,10 @@ export function loadDocFragments(root = process.cwd(), options: { themeKey?: str
   }
   readExtensionDocs(bases.packages, 6, fragments);
   readOwnedDir(bases.siteDocs, "site", 7, fragments);
-  readModuleDocs(path.join(root, "custom", "modules"), 8, fragments);
-  readExtensionDocs(path.join(root, "custom", "extensions"), 9, fragments);
   const custom = siteCustomRoot();
   if (custom) {
-    readModuleDocs(path.join(custom, "modules"), 10, fragments);
-    readExtensionDocs(path.join(custom, "extensions"), 11, fragments);
+    readModuleDocs(path.join(custom, "modules"), 8, fragments);
+    readExtensionDocs(path.join(custom, "extensions"), 9, fragments);
   }
   return fragments;
 }

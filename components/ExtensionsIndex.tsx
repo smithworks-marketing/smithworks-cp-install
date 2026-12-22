@@ -10,10 +10,11 @@ export type ExtensionRow = {
   summary: string;
   status: string;
   requiredBy: string;
+  category: string;
   update: boolean;
 };
 
-type Sort = "name" | "summary" | "status" | "requiredBy";
+type Sort = "name" | "summary" | "status" | "category" | "requiredBy";
 type Direction = "asc" | "desc";
 
 export function ExtensionsIndex({ rows }: { rows: ExtensionRow[] }) {
@@ -38,6 +39,7 @@ export function ExtensionsIndex({ rows }: { rows: ExtensionRow[] }) {
       <thead>
         <tr>
           <SortHeader label="Name" column="name" sort={sort} direction={direction} onSort={chooseSort} />
+          <SortHeader label="Category" column="category" sort={sort} direction={direction} onSort={chooseSort} />
           <SortHeader label="Summary" column="summary" sort={sort} direction={direction} onSort={chooseSort} />
           <SortHeader label="Status" column="status" sort={sort} direction={direction} onSort={chooseSort} />
           <SortHeader label="Required by" column="requiredBy" sort={sort} direction={direction} onSort={chooseSort} />
@@ -48,13 +50,14 @@ export function ExtensionsIndex({ rows }: { rows: ExtensionRow[] }) {
         {visible.length ? visible.map((extension) => (
           <tr key={extension.id}>
             <td>{extension.name}</td>
+            <td>{extension.category}</td>
             <td><TableClip text={extension.summary} cap /></td>
             <td>{extension.update ? <a href="/admin/status">{extension.status}</a> : extension.status}</td>
             <td>{extension.requiredBy}</td>
             <td><div className="row-actions"><TableIcon kind="edit" label={`Edit ${extension.name}`} href={`/admin/extensions/${extension.id}`} /></div></td>
           </tr>
         )) : (
-          <tr><td colSpan={5}>No extensions match.</td></tr>
+          <tr><td colSpan={6}>No extensions match.</td></tr>
         )}
       </tbody>
     </table></div>

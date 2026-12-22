@@ -21,6 +21,7 @@
         "Where: the public sign-in page, /login. Fields: Email, Password. Button: Sign in. Under the form, Forgot your username or password? and Request an account stay on the same page. The page uses the active theme, including the header, the footer, and the form fields. Field color, type, border, and background come from Forms. Field height comes from Buttons and Inputs. Appearance, then Login, sets the heading, those two switches, the width, the spacing, and the colors. Turning a switch off refuses that request everywhere, including a login module on another page.",
         "The account is a person row. The password is checked against the stored hash. A wrong email or password shows one message: That email or password is wrong.",
         "A staff session lasts 8 hours from sign-in. Leaving the page, or a new build, does not end it inside that time. A customer session idles out after 30 minutes and ends after 12 hours. An open customer page counts as activity and keeps that idle clock moving. Hiding the page or leaving it lets the customer clock run.",
+        "After this site is updated, an open sign-in page reloads. Sign in then uses the current page.",
         "Sign out is under the user icon at the right of the admin bar. It opens the sign-in page.",
         "A deactivated person cannot sign in. A customer whose only organization is archived cannot sign in."
       ]

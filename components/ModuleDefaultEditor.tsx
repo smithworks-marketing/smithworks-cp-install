@@ -13,6 +13,7 @@ import type { PublicFormSection } from "@/components/PublicForm";
 import { RichTextModuleEditor } from "@/components/RichTextModuleEditor";
 import { authorContent } from "@/lib/author-module";
 import { headlinesContent } from "@/lib/headlines-module";
+import { fiveStarContent } from "@/lib/five-star-module";
 import { recipeContent } from "@/lib/recipe-module";
 import { cardsContent, type CardsContent } from "@/lib/cards-module";
 import type { ListingPage } from "@/lib/content-kinds";
@@ -65,7 +66,7 @@ export function ModuleDefaultEditor({
   themeCss: string;
   formSections: Record<string, PublicFormSection[]>;
   formTitles: Record<string, string>;
-  html: { hero: string; cards: string; media: string; richText: string; listing?: string; author?: string; headlines?: string; recipe?: string };
+  html: { hero: string; cards: string; media: string; richText: string; listing?: string; author?: string; headlines?: string; recipe?: string; fiveStar?: string };
   listingPages?: ListingPage[];
   contentKinds?: Array<{ key: string; title: string }>;
   tagNames?: string[];
@@ -138,6 +139,7 @@ export function ModuleDefaultEditor({
         {module === "author" ? <RichTextModuleEditor {...shared} mode="author" content={authorContent(value)} layouts={layouts} /> : null}
         {module === "headlines" ? <RichTextModuleEditor {...shared} mode="headlines" content={headlinesContent(value)} layouts={layouts} /> : null}
         {module === "recipe" ? <RichTextModuleEditor {...shared} mode="recipe" content={recipeContent(value)} layouts={layouts} /> : null}
+        {module === "five-star" ? <RichTextModuleEditor {...shared} mode="five-star" content={fiveStarContent(value)} layouts={layouts} /> : null}
         {module === "form" ? <FormModuleEditor {...shared} content={value as FormModuleContent} forms={forms} layouts={layouts} /> : null}
         {module === "media" ? <MediaModuleEditor {...shared} content={value as MediaContent} layouts={layouts} pages={pages} /> : null}
         {module === "listing" ? <ListingModuleEditor {...shared} settings={value} layouts={layouts} pages={pages} kinds={contentKinds} tags={tagNames} /> : null}
@@ -149,7 +151,7 @@ export function ModuleDefaultEditor({
           ))}
         </div>
         <div className={size === "xl" ? "editor-canvas is-full" : "editor-canvas"}>
-          <EditorPreview width={PREVIEW_WIDTH[size]} size={size} themeVars={themeVars} bootstrapCss={bootstrapCss} fontCss={fontCss} themeCss={themeCss} model={preview} selected="" onSelect={() => undefined} heroHtml={html.hero} heroLayouts={layouts} mediaHtml={html.media} cardsHtml={html.cards} cardsLayouts={layouts} richTextHtml={html.richText} richTextLayouts={layouts} listingHtml={html.listing || ""} authorHtml={html.author || ""} authorLayouts={layouts} listingPages={listingPages} headlinesHtml={html.headlines || ""} recipeHtml={html.recipe || ""} recipeLayouts={layouts} only={module} searchStudio={searchStudio} />
+          <EditorPreview width={PREVIEW_WIDTH[size]} size={size} themeVars={themeVars} bootstrapCss={bootstrapCss} fontCss={fontCss} themeCss={themeCss} model={preview} selected="" onSelect={() => undefined} heroHtml={html.hero} heroLayouts={layouts} mediaHtml={html.media} cardsHtml={html.cards} cardsLayouts={layouts} richTextHtml={html.richText} richTextLayouts={layouts} listingHtml={html.listing || ""} authorHtml={html.author || ""} authorLayouts={layouts} listingPages={listingPages} headlinesHtml={html.headlines || ""} recipeHtml={html.recipe || ""} recipeLayouts={layouts} fiveStarHtml={html.fiveStar || ""} fiveStarLayouts={layouts} only={module} searchStudio={searchStudio} />
         </div>
       </div>
       <div
@@ -189,5 +191,6 @@ function stageModel(module: ContentModule, settings: Record<string, unknown>, fo
     author: module === "author" ? authorContent(settings) : null,
     headlines: module === "headlines" ? headlinesContent(settings) : null,
     recipe: module === "recipe" ? recipeContent(settings) : null,
+    fiveStar: module === "five-star" ? fiveStarContent(settings) : null,
   };
 }

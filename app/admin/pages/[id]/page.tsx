@@ -185,6 +185,7 @@ export default async function EditPage({ params, searchParams }: { params: Promi
               headlines: readModuleDefinition(themeKey, "headlines"),
               recipe: readModuleDefinition(themeKey, "recipe"),
               search: readModuleDefinition(themeKey, "search"),
+              "five-star": readModuleDefinition(themeKey, "five-star"),
             }}
             forms={forms.map((form) => ({ id: String(form.id), title: String(form.title) }))}
             pages={(await listInstallPages({ all: true })).map((item) => ({
@@ -219,6 +220,8 @@ export default async function EditPage({ params, searchParams }: { params: Promi
         headlinesHtml={readModuleFile(themeKey, "headlines", "html")}
         recipeHtml={readModuleFile(themeKey, "recipe", "html")}
         recipeLayouts={readModuleDefinition(themeKey, "recipe")}
+        fiveStarHtml={readModuleFile(themeKey, "five-star", "html")}
+        fiveStarLayouts={readModuleDefinition(themeKey, "five-star")}
         headlinesLayouts={readModuleDefinition(themeKey, "headlines")}
         headlineTags={readTags(page.tags_json ? String(page.tags_json) : "")}
         headlineWhen={String(page.published_at || "")}

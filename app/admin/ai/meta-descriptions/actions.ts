@@ -48,6 +48,25 @@ export async function restoreMetaTrainingAction() {
   redirect("/admin/extensions/ai-meta-descriptions?saved=restored");
 }
 
+export async function saveDevelopmentMetaTrainingAction(form: FormData) {
+  const person = await configure();
+  const message = await saveMetaTraining({
+    provider: String(form.get("provider") || ""),
+    model: String(form.get("model") || ""),
+    introduction: String(form.get("introduction") || ""),
+    sections: String(form.get("sections") || "[]"),
+    actorId: person.id,
+  });
+  const path = "/admin/development/extensions/ai-meta-descriptions";
+  redirect(message ? `${path}?error=${encodeURIComponent(message)}` : `${path}?saved=training`);
+}
+
+export async function restoreDevelopmentMetaTrainingAction() {
+  const person = await configure();
+  await restoreMetaTraining(person.id);
+  redirect("/admin/development/extensions/ai-meta-descriptions?saved=restored");
+}
+
 function keepRedirect(error: unknown) {
   if (typeof error === "object" && error !== null && "digest" in error && String((error as { digest?: string }).digest).startsWith("NEXT_REDIRECT")) throw error;
 }

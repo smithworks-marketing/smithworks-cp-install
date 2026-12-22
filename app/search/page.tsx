@@ -21,7 +21,7 @@ async function searchFiles(personId: string, term: string) {
   return [...files.values()];
 }
 
-export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; tag?: string | string[]; author?: string; type?: string; saved?: string }> }) {
+export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string; tag?: string | string[]; author?: string; type?: string; saved?: string; top?: string }> }) {
   const query = await searchParams;
   const person = await currentPerson().catch(() => null);
   const search = await canUseSearch(person?.id || null);
@@ -41,7 +41,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   return (
     <SystemPage templateKey="search">
       <main>
-        <Directory edge results={data.config.results} q={data.q} tags={data.tags} authorId={data.authorId} typeKey={data.type} saved={data.saved} pages={data.pages} allTags={data.allTags} authors={data.authors} types={data.types} savedPages={data.savedPages} signedIn={Boolean(data.person)} sections={data.sections} />
+        <Directory edge results={data.config.results} q={data.q} tags={data.tags} authorId={data.authorId} typeKey={data.type} saved={data.saved} top={data.top} pages={data.pages} allTags={data.allTags} authors={data.authors} types={data.types} savedPages={data.savedPages} ratedPages={data.ratedPages} signedIn={Boolean(data.person)} sections={data.sections} />
         {files.length ? (
           <>
             <h2>Files</h2>

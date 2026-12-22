@@ -50,9 +50,23 @@ function parseIdSet(raw: string | null) {
   }
 }
 
+function bundledInThisBuild(id: string) {
+  return loadManifest().extensions.some((item) => item.id === id && item.bundled);
+}
+
 export async function installedExtensionIds() {
   const stored = parseIdSet(await getSetting(INSTALLED_KEY));
-  if (stored) return stored;
+  if (stored) {
+    const removed = await removedExtensionIds();
+    let changed = false;
+    for (const item of EXTENSIONS) {
+      if (item.required || stored.has(item.id) || removed.has(item.id) || shippedOff(item.id) || !bundledInThisBuild(item.id)) continue;
+      stored.add(item.id);
+      changed = true;
+    }
+    if (changed) await setSetting(INSTALLED_KEY, JSON.stringify([...stored].sort()));
+    return stored;
+  }
   const explicit = new Set(await storedEnabled());
   const seeded = EXTENSIONS.filter((item) => item.required || !shippedOff(item.id) || explicit.has(item.id)).map((item) => item.id);
   await setSetting(INSTALLED_KEY, JSON.stringify(seeded));
@@ -128,7 +142,7 @@ export async function currentEnabledExtensionIds() {
   if (developmentScreenOpen() && extensionById("development") && !removed.has("development")) enabled.add("development");
   if (developmentScreenOpen() && extensionById("ai-meta-descriptions") && !removed.has("ai-meta-descriptions") && !disabled.has("ai-meta-descriptions")) enabled.add("ai-meta-descriptions");
   if (extensionById("masquerade") && !removed.has("masquerade") && !disabled.has("masquerade")) enabled.add("masquerade");
-  for (const id of ["favorites", "activity", "recipe"]) {
+  for (const id of ["favorites", "activity", "recipe", "five-star"]) {
     if (developmentScreenOpen() && shippedOff(id)) continue;
     if (extensionById(id) && !removed.has(id) && !disabled.has(id)) enabled.add(id);
   }
@@ -191,6 +205,13 @@ export async function saveExtensionAccess(input: { actorId: string; id: string; 
     if (input.id === "search" && key === "use" && role === "anonymous") {
       next[input.id].use = "anonymous";
       continue;
+    }
+    if (input.id === "five-star" && key === "use" && role === "anonymous") {
+      next[input.id].use = "anonymous";
+      continue;
+    }
+    if (input.id === "five-star" && key === "edit" && role === "anonymous") {
+      throw new OperationError("Anonymous User cannot give a rating.");
     }
     if ((key === "permissions" || key === "configure" || key === "use" || key === "edit") && role && accessRole(role)) {
       if (input.id === "get-help" && role === "staff") throw new OperationError("Admin keeps Get help.");

@@ -43,11 +43,10 @@ export function MetaTrainingForm({
   const models = modelsByProvider[chosenProvider] || [];
   return (
     <>
-      <form action={saveMetaTrainingAction} className="panel">
+      <form action={saveAction} className="panel">
         <h2>Model</h2>
         {providers.length ? (
           <>
-            <p>{tested ? `Tested ${model}.` : "Test this model before the buttons appear."}</p>
             <label htmlFor={`${field}-provider`}>Provider</label>
             <select id={`${field}-provider`} name="provider" value={chosenProvider} onChange={(event) => {
               const nextProvider = event.target.value;
@@ -63,7 +62,7 @@ export function MetaTrainingForm({
                 {models.map((item) => <option key={item} value={item}>{item}</option>)}
               </select>
             ) : <p>The models could not be loaded.</p>}
-            <TestConnection canTest={canTest && Boolean(chosenProvider && chosenModel)} action={testAction}>
+            <TestConnection canTest={canTest && Boolean(chosenProvider && chosenModel)} passed={tested} action={testAction}>
               <button type="submit">Save</button>
             </TestConnection>
           </>

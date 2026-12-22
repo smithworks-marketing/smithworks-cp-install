@@ -1,9 +1,0 @@
-{
-  "id": "example-extension",
-  "name": "Example",
-  "summary": "A company note and a page module that shows it to signed-in people in that company.",
-  "required": false,
-  "dependsOn": [],
-  "routes": [],
-  "order": 180
-}

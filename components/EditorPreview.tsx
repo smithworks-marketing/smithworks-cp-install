@@ -6,6 +6,8 @@ import { PublicFormFields, type PublicFormSection } from "@/components/PublicFor
 import { keepPreviewHere, scrollPreviewModule } from "@/components/preview-links";
 import { authorContent } from "@/lib/author-module";
 import { headlinesContent, type HeadlinesContent } from "@/lib/headlines-module";
+import { fiveStarContent, type FiveStarContent } from "@/lib/five-star-module";
+import { renderFiveStarMarkup } from "@/lib/five-star-render";
 import { renderHeadlinesMarkup } from "@/lib/headlines-render";
 import { listingDate } from "@/lib/listing-render";
 import { renderAuthorMarkup, SAMPLE_AUTHOR, type AuthorView } from "@/lib/author-render";
@@ -42,6 +44,7 @@ export type PreviewModel = {
   author?: ReturnType<typeof authorContent> | null;
   headlines?: HeadlinesContent | null;
   recipe?: RecipeContent | null;
+  fiveStar?: FiveStarContent | null;
   blocks?: Array<{ id: string; module: ContentModule; settings: Record<string, unknown>; formTitle: string; formSections: PublicFormSection[] }>;
 };
 
@@ -80,6 +83,12 @@ export function readPreview(form: HTMLFormElement, heroFallback: HeroContent, fo
     if (text("recipeJson")) recipe = recipeContent(JSON.parse(text("recipeJson")));
   } catch {
     recipe = null;
+  }
+  let fiveStar: FiveStarContent | null = null;
+  try {
+    if (text("fiveStarJson")) fiveStar = fiveStarContent(JSON.parse(text("fiveStarJson")));
+  } catch {
+    fiveStar = null;
   }
   let cards = cardsContent({});
   try {
@@ -125,6 +134,7 @@ export function readPreview(form: HTMLFormElement, heroFallback: HeroContent, fo
     author,
     headlines,
     recipe,
+    fiveStar,
     blocks,
   };
 }
@@ -184,8 +194,15 @@ function RecipePreview({ settings, html, layouts }: { settings: unknown; html: s
   return <div dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
-function BlockPreview({ block, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen, recipeHtml, recipeLayouts }: { block: NonNullable<PreviewModel["blocks"]>[number]; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string; recipeHtml: string; recipeLayouts: ModuleLayouts }) {
+function FiveStarPreview({ settings, html, layouts }: { settings: unknown; html: string; layouts: ModuleLayouts }) {
+  const markup = html.trim() ? renderFiveStarMarkup(html, settings, layouts, "", true) : "";
+  if (!markup) return <section className="sw-module sw-five-star-module"><div className="container"><p className="sw-hero-placeholder">5 Star</p></div></section>;
+  return <div dangerouslySetInnerHTML={{ __html: markup }} />;
+}
+
+function BlockPreview({ block, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen, recipeHtml, recipeLayouts, fiveStarHtml, fiveStarLayouts }: { block: NonNullable<PreviewModel["blocks"]>[number]; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string; recipeHtml: string; recipeLayouts: ModuleLayouts; fiveStarHtml: string; fiveStarLayouts: ModuleLayouts }) {
   if (block.module === "search") return <SearchPreview />;
+  if (block.module === "five-star") return <FiveStarPreview settings={block.settings} html={fiveStarHtml} layouts={fiveStarLayouts} />;
   if (block.module === "recipe") return <RecipePreview settings={block.settings} html={recipeHtml} layouts={recipeLayouts} />;
   if (block.module === "hero") return <HeroPreview hero={heroContent(block.settings)} html={heroHtml} layouts={heroLayouts} />;
   if (block.module === "author") return <AuthorPreview settings={block.settings} html={authorHtml} layouts={authorLayouts} profile={authorProfile} />;
@@ -290,7 +307,7 @@ function CardsPreview({ content, html, layouts }: { content: CardsContent; html:
   return <div ref={ref} dangerouslySetInnerHTML={{ __html: markup }} />;
 }
 
-function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen, recipeHtml, recipeLayouts, richTextOnly, only }: { model: PreviewModel; selected: string; onSelect: (id: string) => void; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string; recipeHtml: string; recipeLayouts: ModuleLayouts; richTextOnly: boolean; only?: ContentModule }) {
+function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, mediaHtml, mediaLayouts, cardsHtml, cardsLayouts, richTextHtml, richTextLayouts, listingHtml, listingPages, authorHtml, authorLayouts, authorProfile, headlinesHtml, headlinesLayouts, headlineTags, headlineWhen, recipeHtml, recipeLayouts, fiveStarHtml, fiveStarLayouts, richTextOnly, only }: { model: PreviewModel; selected: string; onSelect: (id: string) => void; heroHtml: string; heroLayouts: ModuleLayouts; mediaHtml: string; mediaLayouts: ModuleLayouts; cardsHtml: string; cardsLayouts: ModuleLayouts; richTextHtml: string; richTextLayouts: ModuleLayouts; listingHtml: string; listingPages: ListingPage[]; authorHtml: string; authorLayouts: ModuleLayouts; authorProfile: AuthorView; headlinesHtml: string; headlinesLayouts: ModuleLayouts; headlineTags?: string[]; headlineWhen?: string; recipeHtml: string; recipeLayouts: ModuleLayouts; fiveStarHtml: string; fiveStarLayouts: ModuleLayouts; richTextOnly: boolean; only?: ContentModule }) {
   if (only === "hero") return <div data-preview-module="hero"><HeroPreview hero={model.hero} html={heroHtml} layouts={heroLayouts} /></div>;
   if (only === "cards") return <div data-preview-module="cards"><CardsPreview content={model.cards} html={cardsHtml} layouts={cardsLayouts} /></div>;
   if (only === "rich-text") {
@@ -302,6 +319,7 @@ function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, med
   if (only === "author") return <AuthorPreview settings={model.author || authorContent({})} html={authorHtml} layouts={authorLayouts} profile={authorProfile} />;
   if (only === "headlines") return <HeadlinesPreview settings={model.headlines || headlinesContent({})} html={headlinesHtml} layouts={headlinesLayouts} profile={authorProfile} tags={headlineTags} when={headlineWhen} />;
   if (only === "recipe") return <RecipePreview settings={model.recipe || recipeContent({})} html={recipeHtml} layouts={recipeLayouts} />;
+  if (only === "five-star") return <FiveStarPreview settings={model.fiveStar || fiveStarContent({})} html={fiveStarHtml} layouts={fiveStarLayouts} />;
   if (only === "search") return <SearchPreview />;
   if (richTextOnly && model.richText) {
     return (
@@ -324,7 +342,7 @@ function PreviewDocument({ model, selected, onSelect, heroHtml, heroLayouts, med
       <>
         {model.blocks.map((block) => (
           <div key={block.id} data-preview-module={block.id} className={selected === block.id ? "is-editing" : ""} onClick={choose(block.id)}>
-            <BlockPreview block={block} heroHtml={heroHtml} heroLayouts={heroLayouts} mediaHtml={mediaHtml} mediaLayouts={mediaLayouts} cardsHtml={cardsHtml} cardsLayouts={cardsLayouts} richTextHtml={richTextHtml} richTextLayouts={richTextLayouts} listingHtml={listingHtml} listingPages={listingPages} authorHtml={authorHtml} authorLayouts={authorLayouts} authorProfile={authorProfile} headlinesHtml={headlinesHtml} headlinesLayouts={headlinesLayouts} headlineTags={headlineTags} headlineWhen={headlineWhen} recipeHtml={recipeHtml} recipeLayouts={recipeLayouts} />
+            <BlockPreview block={block} heroHtml={heroHtml} heroLayouts={heroLayouts} mediaHtml={mediaHtml} mediaLayouts={mediaLayouts} cardsHtml={cardsHtml} cardsLayouts={cardsLayouts} richTextHtml={richTextHtml} richTextLayouts={richTextLayouts} listingHtml={listingHtml} listingPages={listingPages} authorHtml={authorHtml} authorLayouts={authorLayouts} authorProfile={authorProfile} headlinesHtml={headlinesHtml} headlinesLayouts={headlinesLayouts} headlineTags={headlineTags} headlineWhen={headlineWhen} recipeHtml={recipeHtml} recipeLayouts={recipeLayouts} fiveStarHtml={fiveStarHtml} fiveStarLayouts={fiveStarLayouts} />
           </div>
         ))}
       </>
@@ -435,6 +453,8 @@ export function EditorPreview({
   headlinesLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
   recipeHtml = "",
   recipeLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
+  fiveStarHtml = "",
+  fiveStarLayouts = { defaultLayout: "default", layouts: [{ id: "default", name: "Default" }] },
   headlineTags,
   headlineWhen = "",
   richTextOnly = false,
@@ -466,6 +486,8 @@ export function EditorPreview({
   headlinesLayouts?: ModuleLayouts;
   recipeHtml?: string;
   recipeLayouts?: ModuleLayouts;
+  fiveStarHtml?: string;
+  fiveStarLayouts?: ModuleLayouts;
   headlineTags?: string[];
   headlineWhen?: string;
   richTextOnly?: boolean;
@@ -504,6 +526,8 @@ export function EditorPreview({
   const headlinesLayoutsRef = useRef(headlinesLayouts);
   const recipeHtmlRef = useRef(recipeHtml);
   const recipeLayoutsRef = useRef(recipeLayouts);
+  const fiveStarHtmlRef = useRef(fiveStarHtml);
+  const fiveStarLayoutsRef = useRef(fiveStarLayouts);
   const headlineTagsRef = useRef(headlineTags);
   const headlineWhenRef = useRef(headlineWhen);
   const richTextOnlyRef = useRef(richTextOnly);
@@ -530,6 +554,8 @@ export function EditorPreview({
   headlinesLayoutsRef.current = headlinesLayouts;
   recipeHtmlRef.current = recipeHtml;
   recipeLayoutsRef.current = recipeLayouts;
+  fiveStarHtmlRef.current = fiveStarHtml;
+  fiveStarLayoutsRef.current = fiveStarLayouts;
   headlineTagsRef.current = headlineTags;
   headlineWhenRef.current = headlineWhen;
   richTextOnlyRef.current = richTextOnly;
@@ -557,6 +583,8 @@ export function EditorPreview({
         headlinesLayouts={headlinesLayoutsRef.current}
         recipeHtml={recipeHtmlRef.current}
         recipeLayouts={recipeLayoutsRef.current}
+        fiveStarHtml={fiveStarHtmlRef.current}
+        fiveStarLayouts={fiveStarLayoutsRef.current}
         headlineTags={headlineTagsRef.current}
         headlineWhen={headlineWhenRef.current}
         richTextOnly={richTextOnlyRef.current}

@@ -5,24 +5,24 @@ import Link from "next/link";
 import { EditorDialog } from "@/components/EditorDialog";
 import { applyUpdateAction, installExtensionAction, installModuleAction, removeItemAction, restoreBackupAction } from "@/app/admin/status/actions";
 import type { AvailableExtension, StatusRow } from "@/lib/status";
-import { sortStatusRows, statusFeaturesReady, type StatusSort } from "@/lib/status-sort";
+import { sortStatusRows, type StatusSort } from "@/lib/status-sort";
 
 type Backup = { id: string; label: string; created: string; includesDatabase: boolean; application?: boolean };
 
 const ERRORS: Record<string, string> = {
-  "not-ready": "That update is not ready.",
-  build: "This update needs a new application build. This screen cannot restart the site.",
-  repository: "This install cannot read the repository.",
-  backup: "The database backup could not be saved, so the update was not applied.",
-  restore: "That backup could not be restored.",
-  docs: "That extension's documentation does not meet the standard.",
-  missing: "That extension is not available.",
-  installed: "That extension is already installed.",
-  kept: "That module stays on this site.",
-  required: "That extension is required and stays installed.",
-  dependency: "That extension stays because another extension depends on it.",
-  "still-there": "That documentation is still in the manual.",
-  "docs-missing": "That documentation is not on this server.",
+  "not-ready": "That update was not applied. It is not the next update for this item.",
+  build: "That update was not applied. It needs a new application build, and this screen cannot restart the site.",
+  repository: "That update was not applied. This install cannot read the repository.",
+  backup: "That update was not applied. The database backup could not be saved, so the installed files were left as they were.",
+  restore: "That backup was not restored. The site was left as it was.",
+  docs: "That update was not applied. The extension documentation did not pass the check, so the installed files were left as they were.",
+  missing: "That extension was not installed. It is not available on this site.",
+  installed: "That extension was not installed. It is already installed.",
+  kept: "That module was not removed. It stays on this site.",
+  required: "That extension was not removed. It is required and stays installed.",
+  dependency: "That extension was not removed. Another extension depends on it.",
+  "still-there": "That item was not removed. Its documentation is still in the manual.",
+  "docs-missing": "That item was not installed. Its documentation is not on this server.",
 };
 
 function removeCopy(row: StatusRow) {
@@ -38,7 +38,7 @@ function removeCopy(row: StatusRow) {
   );
 }
 
-export function StatusBoard({ rows, available, backups, error }: { rows: StatusRow[]; available: AvailableExtension[]; backups: Backup[]; error: string }) {
+export function StatusBoard({ rows, available, backups, error, sortReady }: { rows: StatusRow[]; available: AvailableExtension[]; backups: Backup[]; error: string; sortReady: boolean }) {
   const [details, setDetails] = useState<string>("");
   const [update, setUpdate] = useState<string>("");
   const [install, setInstall] = useState<string>("");
@@ -52,7 +52,6 @@ export function StatusBoard({ rows, available, backups, error }: { rows: StatusR
   const message = ERRORS[error] || "";
   const [sort, setSort] = useState<StatusSort>("default");
   const [direction, setDirection] = useState<"asc" | "desc">("asc");
-  const sortReady = statusFeaturesReady(rows.find((row) => row.kind === "core")?.installed || "");
   const ordered = useMemo(() => sortReady ? sortStatusRows(rows, sort, direction) : rows, [rows, sort, direction, sortReady]);
   function chooseSort(next: StatusSort) {
     if (sort === next) {
@@ -64,7 +63,7 @@ export function StatusBoard({ rows, available, backups, error }: { rows: StatusR
   }
   return (
     <>
-      {message ? <p>{message}</p> : null}
+      {message ? <p className="error">{message}</p> : null}
       <div className="table-scroll"><table className="data-table">
         <thead>
           <tr>

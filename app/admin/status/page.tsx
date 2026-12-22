@@ -34,7 +34,7 @@ export default async function StatusPage({ searchParams }: { searchParams: Promi
       </form>
       {updatedCore ? <p>Core is now {updatedCore}.</p> : null}
       {core && (!query || "core".includes(query) || core.name.toLowerCase().includes(query)) ? <CoreStatus row={core} /> : null}
-      <StatusBoard rows={rows} available={available} backups={status.backups} error={error} />
+      <StatusBoard rows={rows} available={available} backups={status.backups} error={error} sortReady={sortReady} />
     </main>
   );
 }

@@ -1,4 +1,4 @@
-const configModule = await import("./6b27ed7659b13.next.config.mjs");
+const configModule = await import("./6b298f85f2295.next.config.mjs");
 const config = configModule.default ?? configModule;
 
 config.output = "standalone";

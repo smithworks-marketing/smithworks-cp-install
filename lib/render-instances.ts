@@ -10,7 +10,7 @@ import { heroHasSurface, type HeroContent } from "@/lib/hero";
 import { mediaContent, type MediaContent } from "@/lib/media-module";
 import { listingRows, listingSelection, listingTagNames, type ListingPage } from "@/lib/content-kinds";
 import { presentSettings, type ModuleInstance } from "@/lib/page-instances";
-import { renderAuthorModule, renderCardsModule, renderFormModule, renderHeadlinesModule, renderHeroModule, renderListingModule, renderMediaModule, renderRecipeModule, renderRichTextDocument } from "@/lib/public-modules";
+import { renderAuthorModule, renderCardsModule, renderFiveStarModule, renderFormModule, renderHeadlinesModule, renderHeroModule, renderListingModule, renderMediaModule, renderRecipeModule, renderRichTextDocument } from "@/lib/public-modules";
 import { recipeHasContent, recipeContent } from "@/lib/recipe-module";
 import type { RecipeFace } from "@/lib/recipe-render";
 import { richTextContent, richTextHasContent, type RichTextContent } from "@/lib/rich-text";
@@ -26,6 +26,8 @@ export type InstanceRenderContext = {
   author: AuthorView;
   headlines: HeadlinesFacts;
   recipe: RecipeFace;
+  pageId: string;
+  fiveStarOn: boolean;
 };
 
 function shows(instance: ModuleInstance, settings: Record<string, unknown>, context: InstanceRenderContext) {
@@ -47,6 +49,7 @@ function shows(instance: ModuleInstance, settings: Record<string, unknown>, cont
   if (instance.module === "author") return authorHasContent(authorContent(settings), context.author);
   if (instance.module === "headlines") return headlinesShows(headlinesContent(settings), context.headlines);
   if (instance.module === "recipe") return recipeHasContent(recipeContent(settings));
+  if (instance.module === "five-star") return context.fiveStarOn;
   return false;
 }
 
@@ -72,6 +75,7 @@ export function renderInstanceParts(themeKey: string, instances: ModuleInstance[
     else if (instance.module === "author") parts.push(renderAuthorModule(themeKey, settings, context.author));
     else if (instance.module === "headlines") parts.push(renderHeadlinesModule(themeKey, settings, context.headlines));
     else if (instance.module === "recipe") parts.push(renderRecipeModule(themeKey, settings, context.recipe));
+    else if (instance.module === "five-star") parts.push(renderFiveStarModule(themeKey, settings, context.pageId, false));
     else if (instance.module === "listing") {
       const picked = listingSelection(String(settings.source || ""), String(settings.limit || "5"), context.listingItems, listingTagNames(settings.tags), context.listingPages[instance.machineName] || 1, settings.pager === true);
       parts.push(renderListingModule(themeKey, settings, picked.items, { page: picked.page, pages: picked.pages, path: context.returnTo, key: instance.machineName }));

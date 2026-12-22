@@ -8,12 +8,37 @@
     [
       "Building a module, or module outer, inner, borders, or repeaters",
       "Module standards"
+    ],
+    [
+      "Where a module's styles or script belong",
+      "Module standards"
+    ],
+    [
+      "Where a module keeps data for a signed-in person",
+      "Person data"
     ]
   ],
   "parts": [
     {
       "kind": "p",
       "text": "Use this section before building or changing a module. These are the shared rules. A rule that belongs to one module is written in that module's own section: Hero, Cards, Media, Rich text, Listing, Form module, Header, Footer, Login, Author, Headlines, or Unsubscribe. Do not add a module's layouts or fields to this file. A module update replaces that module's file and leaves this file. Do not invent a second way to set width, spacing, a picture, a color, a border, a heading, or a button. The page editor stage prints the same module the public page prints. A change to what a module shows on the page includes that stage. A box with only the module name is for a module that is off or has nothing to print."
+    },
+    {
+      "kind": "p",
+      "text": "Files"
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "A module is module.json, module.html, module.css, and module.js. Those four files sit in that module's folder.",
+        "module.json names the layouts and the default layout. module.html is the markup the page prints.",
+        "module.css holds that module's styles. A style that belongs to one module is written in that module's module.css.",
+        "module.js holds that module's script. A script that belongs to one module is written in that module's module.js. A module with no script can leave module.js empty or leave the file out.",
+        "custom-styles.css is the site stylesheet. It holds a rule that belongs to the site. A style that belongs to one module stays in that module's module.css.",
+        "A custom module uses the same four files in the site modules folder. A core update leaves those files in place.",
+        "These file rules apply to every module, including a new module and a custom module. Read this section before writing a module's styles or script.",
+        "A module that keeps data for a signed-in person does not store that data in the four module files. module.js asks the extension that owns the data to load it and save it. Person data is the rule."
+      ]
     },
     {
       "kind": "p",
@@ -119,7 +144,8 @@
         "Cards share one spacing group on the Layout tab. It sets the gutter, the padding, and the margin above and below for every card. The gutter starts at 24 pixels. A card does not get a second spacing group. This is the spacing exception.",
         "Every card uses one style. That style is the background, the blur, the four-side border, and the content colors. A card does not get its own style. Text alignment is part of that style. It starts on the left for large and extra large screens. Override MD and Override SM can replace it. Off keeps the large and extra large alignment. Buttons start inline. Stack puts each button on its own line. Every card uses that choice.",
         "Buttons below the cards are one list for the module. The Style tab names that area Footer. It sets the button alignment. Left is the start for large and extra large screens. Override MD and Override SM can replace it.",
-        "Write an exception in this section before a card drops one of those pieces. Do not drop one by leaving it out."
+        "Write an exception in this section before a card drops one of those pieces. Do not drop one by leaving it out.",
+        "Section on Cards prints the picture beside the writing. It does not print the shared card background, the blur, the border, or the card text alignment. Those settings stay saved. The headings, the text, and the buttons on the card still print."
       ]
     },
     {
@@ -152,7 +178,8 @@
     {
       "kind": "ul",
       "items": [
-        "A module change includes the page editor stage. The stage uses that module's public output. Listing cards, the section layout, and the simple list print there, including the headings, the text, and the buttons."
+        "A module change includes the page editor stage. The stage uses that module's public output. Listing cards, the section layout, and the simple list print there, including the headings, the text, and the buttons. Cards Section prints there the same way.",
+        "A custom module keeps its own version in module.json. A new custom module starts at 0.1.0. Versions is the rule for raising that number."
       ]
     }
   ]

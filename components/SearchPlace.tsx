@@ -13,10 +13,12 @@ const PANEL = {
   authorId: "",
   typeKey: "",
   saved: false,
+  top: false,
   allTags: [] as Tag[],
   authors: [] as Array<{ id: string; name: string }>,
   types: [] as Array<{ key: string; title: string; count: number }>,
   savedPages: [] as Card[],
+  ratedPages: [] as Card[],
   signedIn: false,
   sections: [] as Section[],
 };
@@ -28,10 +30,12 @@ export function SearchPlace({
   authorId,
   typeKey,
   saved,
+  top = false,
   allTags,
   authors,
   types,
   savedPages,
+  ratedPages = [],
   signedIn,
 }: {
   sections: Section[];
@@ -40,10 +44,12 @@ export function SearchPlace({
   authorId: string;
   typeKey: string;
   saved: boolean;
+  top?: boolean;
   allTags: Tag[];
   authors: Array<{ id: string; name: string }>;
   types: Array<{ key: string; title: string; count: number }>;
   savedPages: Card[];
+  ratedPages?: Card[];
   signedIn: boolean;
 }) {
   const [open, setOpen] = useState(false);
@@ -85,7 +91,7 @@ export function SearchPlace({
     });
   }
 
-  const panel = { ...PANEL, sections, q, tags, authorId, typeKey, saved, allTags, authors, types, savedPages, signedIn };
+  const panel = { ...PANEL, sections, q, tags, authorId, typeKey, saved, top, allTags, authors, types, savedPages, ratedPages, signedIn };
   return (
     <div className="search-place">
       <div className="search-edge">

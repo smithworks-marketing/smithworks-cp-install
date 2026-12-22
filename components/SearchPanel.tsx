@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { directoryHref } from "@/lib/directory-match";
 
-type Card = { id: string; title: string; slug: string; homepage: boolean; tags: string[] };
+type Card = { id: string; title: string; slug: string; homepage: boolean; tags: string[]; average?: number; count?: number };
 type Tag = { name: string; count: number };
 type Section = { id: string; title: string; subtitle: string; titleSize?: string; subtitleSize?: string; placeholder?: string; showTitle?: boolean };
 
@@ -19,13 +19,14 @@ function pageHref(page: Card) {
   return page.homepage ? "/" : `/${page.slug}`;
 }
 
-function hiddenFields({ q, authorId, saved, tags, type }: { q: string; authorId: string; saved: boolean; tags?: string[]; type?: string }) {
+function hiddenFields({ q, authorId, saved, top, tags, type }: { q: string; authorId: string; saved: boolean; top?: boolean; tags?: string[]; type?: string }) {
   return (
     <>
       {q ? <input type="hidden" name="q" value={q} /> : null}
       {authorId ? <input type="hidden" name="author" value={authorId} /> : null}
       {type ? <input type="hidden" name="type" value={type} /> : null}
       {saved ? <input type="hidden" name="saved" value="1" /> : null}
+      {top ? <input type="hidden" name="top" value="1" /> : null}
       {tags?.map((tag) => <input key={tag} type="hidden" name="tag" value={tag} />)}
     </>
   );
@@ -39,10 +40,12 @@ export function SearchPanel({
   authorId,
   typeKey = "",
   saved,
+  top = false,
   allTags,
   authors,
   types = [],
   savedPages,
+  ratedPages = [],
   signedIn,
 }: {
   scope: string;
@@ -52,10 +55,12 @@ export function SearchPanel({
   authorId: string;
   typeKey?: string;
   saved: boolean;
+  top?: boolean;
   allTags: Tag[];
   authors: Array<{ id: string; name: string }>;
   types?: Array<{ key: string; title: string; count: number }>;
   savedPages: Card[];
+  ratedPages?: Card[];
   signedIn: boolean;
 }) {
   const [closed, setClosed] = useState<Record<string, boolean>>({});
@@ -95,7 +100,7 @@ export function SearchPanel({
         if (section.id === "query") {
           return (
             <form key={section.id} className="library-search" method="get" action="/search">
-              {hiddenFields({ q: "", authorId, saved, tags, type: typeKey })}
+              {hiddenFields({ q: "", authorId, saved, top, tags, type: typeKey })}
               {section.showTitle ? <p className={textClass("title", section.titleSize, "h5")}>{section.title}</p> : null}
               {section.subtitle ? <p className={textClass("note", section.subtitleSize, "p")}>{section.subtitle}</p> : null}
               <div className="library-search-field">
@@ -114,11 +119,11 @@ export function SearchPanel({
               const field = event.target;
               if (field instanceof HTMLInputElement && field.type === "checkbox") event.currentTarget.requestSubmit();
             }}>
-              {hiddenFields({ q, authorId, saved, type: typeKey })}
+              {hiddenFields({ q, authorId, saved, top, type: typeKey })}
               <div className="category-box-head">
                 <p className={textClass("title", section.titleSize, "h5")}>{section.title}</p>
                 <div className="category-tools">
-                  {tags.length ? <Link href={directoryHref({ q, author: authorId, saved, type: typeKey })}>Clear</Link> : null}
+                  {tags.length ? <Link href={directoryHref({ q, author: authorId, saved, top, type: typeKey })}>Clear</Link> : null}
                   <button className="category-toggle" type="button" aria-expanded={closed.categories ? "false" : "true"} aria-controls={`${scope}-categories`} aria-label={closed.categories ? "Show categories" : "Hide categories"} onClick={() => toggle("categories")} />
                 </div>
               </div>
@@ -152,7 +157,7 @@ export function SearchPanel({
               <div className="category-box-head">
                 <p className={textClass("title", section.titleSize, "h5")}>{section.title}</p>
                 <div className="category-tools">
-                  {signedIn && savedPages.length ? <Link href={directoryHref({ q, tags, author: authorId, type: typeKey, saved: !saved })}>{saved ? "All pages" : "Only favorites"}</Link> : null}
+                  {signedIn && savedPages.length ? <Link href={directoryHref({ q, tags, author: authorId, type: typeKey, saved: !saved, top })}>{saved ? "All pages" : "Only favorites"}</Link> : null}
                   <button className="category-toggle" type="button" aria-expanded={closed.favorites ? "false" : "true"} aria-controls={`${scope}-favorites`} aria-label={closed.favorites ? "Show favorites" : "Hide favorites"} onClick={() => toggle("favorites")} />
                 </div>
               </div>
@@ -176,6 +181,39 @@ export function SearchPanel({
             </section>
           );
         }
+        if (section.id === "top-rated") {
+          return (
+            <section key={section.id} className={closed["top-rated"] ? "favorite-box is-closed" : "favorite-box"}>
+              <div className="category-box-head">
+                <p className={textClass("title", section.titleSize, "h5")}>{section.title}</p>
+                <div className="category-tools">
+                  {ratedPages.length ? <Link href={directoryHref({ q, tags, author: authorId, type: typeKey, saved, top: !top })}>{top ? "All pages" : "Only top rated"}</Link> : null}
+                  <button className="category-toggle" type="button" aria-expanded={closed["top-rated"] ? "false" : "true"} aria-controls={`${scope}-top-rated`} aria-label={closed["top-rated"] ? "Show top rated" : "Hide top rated"} onClick={() => toggle("top-rated")} />
+                </div>
+              </div>
+              {section.subtitle ? <p className={textClass("note", section.subtitleSize, "p")}>{section.subtitle}</p> : null}
+              <div className="category-body" id={`${scope}-top-rated`}>
+                <div>
+                  {ratedPages.length > 8 ? <input className="form-control" type="search" aria-label="Find a top rated page" placeholder="Find a top rated page" autoComplete="off" value={find["top-rated"] || ""} onChange={(event) => setFind({ ...find, "top-rated": event.target.value })} onKeyDown={(event) => { if (event.key === "Enter") event.preventDefault(); }} /> : null}
+                  <div className="category-scroll">
+                    {ratedPages.length ? (
+                      <ul>
+                        {ratedPages.map((page) => (
+                          <li key={page.id} hidden={rowHidden("top-rated", page.title, false)}>
+                            <Link href={pageHref(page)}>
+                              <span>{page.title}</span>
+                              <span className="count">{page.average?.toFixed(1)}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : <p className="side-empty">No ratings yet.</p>}
+                  </div>
+                </div>
+              </div>
+            </section>
+          );
+        }
         if (section.id === "types") {
           return (
             <section key={section.id} className={closed.types ? "author-box is-closed" : "author-box"}>
@@ -191,11 +229,11 @@ export function SearchPanel({
                   <div className="category-scroll">
                     <ul>
                       <li>
-                        <Link href={directoryHref({ q, tags, author: authorId, saved })} aria-current={typeKey ? undefined : "page"}>Every type</Link>
+                        <Link href={directoryHref({ q, tags, author: authorId, saved, top })} aria-current={typeKey ? undefined : "page"}>Every type</Link>
                       </li>
                       {types.map((kind) => (
                         <li key={kind.key}>
-                          <Link href={directoryHref({ q, tags, author: authorId, type: kind.key, saved })} aria-current={kind.key === typeKey ? "page" : undefined}>
+                          <Link href={directoryHref({ q, tags, author: authorId, type: kind.key, saved, top })} aria-current={kind.key === typeKey ? "page" : undefined}>
                             <span>{kind.title}</span>
                             <span className="count">{kind.count}</span>
                           </Link>
@@ -224,11 +262,11 @@ export function SearchPanel({
                   <div className="category-scroll">
                     <ul>
                       <li>
-                        <Link href={directoryHref({ q, tags, type: typeKey, saved })} aria-current={authorId ? undefined : "page"}>Every author</Link>
+                        <Link href={directoryHref({ q, tags, type: typeKey, saved, top })} aria-current={authorId ? undefined : "page"}>Every author</Link>
                       </li>
                       {orderedAuthors.map((author) => (
                         <li key={author.id} hidden={rowHidden("authors", author.name, author.id === authorId)}>
-                          <Link href={directoryHref({ q, tags, author: author.id, type: typeKey, saved })} aria-current={author.id === authorId ? "page" : undefined}>{author.name}</Link>
+                          <Link href={directoryHref({ q, tags, author: author.id, type: typeKey, saved, top })} aria-current={author.id === authorId ? "page" : undefined}>{author.name}</Link>
                         </li>
                       ))}
                     </ul>

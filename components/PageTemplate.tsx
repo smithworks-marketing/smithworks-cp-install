@@ -39,7 +39,7 @@ function withBodyClass(source: string, extra: string) {
 
 async function instanceMarkup(themeKey: string, instances: ModuleInstance[], visit: { returnTo: string; sent: boolean; error: string; listingPages?: Record<string, number>; author?: AuthorView; pageId?: string; tags?: string[]; publishedAt?: string }) {
   const [extensions, removedModules] = await Promise.all([enabledExtensionIds(), removedModuleIds()]);
-  instances = instances.filter((item) => !removedModules.has(item.module) && (item.module !== "search" || extensions.has("search")));
+  instances = instances.filter((item) => !removedModules.has(item.module) && (item.module !== "search" || extensions.has("search")) && (item.module !== "five-star" || extensions.has("five-star")));
   const needsPaths = instances.some((item) => item.module === "hero" || item.module === "cards");
   const needsForms = instances.some((item) => item.module === "form");
   const needsListing = instances.some((item) => item.module === "listing" && item.settings.source);
@@ -72,7 +72,7 @@ async function instanceMarkup(themeKey: string, instances: ModuleInstance[], vis
   const recipe: RecipeFace = instances.some((item) => item.module === "recipe")
     ? await recipeFace(visit.pageId || "")
     : { title: "", image: "", pageId: visit.pageId || "" };
-  const parts = renderInstanceParts(themeKey, instances, { paths, forms: formMap, listingItems, returnTo: visit.returnTo, sent: visit.sent, error: visit.error, listingPages: visit.listingPages || {}, author: visit.author || authorView(null), headlines, recipe });
+  const parts = renderInstanceParts(themeKey, instances, { paths, forms: formMap, listingItems, returnTo: visit.returnTo, sent: visit.sent, error: visit.error, listingPages: visit.listingPages || {}, author: visit.author || authorView(null), headlines, recipe, pageId: visit.pageId || "", fiveStarOn: extensions.has("five-star") });
   const nodes: ReactNode[] = [];
   let html = "";
   let count = 0;

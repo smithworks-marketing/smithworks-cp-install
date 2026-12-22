@@ -1,13 +1,14 @@
 import { authorContent } from "@/lib/author-module";
 import { headlinesContent } from "@/lib/headlines-module";
 import { recipeContent } from "@/lib/recipe-module";
+import { fiveStarContent } from "@/lib/five-star-module";
 import { cardsContent } from "@/lib/cards-module";
 import { formModuleContent } from "@/lib/form-module";
 import { heroContent } from "@/lib/hero";
 import { mediaContent } from "@/lib/media-module";
 import { richTextContent } from "@/lib/rich-text";
 
-export const CONTENT_MODULES = ["hero", "cards", "rich-text", "form", "media", "listing", "author", "headlines", "recipe", "search"] as const;
+export const CONTENT_MODULES = ["hero", "cards", "rich-text", "form", "media", "listing", "author", "headlines", "recipe", "search", "five-star"] as const;
 export type ContentModule = (typeof CONTENT_MODULES)[number];
 export type ResetTab = "content" | "layout" | "style";
 
@@ -22,6 +23,7 @@ export const MODULE_STEMS: Record<ContentModule, string> = {
   headlines: "Headlines",
   recipe: "Recipe",
   search: "Search",
+  "five-star": "5 Star",
 };
 
 const CONTENT_KEYS = [
@@ -29,7 +31,7 @@ const CONTENT_KEYS = [
   "cards", "formId", "mediaKind", "mediaFile", "mediaEmbed", "source", "limit", "tags",
   "showImage", "showTitle", "showText", "showAuthor", "showTags", "showDate", "showButton", "showName", "showBio", "linkName", "showFavorite", "buttonLabel",
   "introduction", "prepTime", "cookTime", "servings", "servingSize", "ingredients", "instructions", "notes", "calories", "carbs", "fiber", "sugar", "fat", "protein", "photo",
-  "linkCard", "linkTitle", "pager",
+  "linkCard", "linkTitle", "pager", "display",
 ];
 const LAYOUT_KEYS = [
   "layout", "display", "imageSide", "outer", "inner", "height", "heightDesktop", "heightTablet", "heightMobile", "boxSpace",
@@ -97,6 +99,7 @@ export function codeStandard(module: ContentModule): Record<string, unknown> {
   if (module === "author") return authorContent({});
   if (module === "headlines") return headlinesContent({});
   if (module === "recipe") return recipeContent({});
+  if (module === "five-star") return fiveStarContent({});
   if (module === "search") return {};
   return heroContent({});
 }
@@ -107,6 +110,7 @@ export function parseSettings(module: ContentModule, value: unknown): Record<str
   if (module === "author") return authorContent(value);
   if (module === "headlines") return headlinesContent(value);
   if (module === "recipe") return recipeContent(value);
+  if (module === "five-star") return fiveStarContent(value);
   return { ...codeStandard(module), ...(module === "hero" ? heroContent(value) : module === "cards" ? cardsContent(value) : module === "form" ? formModuleContent(value) : module === "media" ? mediaContent(value) : richTextContent(value)) };
 }
 

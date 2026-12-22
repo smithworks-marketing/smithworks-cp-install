@@ -2,9 +2,10 @@ import { kindKeyOf } from "@/lib/content-kinds";
 import { listContentKinds } from "@/lib/data/content-kinds";
 import { query } from "@/lib/data/db";
 import { getSetting, setSetting } from "@/lib/data/ops/settings";
-import { directoryCards, filterDirectory } from "@/lib/directory";
+import { directoryCards, directoryPages, filterDirectory, type DirectoryPage } from "@/lib/directory";
 import { developmentRecord, heldExtensionIds } from "@/lib/development-settings";
 import { currentEnabledExtensionIds, enabledExtensionIds } from "@/lib/extension-state";
+import { fiveStarCanSee, fiveStarTotals } from "@/lib/five-star";
 import { ensureSearchSections } from "@/lib/search-contributors";
 import { currentPerson } from "@/lib/session";
 import { stripSearchJson } from "@/lib/search-strip";
@@ -69,7 +70,21 @@ export async function saveSearchPanel(config: SearchPanelConfig) {
   await setSetting(SEARCH_PANEL_KEY, JSON.stringify(config));
 }
 
-export async function loadSearchDirectory(query: { q?: string; tag?: string | string[]; author?: string; type?: string; saved?: string; authorId?: string; record?: boolean }) {
+function ratedCards(pages: DirectoryPage[], totals: Map<string, { average: number; count: number }>) {
+  return pages
+    .filter((page) => totals.has(page.id))
+    .sort((left, right) => {
+      const a = totals.get(left.id)!;
+      const b = totals.get(right.id)!;
+      return b.average - a.average || b.count - a.count || left.title.localeCompare(right.title, "en", { sensitivity: "base" });
+    })
+    .map((page) => {
+      const rating = totals.get(page.id)!;
+      return { id: page.id, title: page.title, slug: page.slug, homepage: page.homepage, tags: page.tags, average: rating.average, count: rating.count };
+    });
+}
+
+export async function loadSearchDirectory(query: { q?: string; tag?: string | string[]; author?: string; type?: string; saved?: string; top?: string; authorId?: string; record?: boolean }) {
   ensureSearchSections();
   const person = await currentPerson();
   const q = String(query.q || "");
@@ -83,7 +98,20 @@ export async function loadSearchDirectory(query: { q?: string; tag?: string | st
     filterDirectory({ personId: person?.id || null, q, tags, authorId, saved, record: query.record, kinds: config.kinds, type }),
     listContentKinds(),
   ]);
-  const sections = resolveSearchSections(searchSectionCatalog(), enabled, config.sections).filter((item) => item.on);
+  const resolved = resolveSearchSections(searchSectionCatalog(), enabled, config.sections);
+  const canSeeRatings = enabled.has("five-star") && resolved.some((item) => item.id === "top-rated" && item.on) ? await fiveStarCanSee() : false;
+  const sections = resolved.filter((item) => item.on && (item.id !== "top-rated" || canSeeRatings));
+  const top = query.top === "1" && canSeeRatings;
+  const totals = canSeeRatings ? await fiveStarTotals() : new Map<string, { average: number; count: number }>();
+  const open = canSeeRatings ? await directoryPages(person?.id || null) : [];
+  const allowed = config.kinds === null ? open : open.filter((page) => config.kinds?.includes(page.kindKey));
+  const pages = top
+    ? found.pages.filter((page) => totals.has(page.id)).sort((left, right) => {
+      const a = totals.get(left.id)!;
+      const b = totals.get(right.id)!;
+      return b.average - a.average || b.count - a.count || left.title.localeCompare(right.title, "en", { sensitivity: "base" });
+    })
+    : found.pages;
   const counts = new Map(found.types.map((row) => [row.key, row.count]));
   const types = catalog
     .filter((kind) => config.kinds === null || config.kinds.includes(kind.kind_key))
@@ -97,11 +125,13 @@ export async function loadSearchDirectory(query: { q?: string; tag?: string | st
     authorId,
     type: types.some((kind) => kind.key === type) ? type : "",
     saved,
-    pages: directoryCards(found.pages),
+    top,
+    pages: directoryCards(pages),
     allTags: found.tags,
     authors: found.authors,
     types,
     savedPages: directoryCards(found.savedPages),
+    ratedPages: ratedCards(allowed, totals),
   };
 }
 

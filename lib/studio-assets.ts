@@ -40,7 +40,7 @@ export async function studioAssets() {
   const person = await currentPerson();
   const companyIds = person ? await scopeCompanyIds(person.id) : [];
   const tables = (await Promise.all(companyIds.map((id) => listDataTables(id)))).flat();
-  const modules: ContentModule[] = ["hero", "cards", "rich-text", "form", "media", "listing", "author", "headlines", "recipe", "search"];
+  const modules: ContentModule[] = ["hero", "cards", "rich-text", "form", "media", "listing", "author", "headlines", "recipe", "search", "five-star"];
   return {
     libraryFiles: files.map((file) => ({ id: String(file.id), name: String(file.name), folderId: String(file.folder_id || ""), bytes: Number(file.bytes) })),
     libraryFolders: folders.map((folder) => ({ id: String(folder.id), name: String(folder.name), parentId: String(folder.parent_id || "") })),
@@ -68,6 +68,7 @@ export async function studioAssets() {
       author: readModuleFile(themeKey, "author", "html"),
       headlines: readModuleFile(themeKey, "headlines", "html"),
       recipe: readModuleFile(themeKey, "recipe", "html"),
+      fiveStar: readModuleFile(themeKey, "five-star", "html"),
     },
     pages: (await listInstallPages({ all: true })).map((item) => ({
       id: String(item.id),

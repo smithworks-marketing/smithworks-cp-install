@@ -31,6 +31,7 @@ import {
 import { authorContent } from "@/lib/author-module";
 import { headlinesContent } from "@/lib/headlines-module";
 import { recipeContent } from "@/lib/recipe-module";
+import { fiveStarContent } from "@/lib/five-star-module";
 import type { RichTextContent } from "@/lib/rich-text";
 import { resetDocumentAction } from "@/app/admin/templates/actions";
 
@@ -45,6 +46,7 @@ const FIELD: Record<ContentModule, string> = {
   headlines: "headlinesJson",
   recipe: "recipeJson",
   search: "searchJson",
+  "five-star": "fiveStarJson",
 };
 
 export function InstanceStudio({
@@ -312,6 +314,7 @@ function EditorFrame({ instance, layouts, libraryFiles, libraryFolders, canDelet
   if (instance.module === "author") return <RichTextModuleEditor {...shared} mode="author" content={authorContent(settings)} layouts={layouts.author} />;
   if (instance.module === "headlines") return <RichTextModuleEditor {...shared} mode="headlines" content={headlinesContent(settings)} layouts={layouts.headlines} />;
   if (instance.module === "recipe") return <RichTextModuleEditor {...shared} mode="recipe" content={recipeContent(settings)} layouts={layouts.recipe} />;
+  if (instance.module === "five-star") return <RichTextModuleEditor {...shared} mode="five-star" content={fiveStarContent(settings)} layouts={layouts["five-star"]} />;
   if (instance.module === "form") return <FormModuleEditor {...shared} content={settings as FormModuleContent} forms={forms} layouts={layouts.form} />;
   if (instance.module === "media") return <MediaModuleEditor {...shared} content={settings as MediaContent} layouts={layouts.media} pages={pages} />;
   if (instance.module === "listing") return <ListingModuleEditor {...shared} settings={settings} layouts={layouts.listing} pages={pages} kinds={contentKinds} tags={tagNames} />;

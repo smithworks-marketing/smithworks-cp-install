@@ -44,13 +44,14 @@ export function tagsFrom(value: unknown) {
   return readTags(value);
 }
 
-export function directoryHref(input: { q?: string; tags?: string[]; author?: string; saved?: boolean; type?: string }, base = "/search") {
+export function directoryHref(input: { q?: string; tags?: string[]; author?: string; saved?: boolean; type?: string; top?: boolean }, base = "/search") {
   const params = new URLSearchParams();
   if (input.q) params.set("q", input.q);
   for (const tag of input.tags || []) params.append("tag", tag);
   if (input.author) params.set("author", input.author);
   if (input.type) params.set("type", input.type);
   if (input.saved) params.set("saved", "1");
+  if (input.top) params.set("top", "1");
   const text = params.toString();
   return text ? `${base}?${text}` : base;
 }

@@ -35,7 +35,7 @@ export function acceptExtensionRelease(item: { id: string; kind: string; files: 
     if (!fragment) return null;
     parsed.push(fragment);
   }
-  const sections = parsed.filter((fragment) => fragment.title && fragment.routing?.some((row) => row[1] === fragment.title));
+  const sections = parsed.filter((fragment) => !fragment.attachesTo && fragment.title && fragment.routing?.some((row) => row[1] === fragment.title));
   if (!sections.length) return null;
   return { titles: sections.map((fragment) => fragment.title || ""), sectionIds: sections.map((fragment) => fragment.id) };
 }

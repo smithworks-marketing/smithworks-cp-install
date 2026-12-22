@@ -19,6 +19,8 @@ import { requireStaff } from "@/lib/session";
 import { AiKeys } from "@/components/AiKeys";
 import { readAiKeys } from "@/lib/ai";
 import { SearchSettingsForm } from "@/components/SearchSettingsForm";
+import { FiveStarSettingsForm } from "@/components/FiveStarSettingsForm";
+import { fiveStarThemeColors, readFiveStarSettings } from "@/lib/five-star";
 import { listContentKinds } from "@/lib/data/content-kinds";
 import { readSearchSettings } from "@/lib/search-panel";
 import { siteContactReady } from "@/lib/site-info";
@@ -69,10 +71,12 @@ export default async function ExtensionPage({ params, searchParams }: { params: 
       ? <ExtensionPower id={extension.id} name={extension.name} mode="enable" />
       : null;
   const searchSettings = extension.id === "search" ? await readSearchSettings("stored") : null;
+  const fiveStarSettings = extension.id === "five-star" ? await readFiveStarSettings() : null;
+  const fiveStarTheme = extension.id === "five-star" ? await fiveStarThemeColors() : null;
   const searchKinds = extension.id === "search" ? (await listContentKinds()).map((kind) => ({ key: kind.kind_key, title: kind.title })) : [];
   const configure = (
     <>
-      {saved && extension.id === "search" ? <p>Saved.</p> : null}
+      {saved && (extension.id === "search" || extension.id === "five-star") ? <p>Saved.</p> : null}
       {extension.id === "notifications" ? (
         <>
           <p>Notifications sends the emails under Content, then Emails. Turning Resend on turns Notifications on. Turning Resend off turns Notifications off.</p>
@@ -94,12 +98,18 @@ export default async function ExtensionPage({ params, searchParams }: { params: 
           {searchSettings && canConfigure ? <SearchSettingsForm config={searchSettings.config} sections={searchSettings.sections} kinds={searchKinds} /> : <p>You cannot change Search.</p>}
           {searchSettings?.waiting.length ? <p>{searchSettings.waiting.join(" and ")} {searchSettings.waiting.length === 1 ? "is" : "are"} off, so that section is hidden. Turning it back on returns the section in its saved place.</p> : null}
         </>
+      ) : extension.id === "five-star" ? (
+        <>
+          <p>{extension.summary}</p>
+          <p>Turning 5 Star off hides the rating. Saved ratings stay, and turning it back on returns them.</p>
+          {fiveStarSettings && fiveStarTheme && canConfigure ? <FiveStarSettingsForm comments={fiveStarSettings.comments} ratedColor={fiveStarSettings.ratedColor} emptyColor={fiveStarSettings.emptyColor} ratedDefault={fiveStarTheme.ratedColor} emptyDefault={fiveStarTheme.emptyColor} /> : <p>You cannot change 5 Star.</p>}
+        </>
       ) : <p>{extension.summary}</p>}
       {extension.id === "notifications" ? null : <p>{status}</p>}
       {dependsOn.length ? <p>Depends on {dependsOn.join(", ")}.</p> : null}
       {controls}
-      {on && extension.configureHref && canConfigure && extension.id !== "ai-meta-descriptions" ? <p><Link href={extension.configureHref}>Open {extension.name}</Link></p> : null}
-      {on && canConfigure && (extension.id === "ai-meta-descriptions") ? (
+      {on && extension.configureHref && canConfigure && !extension.aiEnablement ? <p><Link href={extension.configureHref}>Open {extension.name}</Link></p> : null}
+      {on && canConfigure && extension.aiEnablement ? (
         <>
           {saved === "training" ? <p>Training saved.</p> : null}
           {saved === "restored" ? <p>The starting training is back.</p> : null}
@@ -107,7 +117,7 @@ export default async function ExtensionPage({ params, searchParams }: { params: 
           <ExtensionAiSetup id={extension.id} />
         </>
       ) : null}
-      {on && !canConfigure && (extension.id === "ai-meta-descriptions") ? <p>You cannot change {extension.name}.</p> : null}
+      {on && !canConfigure && extension.aiEnablement ? <p>You cannot change {extension.name}.</p> : null}
       {extension.id === "ai" ? (
         <>
           {saved ? <p>Saved.</p> : null}

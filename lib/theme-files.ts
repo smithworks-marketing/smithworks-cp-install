@@ -5,7 +5,7 @@ import { layoutId, layoutList, mergeModuleLayouts, type ModuleLayouts } from "@/
 import { themePackageKeys } from "@/lib/theme-fields";
 
 const SAFE = /^[a-z0-9-]+$/;
-const MODULES = ["hero", "media", "rich-text", "cards", "listing", "author", "headlines", "recipe", "search", "form", "header", "footer", "login", "unsubscribe"];
+const MODULES = ["hero", "media", "rich-text", "cards", "listing", "author", "headlines", "recipe", "search", "five-star", "form", "header", "footer", "login", "unsubscribe"];
 
 function safe(value: string) {
   return SAFE.test(value);

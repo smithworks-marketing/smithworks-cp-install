@@ -43,7 +43,7 @@ export function ExtensionAccessForm({ id, rows, canEdit, helpRoles = [], scope =
             </div>
           ) : canEdit ? (
             <select id={`access-${row.key}`} name={row.key} value={values[row.key] || row.role} onChange={(event) => setValues((current) => ({ ...current, [row.key]: event.target.value }))}>
-              {(id === "search" && row.key === "use" ? [...ACCESS_ROLES, "anonymous"] : ACCESS_ROLES).map((role) => <option key={role} value={role}>{roleLabel(role)}</option>)}
+              {((id === "search" && row.key === "use") || (id === "five-star" && row.key === "use") ? [...ACCESS_ROLES, "anonymous"] : ACCESS_ROLES).map((role) => <option key={role} value={role}>{roleLabel(role)}</option>)}
             </select>
           ) : <p>{row.key === "use" && id === "get-help" ? helpRoles.map((role) => roleLabel(role)).filter(Boolean).join(", ") || "None" : row.roleName}</p>}
         </div>

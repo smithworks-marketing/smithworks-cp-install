@@ -130,6 +130,7 @@ async function ConfigurePage({ canDelete }: { canDelete: boolean }) {
     headlines: readModuleDefinition(themeKey, "headlines"),
     recipe: readModuleDefinition(themeKey, "recipe"),
     search: readModuleDefinition(themeKey, "search"),
+    "five-star": readModuleDefinition(themeKey, "five-star"),
   };
   return (
     <PageEditor
@@ -181,6 +182,8 @@ async function ConfigurePage({ canDelete }: { canDelete: boolean }) {
       headlinesLayouts={layouts.headlines}
       recipeHtml={readModuleFile(themeKey, "recipe", "html")}
       recipeLayouts={layouts.recipe}
+      fiveStarHtml={readModuleFile(themeKey, "five-star", "html")}
+      fiveStarLayouts={layouts["five-star"]}
       searchStudio={await loadSearchStudio()}
       initialPreview={{
         hero: heroContent({}),

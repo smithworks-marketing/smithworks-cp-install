@@ -22,11 +22,13 @@ export function Directory({
   authorId,
   typeKey = "",
   saved,
+  top = false,
   pages,
   allTags,
   authors,
   types = [],
   savedPages,
+  ratedPages = [],
   signedIn,
   sections = DEFAULT_SECTIONS,
   results = defaultSearchResults(),
@@ -37,11 +39,13 @@ export function Directory({
   authorId: string;
   typeKey?: string;
   saved: boolean;
+  top?: boolean;
   pages: SearchResultCard[];
   allTags: Tag[];
   authors: Array<{ id: string; name: string }>;
   types?: Array<{ key: string; title: string; count: number }>;
   savedPages: Card[];
+  ratedPages?: Card[];
   signedIn: boolean;
   sections?: Section[];
   results?: SearchResultsConfig;
@@ -51,7 +55,7 @@ export function Directory({
   const [browse, setBrowse] = useState(false);
   const [wide, setWide] = useState(true);
   const open = wide ? sidebar !== "closed" : browse;
-  const filtering = Boolean(q || tags.length || authorId || saved);
+  const filtering = Boolean(q || tags.length || authorId || saved || top);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 801px)");
@@ -104,7 +108,7 @@ export function Directory({
     setBrowse((value) => !value);
   }
 
-  const panel = <SearchPanel scope={edge ? "edge" : "library"} sections={sections} q={q} tags={tags} authorId={authorId} typeKey={typeKey} saved={saved} allTags={allTags} authors={authors} types={types} savedPages={savedPages} signedIn={signedIn} />;
+  const panel = <SearchPanel scope={edge ? "edge" : "library"} sections={sections} q={q} tags={tags} authorId={authorId} typeKey={typeKey} saved={saved} top={top} allTags={allTags} authors={authors} types={types} savedPages={savedPages} ratedPages={ratedPages} signedIn={signedIn} />;
   const list = (
     <>
       {filtering ? <p className="library-count">{pages.length} {pages.length === 1 ? "page" : "pages"}.</p> : null}

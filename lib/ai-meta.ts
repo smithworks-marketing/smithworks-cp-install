@@ -17,6 +17,7 @@ import { getPage, getSetting, highestRoleRank, recordAudit, setSetting } from "@
 import { nowIso } from "@/lib/data/ids";
 import { developmentRecord } from "@/lib/development-settings";
 import { extensionAllows, extensionSetRole } from "@/lib/extension-access";
+import { parseEnablementSetup, startingTraining } from "@/lib/ai-enablement";
 import { enabledExtensionIds, loadExtensionAccess } from "@/lib/extension-state";
 
 export const META_SETUP_KEY = "ai_meta_descriptions";
@@ -55,19 +56,18 @@ export function parseMetaSetup(raw: string | null): MetaSetup {
 }
 
 export async function readMetaSetup() {
+  const fallback = startingTraining(META_CALLER);
   const raw = await getSetting(META_SETUP_KEY);
   if (raw) {
-    const site = parseMetaSetup(raw);
+    const site = parseEnablementSetup(raw, fallback);
     if (!isOpeningTraining(site.introduction, site.sections)) return site;
-    const training = readTraining({});
-    return { ...site, introduction: training.introduction, sections: training.sections };
+    return { ...site, introduction: fallback.introduction, sections: fallback.sections };
   }
   const record = await developmentRecord(META_CALLER);
-  if (!record?.meta) return parseMetaSetup(null);
-  const saved = parseMetaSetup(JSON.stringify(record.meta));
+  if (!record?.meta) return parseEnablementSetup(null, fallback);
+  const saved = parseEnablementSetup(JSON.stringify(record.meta), fallback);
   if (!isOpeningTraining(saved.introduction, saved.sections)) return saved;
-  const training = readTraining({});
-  return { ...saved, introduction: training.introduction, sections: training.sections };
+  return { ...saved, introduction: fallback.introduction, sections: fallback.sections };
 }
 
 export async function canUseMetaDescriptions(personId: string) {
@@ -147,7 +147,7 @@ export async function saveMetaTraining(input: { provider: string; model: string;
 
 export async function restoreMetaTraining(actorId: string) {
   const setup = await readMetaSetup();
-  const training = readTraining({});
+  const training = startingTraining(META_CALLER);
   await writeSetup({ ...setup, introduction: training.introduction, sections: training.sections });
   await recordAudit({ actorId, action: "ai.meta.training.restore", targetType: "extension", targetId: META_CALLER, result: "ok" });
   return "";

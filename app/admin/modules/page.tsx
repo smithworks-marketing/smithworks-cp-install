@@ -8,7 +8,7 @@ import { mediaContent, type MediaContent } from "@/lib/media-module";
 import { codeStandard, MODULE_STEMS, parseSettings, type ContentModule } from "@/lib/page-instances";
 import { offeredContentModules } from "@/lib/removal";
 import { SAMPLE_AUTHOR } from "@/lib/author-render";
-import { renderAuthorModule, renderCardsModule, renderFormModule, renderHeadlinesModule, renderHeroModule, renderListingModule, renderMediaModule, renderRecipeModule, renderRichTextDocument } from "@/lib/public-modules";
+import { renderAuthorModule, renderCardsModule, renderFiveStarModule, renderFormModule, renderHeadlinesModule, renderHeroModule, renderListingModule, renderMediaModule, renderRecipeModule, renderRichTextDocument } from "@/lib/public-modules";
 import { richTextContent, type RichTextContent } from "@/lib/rich-text";
 import { studioAssets } from "@/lib/studio-assets";
 
@@ -57,6 +57,8 @@ function moduleMarkup(
   if (module === "author") return renderAuthorModule(themeKey, settings, SAMPLE_AUTHOR, true);
   if (module === "headlines") return renderHeadlinesModule(themeKey, settings, { author: SAMPLE_AUTHOR, when: "March 14, 2026 6:30 PM", tags: ["Sauce", "Pasta"], favorite: "preview", pageId: "", returnTo: "" }, true);
   if (module === "recipe") return renderRecipeModule(themeKey, settings, { title: "Recipe", image: "", pageId: "" }, true);
+  if (module === "five-star") return renderFiveStarModule(themeKey, settings, "", true);
+  if (module === "search") return "";
   if (module === "form") {
     const content = formModuleContent(settings) as FormModuleContent;
     return renderFormModule(themeKey, content, {

@@ -3,6 +3,7 @@
 import { useLayoutEffect } from "react";
 import { usePathname } from "next/navigation";
 import { loadedDocumentAdmin, needsPublicStyleReload, shouldReloadDocument } from "@/lib/admin-chrome";
+import { bindFiveStar } from "@/lib/five-star-boot";
 
 const CHROME_KEY = "sw-chrome-reload";
 const STYLE_KEY = "sw-style-reload";
@@ -95,6 +96,9 @@ export function DocumentChrome({ initialAdmin }: { initialAdmin: boolean }) {
       window.removeEventListener("error", onError, true);
       for (const sheet of ownSheets()) sheet.removeEventListener("load", clearLoaded);
     };
+  }, [pathname]);
+  useLayoutEffect(() => {
+    bindFiveStar(document);
   }, [pathname]);
   return null;
 }

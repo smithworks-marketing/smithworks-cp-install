@@ -68,6 +68,8 @@ export default async function TemplateEditorPage({ params, searchParams }: { par
         headlinesLayouts={assets.layouts.headlines}
         recipeHtml={assets.html.recipe}
         recipeLayouts={assets.layouts.recipe}
+        fiveStarHtml={assets.html.fiveStar}
+        fiveStarLayouts={assets.layouts["five-star"]}
         searchStudio={await loadSearchStudio()}
         initialPreview={{
           hero: blank.hero,
