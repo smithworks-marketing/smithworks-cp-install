@@ -1,0 +1,21 @@
+{{#default}}
+<section class="sw-module sw-five-star-module {{layoutClass}} {{cover}} {{heightClass}} {{moduleClass}} {{contentColorClass}}"{{#moduleId}} id="{{moduleId}}"{{/moduleId}}{{#linkContext}} data-link-color="{{linkContext}}"{{/linkContext}} style="{{sectionStyle}}">
+  <div class="sw-five-star-outer sw-width-{{outerWidth}}" style="{{outerStyle}}">
+    {{#overlay}}<span class="sw-five-star-overlay" aria-hidden="true"></span>{{/overlay}}
+    <div class="sw-five-star-inner sw-width-{{innerWidth}} sw-align-{{textAlign}}" style="{{innerStyle}}">
+      {{#innerOverlay}}<span class="sw-five-star-overlay" aria-hidden="true"></span>{{/innerOverlay}}
+      {{#headings}}
+      {{#h1}}<h1 class="{{class}}" style="{{style}}">{{text}}</h1>{{/h1}}
+      {{#h2}}<h2 class="{{class}}" style="{{style}}">{{text}}</h2>{{/h2}}
+      {{#h3}}<h3 class="{{class}}" style="{{style}}">{{text}}</h3>{{/h3}}
+      {{#h4}}<h4 class="{{class}}" style="{{style}}">{{text}}</h4>{{/h4}}
+      {{#h5}}<h5 class="{{class}}" style="{{style}}">{{text}}</h5>{{/h5}}
+      {{#h6}}<h6 class="{{class}}" style="{{style}}">{{text}}</h6>{{/h6}}
+      {{#p}}<p class="{{class}}" style="{{style}}">{{text}}</p>{{/p}}
+      {{/headings}}
+      {{#textHtml}}<div class="sw-five-star-text {{textStyleClass}}{{#textBoxClass}} {{textBoxClass}}{{/textBoxClass}}">{{{textHtml}}}</div>{{/textHtml}}
+      {{{ratingHtml}}}
+    </div>
+  </div>
+</section>
+{{/default}}

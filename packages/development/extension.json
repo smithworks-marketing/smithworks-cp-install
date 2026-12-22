@@ -1,0 +1,10 @@
+{
+  "id": "development",
+  "name": "Development",
+  "summary": "Compare the published release with the work on this development site, try it, and put the published files back.",
+  "required": false,
+  "dependsOn": [],
+  "routes": ["/admin/development"],
+  "order": 281,
+  "configureHref": "/admin/development"
+}

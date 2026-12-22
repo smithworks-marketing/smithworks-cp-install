@@ -1,0 +1,12 @@
+{
+  "id": "five-star",
+  "name": "5 Star",
+  "version": "0.1.0",
+  "defaultLayout": "default",
+  "layouts": [
+    {
+      "id": "default",
+      "name": "Default"
+    }
+  ]
+}

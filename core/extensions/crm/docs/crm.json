@@ -1,0 +1,30 @@
+{
+  "owner": "extension:crm",
+  "id": "crm",
+  "title": "Contacts",
+  "place": "content",
+  "order": 140,
+  "routing": [
+    [
+      "A contact, a list, or what a contact did",
+      "Contacts"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is about a contact, a list, or what a contact did."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Admin, then Contacts. Search covers the name, the email, the company, the city, and the job title. The list filters as you type. The matching contacts stay on the left. The open record stays on the right. A plus in a circle at the bottom left of the list adds a contact. Delete sits under the contact card on the Contact tab. It is not on the Activity tab.",
+        "The record is a contact card. The picture is at the top and changes the same way as the account picture. A pencil chooses the image, and Remove image clears it. A pencil beside the name edits the name, the job title, and the company. A pencil beside contact info edits the email, the phone, the cell phone, and the website. A pencil beside the address edits that address. A contact added here starts with the person who added it as the owner. A form leaves the owner empty unless that form sets an owner. A pencil beside Assignment sets the owner, the team, Send email, and Sync in HubSpot. Send email starts as Yes. Sync in HubSpot starts as Yes. Staff and Admin can also set the organization. A pencil beside custom properties edits those. Each pencil opens a window, and Save in that window stores the change. The pencils follow Contact access. The message shows the latest message and is not edited here. The same email can be a contact in more than one organization. Those are different contacts.",
+        "The plus opens a window for a new contact when Create is on. The fields are First name, Last name, Email, Title, and Company. A red asterisk marks First name and Email. Those two are required. A person in more than one organization chooses which one. Save opens that contact. Delete shows when Delete allows it. It asks in a window on the page, then removes that contact, the property values, the list membership, and the activity. The contact is not a sign-in account.",
+        "Where: Admin, then Contacts, then Lists. Add list asks for a name and who can open it. A person in an organization can share it with that organization, share it with one team they belong to, or keep it private. Staff and Admin can share it with the whole site, with the organizations they choose, with the teams they choose, or keep it private. A private list stays with the person who created it. The number is how many contacts the person looking can see. A contact they cannot see is left off. The person who created the list, and Staff or Admin, can change who can open it. Delete asks first. The contacts stay. A record can belong to more than one list. Who can see contacts is the default on People, then Permissions.",
+        "Activity is a separate tab. Lists are at the top of that tab. A pencil there adds this contact to a list or removes them. That window does not create a list. Add list on Lists does that. Under that, the tab shows a signed-in visit to a public page, an email sent to that contact, an open, and a click. A notification sent to someone else is noted on the contact, without counting as an open. The same page is not recorded again for 15 minutes. Admin screens are not recorded.",
+        "Where: Settings, then Extensions, then CRM. View contacts and Manage contacts each choose a role. That role and every role above it can do that. Both start as Content Manager. Staff can always view and manage. A contact cannot turn off a notification email. Choosing other email types is later."
+      ]
+    }
+  ]
+}

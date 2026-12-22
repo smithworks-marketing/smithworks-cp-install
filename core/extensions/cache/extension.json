@@ -1,0 +1,12 @@
+{
+  "id": "cache",
+  "name": "Cache",
+  "summary": "The public cache switch.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/cache"
+  ],
+  "order": 150,
+  "configureHref": "/admin/cache"
+}

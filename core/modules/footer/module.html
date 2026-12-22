@@ -1,0 +1,35 @@
+<footer class="sw-module sw-footer {{layoutId}} {{alignClass}} {{cover}} {{heightClass}} {{moduleClass}} {{contentColorClass}}"{{#moduleId}} id="{{moduleId}}"{{/moduleId}}{{#linkContext}} data-link-color="{{linkContext}}"{{/linkContext}} style="{{sectionStyle}}">
+  <div class="sw-footer-outer sw-width-{{outerWidth}}" style="{{outerStyle}}">
+    {{#overlay}}<span class="sw-footer-overlay" aria-hidden="true"></span>{{/overlay}}
+    <div class="sw-footer-inner sw-width-{{innerWidth}}" style="{{innerStyle}}">
+      {{#innerOverlay}}<span class="sw-footer-overlay" aria-hidden="true"></span>{{/innerOverlay}}
+      {{#iconSrc}}
+      <p class="sw-footer-icon"><img src="{{iconSrc}}" alt="{{iconAlt}}" width="75" height="75"></p>
+      {{/iconSrc}}
+      <p class="sw-footer-copy">© {{year}} {{copyrightName}}</p>
+      {{#hasMenu}}
+      <nav class="sw-footer-nav {{menuClass}}" aria-label="Footer"{{#menuStyle}} style="{{menuStyle}}"{{/menuStyle}}>
+        <ul class="nav">
+          {{#menu}}
+          <li class="nav-item">
+            {{#linked}}<a class="nav-link" href="{{href}}"{{#newTab}} target="_blank" rel="noopener noreferrer"{{/newTab}}{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</a>{{/linked}}
+            {{^linked}}<span class="nav-link"{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</span>{{/linked}}
+            {{#nested}}
+            <ul>
+              {{#children}}
+              <li>
+                {{#linked}}<a class="nav-link" href="{{href}}"{{#newTab}} target="_blank" rel="noopener noreferrer"{{/newTab}}{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</a>{{/linked}}
+                {{^linked}}<span class="nav-link"{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</span>{{/linked}}
+              </li>
+              {{/children}}
+            </ul>
+            {{/nested}}
+          </li>
+          {{/menu}}
+        </ul>
+      </nav>
+      {{/hasMenu}}
+      <div class="sw-footer-powered"><span>Powered by <a href="{{poweredUrl}}">{{poweredName}}</a></span><span class="sw-footer-account">{{#signedIn}}<form method="post" action="/sign-out"><button type="submit">logout</button></form>{{/signedIn}}{{^signedIn}}<a href="{{accountHref}}">login</a>{{/signedIn}}</span></div>
+    </div>
+  </div>
+</footer>

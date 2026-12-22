@@ -1,0 +1,13 @@
+{
+  "id": "themes",
+  "name": "Themes",
+  "summary": "The theme screen and the active theme.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/theme",
+    "/admin/appearance"
+  ],
+  "order": 70,
+  "configureHref": "/admin/theme"
+}

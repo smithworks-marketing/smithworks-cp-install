@@ -1,0 +1,21 @@
+{
+  "owner": "extension:recipe",
+  "id": "recipe",
+  "title": "Recipe",
+  "place": "content",
+  "order": 118,
+  "routing": [["The recipe fields used by a later menu", "Recipe"]],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Recipe extension. The Recipe module prints the page. This extension is the place a later menu or AI fill will call."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The module stores the introduction, the times, the servings, each ingredient as an amount, a unit, and an item, the instructions, the notes, and six nutrition fields.",
+        "A later job can fill the nutrition fields and can filter recipes from those fields. This extension does not call a model."
+      ]
+    }
+  ]
+}
