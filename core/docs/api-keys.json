@@ -1,0 +1,31 @@
+{
+  "owner": "core",
+  "id": "api-keys",
+  "title": "API keys",
+  "place": "settings",
+  "order": 220,
+  "routing": [
+    [
+      "An API key, or a link to the documentation",
+      "API keys"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when an agent needs a key, or when the documentation should be shared with a link."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then API keys. Staff can always have a key. The checkboxes choose the other roles that can have one. Admin, User Manager, Dashboard Manager, and Content Manager start selected. Authenticated User starts off. Button: Save.",
+        "A person creates a key on Account, on the API Keys tab. Name it, then Create key. A window shows the key and the scopes it includes. Copy the key there. It is not shown again. Scopes on that row opens the scope names again. The list names the scopes. This section defines them. A key carries the scopes of that person's current role. Staff includes every scope. A higher role includes the scopes below it. Changing the role changes the scopes the next time the key is used. If the role can no longer have a key, the key stops.",
+        "portal.view opens the signed-in home. files.use opens files that person can use. search.use opens search. support.use opens support. pages.draft saves an unpublished page, and the API uses it on POST and PATCH /api/manage/v1/pages. pages.preview opens a preview. pages.publish publishes a page. The API does not publish. files.manage opens the file library. documentation.read reads this manual, and the API uses it on GET /api/manage/v1/docs. dashboards.edit edits dashboards and panels. dashboards.arrange arranges a dashboard. people.manage opens user accounts. presets.assign places a person in a lower role. operators.manage opens operator settings. install.settings opens site settings, extensions, status, cache, and API key roles. scripts.approve approves scripts. privacy.manage opens privacy. records.purge purges records.",
+        "A key expires 30 days after it is created. Create a new one to replace it. Staff can check This key does not expire. That choice works only while the person is Staff. Hide expired keys starts checked on the API Keys tab. It hides expired and revoked keys. Unchecking it shows them again. The choice is saved for that person.",
+        "The Keys tab lists every key. Search filters by name, person, or role. Click a heading to sort that column. A heading shows an arrow for the current sort. Revoke asks first. Revoke this key stops that key. Block that person stops every key for them, and they cannot create another. The Blocked tab lists those people. Remove block lets them have a key again if their role allows it. Keys that were revoked stay revoked. An older key that is not tied to a person can only be revoked.",
+        "Send the key as Authorization: Bearer and the key. GET /api/manage/v1/docs returns this manual when the role can read documentation. POST /api/manage/v1/pages saves an unpublished page when the role can edit pages. The key cannot publish, change grants, or purge.",
+        "Documentation for a signed-in person is at /admin/docs when that role can read it. API Share Link sits under the title. It opens a window with the link, Copy, and Replace link. The link is for that person's own AI. A person can open it too. Anyone with the link can read the manual without signing in. The link belongs to that person and stops if the account can no longer open documentation. Replace link makes a new address and stops the old one. The text copy is the same link with /source at the end."
+      ]
+    }
+  ]
+}

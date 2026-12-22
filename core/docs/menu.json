@@ -1,0 +1,29 @@
+{
+  "owner": "core",
+  "id": "menu",
+  "title": "Menu",
+  "place": "content",
+  "order": 90,
+  "routing": [
+    [
+      "A menu, or a link in the header",
+      "Menu"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section to build a menu. One menu is on screen at a time. A page can also place one link."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Content, then Menus. The screen title is Menus. The menu name opens the list of menus. Search filters that list. Add menu creates one and opens it. More holds Rename, Clone, and Delete. Main stays, and it can be renamed or cloned. Appearance, then Header, chooses which menu the header prints. Main is the start.",
+        "Each row is one line: the label, then Type and Icon. Actions and Access sit at the end, just before the trash icon. Actions and Access open in a dialog. Type opens under its button and takes the rest of the line so the link stays readable. Icon opens a dialog. Actions holds Add child item below, Add item below, Clone item, Open in editor, and Open link in new window. Open in editor opens that page. Open link in new window opens that address in a new tab. Type is an item without a link, a page, a page with a URL parameter, a web address, an email, or a phone number. The fields for that type sit in Type. A page link opens a search. Each page shows its name, its address, and Unpublished when it is not published. Archived pages are left out. A link whose page is no longer in that list shows Deleted beside its name. Page link with URL parameter keeps the page and adds a parameter such as ref=menu. Drag on the left of a row to change the order. Drag onto the label of a top item to place one level under it. Drag a child to the left of that item to make it a top item again. An item that already has items under it stays at the top. Add menu item adds a row. The trash icon sits at the end of the row. Hovering it says Delete. It asks before the item comes off. A row with items under it says those come off too.",
+        "Save writes the menu. Until then, the changes stay on this screen. Cancel puts the menu back to the last save and stays unavailable until something changes. Switching menus asks before discarding them.",
+        "Access lists the teams. A team name shows on the label line. Leave the teams unchecked and the item is for everyone, with no mark. Icon opens the icon dialog. Place is at the top: left of the text, right of the text, or replace the text. Search the icon library, or upload an SVG or a PNG. Replace the text shows only the icon on the site. The words stay for screen readers, and the label field keeps them. A page item, including one with a URL parameter, also follows that page's Access list, and it can only get tighter. Staff sees a signed-in item and does not see an item that is only for Anonymous. A draft page stays out of the menu until it is published.",
+        "On the page, Meta has Provide a menu link. It sets the title, the menu, the parent, and the weight for the one link that page owns. Clearing it removes that link. The menu screen is where the order, the icons, and the other link types are edited."
+      ]
+    }
+  ]
+}

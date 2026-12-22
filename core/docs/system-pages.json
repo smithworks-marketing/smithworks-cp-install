@@ -1,0 +1,35 @@
+{
+  "owner": "core",
+  "id": "system-pages",
+  "title": "System pages",
+  "place": "appearance",
+  "order": 80,
+  "routing": [
+    [
+      "The 404 page, the page shown when a screen fails to load, the public header, or the public footer",
+      "System pages"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "System pages are the client-facing screens that are not content pages. Admin screens keep the admin theme."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Core supplies a page template for Sign in, Page not found, Page could not load, Account, Dashboard, Search, Support, Reset password, and Invitation. The file name ends in --page.html. A theme file with the same name replaces the core file. The content page template stays in the theme. Core does not supply that one.",
+        "Each system template calls the head partial, then opens the body. It holds the skip link, the admin bar, the header partial, the content element, and the footer partial. The screen's own form or text goes in the content element.",
+        "Where: Analytics, then Page not found, then Configure Page. Appearance, then Page not found, opens that same Configure Page. Content lists the modules the same way a page does. Add a module adds one. Remove takes one off. Drag changes the order. Opening a module uses Content, Layout, and Style. A saved page that had only Rich text keeps that module. Meta holds the browser title. The right side is the preview. XL fills the pane. LG is 1100 pixels, MD is 820, and SM is 390. The edit panel drags from 360 pixels to 650. Button: Save page. Save stays gray until something changes. One save makes that page live. There is no separate draft. Configure Page opens for someone who can edit Appearance.",
+        "Where: Appearance, then Login. The Login module holds the sign-in form. The public page uses the active theme. Content sets the heading, Request an account, and Forgot username or password. Those two switches are the system switches. Off refuses that request everywhere. Layout sets the layout, the module outer, the module inner, and the height. The fields fill that inner box. Style sets the outer, the inner, and the content colors. Field color, type, border, background, and the space under each field come from the theme form standard. Field height comes from Buttons and Inputs. Module outer starts at the standard padding, 0, 25, 0, 25. Module inner starts at the theme default width. Button: Save login.",
+        "Where: Appearance, then Header. The left side is the module panel: Content, Layout, and Style, plus Module options. Content holds the logo, the menu, and the announcement switch. The right side shows the header. A link in that preview opens its group on the left. It does not open another page inside the preview. Button: Save header. Save stays gray until something changes.",
+        "Where: Appearance, then Footer. The left side is the module panel: Content, Layout, and Style, plus Module options. Content holds the icon alt text, the copyright name, and the menu. The icon is Brand Kit Icon 1 at 75 by 75. Blank alt text uses the site name. The copyright line is the symbol, the current year in the site timezone, and a name. A blank name uses the site name. The menu starts as Main. Dropdown items starts at None, so the footer shows the top row only. A number shows that many child links, and that dropdown opens upward when there is not enough room below. Powered by Smithworks links to smithworks.marketing and is not a field. The word login sits to the right of that line, or logout when someone is signed in. The dot space matches the menu. Layout is Stacked. Module outer and module inner use the standard start. Module height starts as Default, so the footer is as tall as those rows. The choices are Default and Custom Height. The footer does not include Full Screen. The rows start centered. Style holds a dot divider for that single row, and a color and hover color for this menu only. The right side shows the footer. A link in that preview opens its group on the left. Button: Save footer. Save stays gray until something changes. Enabled off hides that module on public pages.",
+        "The header logo starts as the theme logo, or the logo text when that picture is empty. Custom logo uses a picture from the library. The logo link is a page on this site or a URL. Choosing a page opens a list under that field. The list closes when a page is chosen or the person clicks away. A page follows that page's address. A URL is a path that starts with / or a web address that starts with https. The start is the home page. An unpublished page is marked Unpublished. Archived pages are left out of that list. A visitor's logo goes to the home page until that page is published. The menu is a saved menu, and Main is the start. A page the visitor cannot open is left out. An active announcement prints above the logo when Show announcement is on. The words stay on Announcements.",
+        "Where: Analytics, then Page not found. Errors is the first tab. It lists each public address that had no published page, with a count and the last time. The newest is first. Last seen uses the site timezone. Dates filters by last seen. Any time is the start. Last 30 days and Last 90 days count back from now. Custom dates include the whole start day and the whole end day. Admin screens, files, assets, and built-in addresses such as sign-in and the customer home are left out. Search covers the address. Click a heading to sort that column. Add alias sends that address to a published page. 301 is permanent. 302 is temporary. The address leaves the list once the alias is saved. Errors opens for someone who can edit pages. Button: Add alias.",
+        "A missing address shows the modules saved on Page not found, inside the Page not found template. An admin screen that is missing stays on the admin theme and says that screen does not exist.",
+        "Where: Appearance, then Page could not load. Content lists the modules the same way a page does. Add a module adds one. Remove takes one off. Drag changes the order. Opening a module uses Content, Layout, and Style. Meta holds the browser title. The right side is the preview. XL fills the pane. LG is 1100 pixels, MD is 820, and SM is 390. The edit panel drags from 360 pixels to 650. Button: Save page. Save stays gray until something changes. One save makes that page live. There is no separate draft. Page could not load opens for someone who can edit Appearance.",
+        "A screen that fails to load shows the modules saved on Page could not load. Try again stays on that screen and is not a module. A public address shows those modules inside the Page could not load template, with the header and the footer. An admin screen stays on the admin theme. If the saved page cannot be loaded, the screen says This page could not load and shows Try again. A page that was updated still says This page was updated and shows Reload."
+      ]
+    }
+  ]
+}

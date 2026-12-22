@@ -1,0 +1,12 @@
+{
+  "id": "headlines",
+  "name": "Headlines",
+  "version": "0.2.0",
+  "defaultLayout": "default",
+  "layouts": [
+    {
+      "id": "default",
+      "name": "Default"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS site_visits (
+  id varchar(36) NOT NULL,
+  path varchar(255) NOT NULL,
+  title varchar(255) NOT NULL,
+  person_id varchar(36) NULL,
+  visitor_key varchar(64) NOT NULL,
+  session_key varchar(64) NOT NULL,
+  source varchar(16) NOT NULL,
+  referrer_host varchar(255) NOT NULL,
+  campaign varchar(120) NOT NULL,
+  device varchar(16) NOT NULL,
+  returning_visit tinyint NOT NULL DEFAULT 0,
+  landed tinyint NOT NULL DEFAULT 0,
+  started_at varchar(40) NOT NULL,
+  engaged_ms int NOT NULL DEFAULT 0,
+  PRIMARY KEY (id),
+  KEY site_visit_started (started_at),
+  KEY site_visit_path (path),
+  KEY site_visit_session (session_key),
+  KEY site_visit_person (person_id)
+);

@@ -1,0 +1,26 @@
+{
+  "owner": "extension:google-analytics",
+  "id": "google-analytics",
+  "title": "Google Analytics",
+  "place": "settings",
+  "order": 205,
+  "routing": [
+    [
+      "Google Analytics or Tag Manager",
+      "Google Analytics"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section to add one tag to content pages. Measurement ID and Tag Manager cannot both be added. Saving one clears the other."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Google Analytics. Tag is Measurement ID or Tag Manager. Measurement ID starts with G-. Tag Manager starts with GTM-. A measurement ID that does not start with G- is refused. A container ID that does not start with GTM- is refused. Don't track lists the roles. A checked role does not receive the tag while someone in that role is signed in. Anonymous User is a visitor who is not signed in. Button: Save. Save stays gray until a choice changes.",
+        "The tag is added on a content page after Analytics is accepted in the privacy notice. It is not added to Site scripts. Login, account, admin, and the editor do not get the tag. This screen does not show Google's numbers."
+      ]
+    }
+  ]
+}

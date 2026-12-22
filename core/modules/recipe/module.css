@@ -1,0 +1,6 @@
+.public-frame .sw-recipe { position: relative; isolation: isolate; width: 100%; display: flex; flex-direction: column; }
+.public-frame .sw-recipe-outer { flex: 1 1 auto; display: flex; flex-direction: column; background-color: var(--sw-hero-bg, transparent); background-image: var(--sw-hero-image, none); background-repeat: no-repeat; background-size: cover; background-position: var(--sw-hero-position, center center); }
+.public-frame .sw-recipe-inner { background-color: var(--sw-inner-bg, transparent); background-image: var(--sw-inner-image, none); background-repeat: no-repeat; background-size: cover; background-position: var(--sw-inner-position, center center); border-radius: var(--bs-border-radius, var(--border_radius, 4px)); }
+.public-frame .sw-recipe-overlay { position: absolute; inset: 0; z-index: 0; background: var(--sw-hero-overlay, transparent); pointer-events: none; }
+.public-frame .sw-recipe-inner > .sw-recipe-overlay { background: var(--sw-inner-overlay, transparent); }
+.public-frame .sw-recipe-outer, .public-frame .sw-recipe-inner { position: relative; z-index: 1; margin-left: auto; margin-right: auto; }

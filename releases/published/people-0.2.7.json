@@ -1,0 +1,51 @@
+{
+  "id": "people-0.2.7",
+  "version": "0.2.7",
+  "level": "minor",
+  "storedLevel": "minor",
+  "importance": "recommended",
+  "build": false,
+  "migrations": [
+    "migrations/069_people_invite_link.sql"
+  ],
+  "items": [
+    {
+      "id": "people",
+      "kind": "extension",
+      "version": "0.2.7",
+      "after": "0.1.0",
+      "needs": [],
+      "summary": "A pending invitation can be deleted, sent again, or copied. An expired invitation can be deleted. Creating one sends the invitation email, and the page names the reason when it cannot.",
+      "importance": "recommended",
+      "files": [
+        "core/extensions/people/docs/invite.json",
+        "core/extensions/people/extension.json",
+        "core/extensions/people/emails.json",
+        "migrations/069_people_invite_link.sql"
+      ],
+      "documentation": [
+        "Invite a person"
+      ],
+      "risks": [
+        "Delete removes a pending or expired invitation. The link stops working.",
+        "An invitation created before this update gets a new link the first time it is copied or resent. A link shared before that stops working.",
+        "Creating an invitation sends the invitation email. The page names the reason when it cannot be sent, and the invitation stays pending."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/extensions/people/docs/invite.json": "420e015b2a94a0c2257506119f12442eb6c1b004f9618e57855a2468ca5630e3",
+    "core/extensions/people/extension.json": "f1c16f88e10b40ab0102eab8e0c9f6f12f6f7e6426faa02dc0cb7ec54fc2681d",
+    "core/extensions/people/emails.json": "a485725adca82c4576afe1edae16158d89ae89ac7a3143bb970477960e7fb85a",
+    "migrations/069_people_invite_link.sql": "1858dd751045eec00392f6125c58c0b7777dffdcc2a44776071919f5f1dc20a1"
+  },
+  "texts": {
+    "core/extensions/people/docs/invite.json": "{\n  \"owner\": \"extension:people\",\n  \"id\": \"invite\",\n  \"title\": \"Invite a person\",\n  \"place\": \"people\",\n  \"order\": 20,\n  \"routing\": [\n    [\n      \"Inviting a person or the invitation link\",\n      \"Invite a person\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"Use this section when adding someone to an organization.\"\n    },\n    {\n      \"kind\": \"ul\",\n      \"items\": [\n        \"Where: People, then User Accounts. The table lists every person you can see, plus a pending or expired invitation that has no account yet. Columns are Name, Email, Status, Organizations, Role, Teams, Invite status, Member since, and Operations. Name and Email stay in place when the table scrolls sideways. Role is the highest role on that account. The pencil opens that person. The role and the teams are set there.\",\n        \"Filter uses Name or email, Status, Organization, Team, and Invite status. Filter applies them. Reset clears them. The list shows 50 rows at a time.\",\n        \"A verified person with no other role shows Authenticated User. A person whose email is not verified shows Unverified. Role is separate from Teams. Teams lists the teams used for page and menu access. A role that comes from a team is included in Role.\",\n        \"Fields: Organization, Invite email. Button: Create invitation. The person joins that organization and receives the permission sets of its teams. The new row stays Pending until the link is used or expires. Creating an invitation sends the invitation email. The page names the reason when it cannot be sent, and the invitation stays pending.\",\n        \"A pending row has Copy link, Resend, and Delete. Copy link copies the full address, so it can be sent another way, such as a text. Resend sends the invitation email again. An expired row has Delete. Delete removes that invitation and the link stops working. The person sets a password of at least 8 characters and a name, then opens the dashboard.\",\n        \"The link works once and expires after seven days. A used or expired link does not create another account.\",\n        \"A signed-out visitor can request an account from the sign-in page when Request an account is on. That request is listed on User Accounts until it is closed. It does not create the person or the invitation. Close removes it from the list. Automatic approval is later. A condition can allow an email domain or require paid access, and the first condition that decides wins. Until a condition is added, every request waits for a staff member. Approval will create the same invitation. The account still starts when that link is used.\",\n        \"Authenticated can use the portal, files, search, and support. Further permission sets come from teams. An invitation does not pick a permission set.\"\n      ]\n    }\n  ]\n}\n",
+    "core/extensions/people/extension.json": "{\n  \"id\": \"people\",\n  \"name\": \"People\",\n  \"version\": \"0.2.7\",\n  \"summary\": \"People, invitations, and presets on a person.\",\n  \"required\": true,\n  \"dependsOn\": [],\n  \"routes\": [\n    \"/admin/people\"\n  ],\n  \"order\": 30,\n  \"configureHref\": \"/admin/people/list\"\n}\n",
+    "core/extensions/people/emails.json": "[\n  {\n    \"key\": \"invitation\",\n    \"title\": \"Invitation\",\n    \"type\": \"confirmation\",\n    \"subject\": \"You are invited\",\n    \"instances\": [\n      { \"id\": \"invite-heading\", \"module\": \"headers\", \"settings\": { \"text\": \"You are invited\", \"level\": \"h1\" } },\n      { \"id\": \"invite-copy\", \"module\": \"rich-text\", \"settings\": { \"html\": \"<p>You are invited to {siteName}.</p><p>This link works once and expires after seven days.</p>\" } },\n      { \"id\": \"invite-button\", \"module\": \"buttons\", \"settings\": { \"label\": \"Accept invitation\", \"href\": \"{link}\", \"align\": \"left\" } }\n    ]\n  }\n]\n",
+    "migrations/069_people_invite_link.sql": "ALTER TABLE invitations ADD COLUMN share_token varchar(64) NULL;\n"
+  }
+}

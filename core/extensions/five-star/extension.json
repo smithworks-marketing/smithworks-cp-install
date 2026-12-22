@@ -1,0 +1,10 @@
+{
+  "id": "five-star",
+  "name": "5 Star",
+  "version": "0.1.0",
+  "summary": "A page can collect a 1 to 5 star rating. Commenting is off, collect, or collect and display. Another module can print that same rating.",
+  "required": false,
+  "dependsOn": ["pages"],
+  "routes": [],
+  "order": 132
+}
