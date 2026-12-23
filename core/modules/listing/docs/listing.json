@@ -1,0 +1,28 @@
+{
+  "owner": "module:listing",
+  "id": "listing",
+  "title": "Listing",
+  "place": "content",
+  "order": 116,
+  "routing": [
+    [
+      "A listing of pages",
+      "Listing"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Listing module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Listing exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Listing has Content, Layout, and Style. Content starts with the headings repeater, then the text, then Posts, then the button repeater. Posts holds the source, how many posts to show, the pager, which pieces of a post to show, and the tags. Leave the tags clear to include every page from the source. A page is included when it has any chosen tag.",
+        "The Layout tab starts with Layout. The choices are Simple, Cards, and Section. Simple is a stacked list of titles. Each title is the link. Cards prints each post in a row. Section puts the picture on the left, the right, or alternating. Module outer, Module inner, and Module height follow the standard start. Cards adds the row counts, card spacing, and the slider after Module height. Section adds Image side. Cards and Section share one Picture group. It applies to every post picture. Default stays cropped. Crop, Cover, and Full replace that start. The picture frame rules are in Module standards.",
+        "Style holds Module outer, Module inner, Intro, and Footer. Cards also holds the shared card style. The headings, the text, and the buttons print above and below the posts. The stage prints that same module.",
+        "The Author module is its own section. Posts can include it with the other pieces of a post."
+      ]
+    }
+  ]
+}

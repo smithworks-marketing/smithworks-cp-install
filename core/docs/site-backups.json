@@ -1,0 +1,30 @@
+{
+  "owner": "core",
+  "id": "site-backups",
+  "title": "Site backups",
+  "place": "settings",
+  "order": 270,
+  "routing": [
+    [
+      "A backup of the database, the code, and the files",
+      "Site backups"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is about saving or restoring the whole site."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Backups. Back up now saves the database, the code, and the files. The new row shows a spinning icon while that backup runs, and Back up now stays gray until it finishes. A saved row has Database, Code, Files, and Whole backup. Each one downloads that part. Whole backup is one zip. A failed backup stays in the list, says Failed, shows the error, and has no download. A manual backup is kept for one month and does not change when the next daily backup runs. Daily backup is on until it is turned off. It runs while the site is running, once a day after the last daily or weekly backup. A daily backup is kept for one week. The backup that runs on Sunday is the weekly backup, and it is kept for one month.",
+        "The folder starts as an isolated folder on this server, outside the application and outside the uploaded files. Backup folder can be a full path somewhere else. It cannot be inside the application or inside the files folder.",
+        "Restore asks first. It puts the database back to that moment and puts the saved files back. A file added after the backup stays. The code is kept in the backup and is not put back from this screen. scripts/restore-code.mjs copies that code when the application cannot start. Build and restart the site after the copy.",
+        "The copies on Status are taken before an update. They are not these backups.",
+        "A visitor cannot download a backup. Settings, then Backups, is the download. That screen requires the install settings role. /api/starter-backup returns 404 after this site has a staff account. Before that account, the route returns a backup only when the request names the short-lived setup token. A new site copies the published seed. It does not download a live site backup.",
+        "Resend keys, AI keys, the Resend webhook secret, and the HubSpot client secret are stored in a protected form. The key for that form is a file beside the database login, not a row in the database. A backup of the database holds the protected form. The current secret values stay as they are until someone replaces them on the Resend, AI, or HubSpot screen."
+      ]
+    }
+  ]
+}

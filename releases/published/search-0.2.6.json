@@ -1,0 +1,42 @@
+{
+  "id": "search-0.2.6",
+  "version": "0.2.6",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": false,
+  "migrations": [],
+  "items": [
+    {
+      "id": "search",
+      "kind": "module",
+      "version": "0.2.6",
+      "after": "0.2.0",
+      "needs": [],
+      "summary": "The Search section is included in the manual.",
+      "importance": "recommended",
+      "files": [
+        "core/modules/search/docs/search.json",
+        "core/modules/search/module.html",
+        "core/modules/search/module.json"
+      ],
+      "documentation": [
+        "Search module"
+      ],
+      "risks": []
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/modules/search/docs/search.json": "f36979bc10fe72c4bfdc355187ca8b3ef19cc97cfe7c5b533bf542592a93435a",
+    "core/modules/search/module.html": "b6e2f8a21b791e4346ac8707d34af1de015580de49b60f05ed94c56896d16e70",
+    "core/modules/search/module.json": "00e3d56272217dc22689c6f5eb451263f566b7fb8b9cdc9a8f1740a4d1d47db1"
+  },
+  "texts": {
+    "core/modules/search/docs/search.json": "{\n  \"owner\": \"module:search\",\n  \"id\": \"search\",\n  \"title\": \"Search module\",\n  \"place\": \"content\",\n  \"order\": 132,\n  \"routing\": [\n    [\n      \"The Search module on a page\",\n      \"Search module\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"Use this section for the Search module. It is available while the Search extension is on. Turning Search off removes the module from pages and templates.\"\n    },\n    {\n      \"kind\": \"ul\",\n      \"items\": [\n        \"Place it on a template or a page. New pages copy the template at the time they are created. A template change does not add the module to pages that already exist.\",\n        \"Extra-small and small screens stack Browse & filter in this module's place. Medium, large, and extra-large use the stacked or overlay choice on the Search extension. Overlay covers the left of the page and does not change module width.\",\n        \"One Search module on a page is enough. The sections, their subtitles, and their order are set on the Search extension.\"\n      ]\n    }\n  ]\n}\n",
+    "core/modules/search/module.html": "<!-- Search is drawn by the application. This file keeps the module in the theme list. -->\n",
+    "core/modules/search/module.json": "{\n  \"id\": \"search\",\n  \"name\": \"Search\",\n  \"version\": \"0.2.6\",\n  \"defaultLayout\": \"default\",\n  \"layouts\": [\n    {\n      \"id\": \"default\",\n      \"name\": \"Default\"\n    }\n  ]\n}\n"
+  }
+}

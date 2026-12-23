@@ -1,0 +1,50 @@
+{
+  "id": "core-0.2.4",
+  "version": "0.2.4",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.2.4",
+      "after": "0.2.1",
+      "needs": [],
+      "summary": "The status list and the update note change when this update is applied. An item with an update is listed first, a column heading sorts that column, and Review sits on the same line as the message.",
+      "importance": "recommended",
+      "files": [
+        "app/admin/status/page.tsx",
+        "app/globals.css",
+        "components/StatusBoard.tsx",
+        "components/UpdateNotice.tsx",
+        "core/docs/status.json",
+        "lib/status-sort.ts",
+        "lib/status-store.ts",
+        "lib/status.ts"
+      ],
+      "documentation": [
+        "core/docs/status.json"
+      ],
+      "risks": [
+        "Open Status before the update. The list stays in the old order and the note stays stacked. After Update, an item with an update is at the top and Review is a button on that line."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "app/admin/status/page.tsx": "6ccfcf0a416102397952ab541077eb5231e74364eba5371fef84434d475ad007",
+    "app/globals.css": "e69eed8cb13a39dc12cf40b8c780e1c903f6ac9be14420c50ee871fc30e08bc6",
+    "components/StatusBoard.tsx": "36e2e7f9a79290d369828001c2666362eff98a7214ade3ad318613e64b9087ba",
+    "components/UpdateNotice.tsx": "a9f6db2c62f62e2efc5be383f60b33057baf4bc53ae8d8237e2d89500ddd731e",
+    "core/docs/status.json": "06add7087aa0688c043f8b18233842411c87afad12ae3169bba3a7de29715441",
+    "lib/status-sort.ts": "9abe55772939c0db1c953931317cfebcbeb77cd50eb78c70e809d57901bf9db8",
+    "lib/status-store.ts": "cca90c4cf6842b16569d34223e6f3c0e294ffa397e62ce7b4b9c3688e2c2d518",
+    "lib/status.ts": "2da1eb8d01eeac08b1504f5cec2bdd8e6d3efdc729c72640fd202485af2a6f7f"
+  },
+  "texts": {}
+}

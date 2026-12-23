@@ -1,0 +1,28 @@
+{
+  "owner": "core",
+  "id": "permissions",
+  "title": "Permissions and Roles",
+  "place": "people",
+  "order": 60,
+  "routing": [
+    [
+      "Roles, or who can see contacts",
+      "Permissions and Roles"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is what a role can do, or who can see contacts."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: People, then Permissions. The page title is Permissions and Roles. User Manager, Admin, and Staff can open it. Content Manager and Dashboard Manager cannot.",
+        "The roles, from the most access to the least, are Staff, Admin, User Manager, Dashboard Manager, Content Manager, Authenticated User, Anonymous User, and Unverified. A role includes every role below it. A person's role is set on their account. A team's role is set on the team.",
+        "Staff has every permission, including approving scripts, managing privacy, and purging records. Admin adds organizations, theme and appearance, site information, extensions, status, cache, API keys, and app analytics. User Manager adds user accounts and placing people in a lower role. Dashboard Manager adds dashboards and panels, including arranging a dashboard. Content Manager adds pages, templates, modules, menus, files, forms, announcements, and contacts, including publish. Authenticated User opens the signed-in home, search, support, and files they can use. Anonymous User opens public pages. Unverified is signed in without a verified email and opens the same public pages as Anonymous User. Staff and Admin can see every contact. Every other user follows Contact access.",
+        "Contact access is the default for every user. View is All contacts, Their team's contacts, or Their contacts. All contacts includes contacts with no owner. Their team's contacts are the ones they own and the ones owned by someone on their team. Their contacts are the ones they own. Create is on or off. Edit and Delete each use those three choices, or None. Delete is separate from edit. Export, Build lists, and Email stay inside the contacts they can see. Save stays gray until a choice changes. A user stays inside the organizations they belong to. Staff and Admin are not limited by this default."
+      ]
+    }
+  ]
+}

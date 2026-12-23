@@ -1,0 +1,15 @@
+{
+  "id": "forms",
+  "name": "Forms",
+  "summary": "The support form and saved requests.",
+  "required": false,
+  "dependsOn": [
+    "pages"
+  ],
+  "routes": [
+    "/admin/forms",
+    "/support"
+  ],
+  "order": 110,
+  "configureHref": "/admin/forms"
+}

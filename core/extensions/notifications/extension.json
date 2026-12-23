@@ -1,0 +1,14 @@
+{
+  "id": "notifications",
+  "name": "Notifications",
+  "summary": "Sends the emails under Content. Turns on and off with Resend.",
+  "required": false,
+  "dependsOn": [],
+  "routes": [
+    "/admin/notifications",
+    "/admin/emails",
+    "/admin/modules/email",
+    "/admin/templates/email"
+  ],
+  "order": 120
+}

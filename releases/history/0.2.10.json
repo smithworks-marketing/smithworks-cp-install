@@ -1,0 +1,94 @@
+{
+  "version": "0.2.10",
+  "after": "0.2.9",
+  "published": true,
+  "tag": "v0.2.10",
+  "previousTag": "v0.2.9",
+  "releases": [
+    {
+      "id": "ai-meta-descriptions-0.2.10",
+      "record": "releases/published/ai-meta-descriptions-0.2.10.json",
+      "missing": false,
+      "named": [
+        "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-name.json",
+        "core/extensions/ai-meta-descriptions/extension.json"
+      ]
+    },
+    {
+      "id": "core-0.2.10",
+      "record": "releases/published/core-0.2.10.json",
+      "missing": false,
+      "named": [
+        "app/admin/ai/meta-descriptions/test-connection.tsx",
+        "app/globals.css",
+        "components/CardsModuleEditor.tsx",
+        "components/ListingModuleEditor.tsx",
+        "components/MetaTrainingForm.tsx",
+        "core/docs/module-standards.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-name.json",
+        "core/extensions/ai/docs/ai.json",
+        "core/modules/cards/docs/cards.json",
+        "core/modules/cards/module.css",
+        "lib/cards-module.ts",
+        "lib/cards-render.ts"
+      ]
+    }
+  ],
+  "added": [
+    "scripts/core-updater/switch.mjs",
+    "tests/stage-release-files.test.ts"
+  ],
+  "changed": [
+    "VERSIONING.md",
+    "app/admin/ai/meta-descriptions/actions.ts",
+    "app/admin/ai/meta-descriptions/test-connection.tsx",
+    "app/admin/core-update/actions.ts",
+    "app/admin/core-update/page.tsx",
+    "app/admin/development/extensions/[id]/page.tsx",
+    "app/admin/status/page.tsx",
+    "app/api/core-update/route.ts",
+    "app/api/releases/route.ts",
+    "app/globals.css",
+    "components/CardsModuleEditor.tsx",
+    "components/ExtensionAiSetup.tsx",
+    "components/ListingModuleEditor.tsx",
+    "components/MetaTrainingForm.tsx",
+    "components/StatusBoard.tsx",
+    "core/docs/module-standards.json",
+    "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+    "core/extensions/ai-meta-descriptions/docs/ai-name.json",
+    "core/extensions/ai/docs/ai.json",
+    "core/modules/cards/docs/cards.json",
+    "core/modules/cards/module.css",
+    "lib/cards-module.ts",
+    "lib/cards-render.ts",
+    "lib/development-bench.ts",
+    "lib/status-files.ts",
+    "scripts/core-updater/build.mjs",
+    "scripts/stage-release-files.mjs",
+    "tests/development-bench.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [
+    "VERSIONING.md",
+    "app/admin/ai/meta-descriptions/actions.ts",
+    "app/admin/core-update/actions.ts",
+    "app/admin/core-update/page.tsx",
+    "app/admin/development/extensions/[id]/page.tsx",
+    "app/admin/status/page.tsx",
+    "app/api/core-update/route.ts",
+    "app/api/releases/route.ts",
+    "components/ExtensionAiSetup.tsx",
+    "components/StatusBoard.tsx",
+    "lib/development-bench.ts",
+    "lib/status-files.ts",
+    "scripts/core-updater/build.mjs",
+    "scripts/core-updater/switch.mjs",
+    "scripts/stage-release-files.mjs"
+  ],
+  "namedUnchanged": [
+    "core/extensions/ai-meta-descriptions/extension.json"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "owner": "extension:cache",
+  "id": "cache",
+  "title": "Cache",
+  "place": "settings",
+  "order": 276,
+  "routing": [
+    [
+      "The public cache",
+      "Cache"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the shared cache of public pages. Signed-in pages are not stored."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Cache. The page says whether the public cache is on or off. Turn cache off or Turn cache on changes that. Clear cache removes the stored pages. The next visit builds the page again. Cache is required and stays enabled."
+      ]
+    }
+  ]
+}

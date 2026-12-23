@@ -1,0 +1,31 @@
+{
+  "owner": "core",
+  "id": "emails",
+  "title": "Emails",
+  "place": "content",
+  "order": 130,
+  "routing": [
+    [
+      "An email, a confirmation, or a notification",
+      "Emails"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is about an email that automation can send."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Content, then Emails. That menu lists New Email, the five most recently edited emails, then View all. A narrow screen leaves that list closed and Emails opens the email list. The list is the emails automation can send. Confirmation goes to the person who filled a form, or who asked to reset a password. Notification goes to the address on the form. New email asks for a name, a type, and an email template, then copies that template. The email keeps its own modules. Changing the template leaves it as it is until Reset defaults on that email.",
+        "An email template includes the Email header and Email footer modules. The email studio works the same way as the page studio. The side lists the modules. A grip drags a module. Click a module to edit it, and Modules returns to the list. The top of an email shows To, From, Subject, and Preview text. Click that block to edit the internal name, the subject, and the preview text. Content and Meta are the tabs beside the modules. To and From show who receives the email. The form chooses the address. Resend chooses the from address. Type and Reset defaults are in that block. Meta holds the subscription and the width of the whole email. The subscription is required. It is not the type. A subscription is the kind of email a person can turn off. Maximum width and Minimum width are in pixels. Maximum starts at 600. Minimum starts at 0. A narrow screen uses the full width. A module still has its own width. The stage is the email. XL, LG, MD, and SM change the preview width. SM shows the phone width. Changing a module default leaves the template until Reset defaults. A shared header and footer are still added when an email is sent, if that email does not already include the module. The stage uses the saved site information in place of those variables, and sample values in place of the name, the email, the link, the answers, and the built-in contact properties.",
+        "Where: Content, then Modules. The menu opens Page modules and Email modules. Those are separate tabs. Email modules are Email header, Headers, Rich text, Media, Buttons, and Email footer. Each one is the site default. A new module on an email template starts from that default. Changing the default leaves templates and emails as they are. Reset defaults on an email template copies the current email module defaults onto that template. Each email module is a table. The Email header, Rich text, and Email footer use the rich text editor, so each can hold a logo, a picture, and text. Width holds the maximum width and the minimum width, in pixels. A narrow screen uses the full width. The rich text editor has Variable. On an email it also has Personalize. Variable lists Site name, Site logo, Address 1, Address 2, City, State, Postal code, Country, Phone, and Email. Personalize lists the active contact properties. That starts with Email, First name, Last name, Phone, Company, and Message, and includes a custom property that is not archived. A page, an email, and a dashboard replace the site variables when they are shown. An email replaces a contact property with that contact's saved value when it is sent. A confirmation uses the person who filled the form. A notification uses that same person. A password reset uses the contact saved for that email address. The email header starts with the site logo. The email footer starts with the site name, the address, the phone, the email, and an unsubscribe link. The Sample email template uses every email module. An email does not send until Site information has address 1, the city, the state, the postal code, the country, the phone, and the email. Address 2 can stay blank.",
+        "Where: Content, then Templates. The menu opens Page templates and Email templates. Those are separate tabs. The email template list uses the same search, the same sortable columns, and the same pencil, archive, and delete icons as the page template list. An email template cannot be used for a page, and a page template cannot be used for an email. Archive and Delete ask first. Emails keep the copy they already have.",
+        "Password reset is the only system email. It is the Confirmation named Password reset, and it stays in the list. The subject starts as Reset your Smithworks password. Account sends it when Resend is ready. Until then, Account sends those words as plain text. An invitation stays a copied link. Request an account and Forgot username or password leave a request on User Accounts. Changing the email on Account saves the new address. The public support form saves the request. A confirmation or a notification for a form is an email you create in this list and choose on that form. Email verification is not on this install, so there is no account confirmation email.",
+        "An extension adds a system email with a file named emails.json beside its extension.json. The file is a list. Each entry has a key, a title, a type of confirmation or notification, a subject, and the modules. The next time the site starts, a new key is added to this list. An email already in the list is left as it was saved. A system email cannot be deleted. The extension sends that email by its key. A later email type can be added by the product. Marketing email and workflows are not on this install.",
+        "Subscriptions is where a person turns a kind of email off, and where those kinds are added. Resend has to be ready before a kind can be added or changed. Each email chooses its kind on Meta. Password reset is listed there and cannot be turned off. The account checkbox and the email report are in Subscriptions and Email report."
+      ]
+    }
+  ]
+}

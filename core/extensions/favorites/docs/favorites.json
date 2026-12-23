@@ -1,0 +1,16 @@
+{
+  "owner": "extension:favorites",
+  "id": "favorites",
+  "title": "Favorites",
+  "place": "pages",
+  "order": 131,
+  "routing": [["Save a page, or remove that save", "Favorites"]],
+  "parts": [
+    { "kind": "p", "text": "Use this section when a signed-in person saves a page." },
+    { "kind": "ul", "items": [
+      "Where: a published page, while signed in. Button: Save. The same button becomes Remove favorite.",
+      "Search lists that person's saves under Favorites. Only favorites shows just those pages. When Favorites is on, that section can be included in the Search panel. Turning Favorites off hides it. Turning it back on returns it in its saved place.",
+      "Archiving a page removes it from other people's favorites. The author's own save can remain."
+    ] }
+  ]
+}

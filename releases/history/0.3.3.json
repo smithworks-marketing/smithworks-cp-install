@@ -1,0 +1,69 @@
+{
+  "version": "0.3.3",
+  "after": "0.3.2",
+  "published": true,
+  "tag": "v0.3.3",
+  "previousTag": "v0.3.2",
+  "releases": [
+    {
+      "id": "core-0.3.3",
+      "record": "releases/published/core-0.3.3.json",
+      "missing": false,
+      "named": [
+        "VERSIONING.md",
+        "app/admin/actions.ts",
+        "app/admin/content-types/actions.ts",
+        "app/admin/development/actions.ts",
+        "app/admin/development/page.tsx",
+        "app/admin/pages/[id]/page.tsx",
+        "app/admin/pages/types/page.tsx",
+        "app/globals.css",
+        "components/ContentTypesTable.tsx",
+        "components/MetaDescriptionField.tsx",
+        "components/PageEditor.tsx",
+        "components/PageTags.tsx",
+        "components/RequiredMark.tsx",
+        "components/SummaryTab.tsx",
+        "core/docs/module-standards.json",
+        "core/docs/pages.json",
+        "core/docs/status.json",
+        "lib/data/content-kinds.ts",
+        "lib/data/ops/pages.ts",
+        "lib/public-install-tag.ts",
+        "lib/publish-required.ts",
+        "migrations/072_require_tags.sql"
+      ]
+    }
+  ],
+  "added": [
+    "components/RequiredMark.tsx",
+    "lib/publish-required.ts",
+    "migrations/072_require_tags.sql",
+    "tests/publish-required.test.ts"
+  ],
+  "changed": [
+    "VERSIONING.md",
+    "app/admin/actions.ts",
+    "app/admin/content-types/actions.ts",
+    "app/admin/development/actions.ts",
+    "app/admin/development/page.tsx",
+    "app/admin/pages/[id]/page.tsx",
+    "app/admin/pages/types/page.tsx",
+    "app/globals.css",
+    "components/ContentTypesTable.tsx",
+    "components/MetaDescriptionField.tsx",
+    "components/PageEditor.tsx",
+    "components/PageTags.tsx",
+    "components/SummaryTab.tsx",
+    "core/docs/module-standards.json",
+    "core/docs/pages.json",
+    "core/docs/status.json",
+    "lib/data/content-kinds.ts",
+    "lib/data/ops/pages.ts",
+    "lib/public-install-tag.ts",
+    "tests/public-install-tag.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [],
+  "namedUnchanged": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "admin",
+  "name": "Admin",
+  "summary": "The admin bar, documentation, help, and the Extensions screen.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/docs",
+    "/admin/help",
+    "/admin/extensions",
+    "/admin/status"
+  ],
+  "order": 50,
+  "configureHref": "/admin/docs"
+}
