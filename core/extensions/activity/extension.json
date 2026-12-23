@@ -1,0 +1,11 @@
+{
+  "id": "activity",
+  "name": "Activity",
+  "version": "0.2.0",
+  "summary": "Opened, searched, printed, and signed in. Favorited appears when Favorites is on. Site visits and App Analytics stay separate.",
+  "required": false,
+  "dependsOn": ["pages"],
+  "routes": ["/admin/analytics/activity"],
+  "order": 161,
+  "configureHref": "/admin/analytics/activity"
+}

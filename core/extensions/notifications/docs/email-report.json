@@ -1,0 +1,26 @@
+{
+  "owner": "extension:notifications",
+  "id": "email-report",
+  "title": "Email report",
+  "place": "settings",
+  "order": 252,
+  "routing": [
+    [
+      "Opens, clicks, bounces, or unsubscribes for an email",
+      "Email report"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the counts on a sent email. Each row is one email. The counts add everyone that email was sent to."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Analytics, then Email. Search filters the email name. Columns can be shown, hidden, sorted, and reordered. That layout is saved for the person who set it. The columns are Email name, Sent, Opens, Delivered, Open rate, Clicks, Spam reports, Click rate, Bounces, Bounce rate, Hard bounce rate, Hard bounces, Soft bounce rate, Soft bounces, Reply rate, Replies, and Unsubscribes.",
+        "Opens and clicks count a person once. Open rate and click rate use delivered messages when Resend has reported delivery, and sent messages until then. Bounce rate uses sent messages. Replies stay at zero because this site does not receive mail. Reply rate is a dash. Resend reports delivery, bounces, and spam. A row appears after the email has been sent."
+      ]
+    }
+  ]
+}

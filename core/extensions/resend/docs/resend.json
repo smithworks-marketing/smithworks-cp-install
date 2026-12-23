@@ -1,0 +1,33 @@
+{
+  "owner": "extension:resend",
+  "id": "resend",
+  "title": "Resend",
+  "place": "extensions",
+  "order": 290,
+  "routing": [
+    [
+      "Sending email, or Resend",
+      "Resend"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when email should be sent, or the user asks where to set up Resend."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Extensions, then Resend. The question mark beside a field explains that field. Hover or focus it. The question mark beside the title can be hidden. The field question marks stay.",
+        "Who can open Resend is the Access tab on that page. Configure extension permissions and Configure extension both start as Admin. Staff can always open it. There is no Use extension, because sending is this page. A role is selected for each. The selected role is what is shown. Save access stays gray until a role changes.",
+        "Four tabs: Resend Connect, API Connect, Access, and Organizations. A new setup opens on Resend Connect. After one method is connected, that tab opens. The other connection tab stays visible. Its fields and buttons stay off, and a note at the top says which method is connected. Organizations lists each organization as Not started, DNS waiting, Paused, or Connected, and whether that domain is still on the Resend account. Pause keeps the domain on Resend and stops this site from using it. Resume lets this site use it again. The trash icon removes the domain from Resend and clears it here. The pause and trash icons leave when the domain is gone. The money icon turns Paid off, pauses the domain, and leaves the domain in place. That icon leaves when Paid is off. Paid is turned on from the organization. Each icon opens a confirmation. Cancel leaves the organization as it is.",
+        "Resend Connect starts with Connect with Resend. It opens a sign-in and asks for full access. Full access loads DNS records and sends mail. A sending-only approval can send mail, and it cannot load or check DNS. After the sign-in, the button says Reconnect with Resend. Disconnect opens a confirmation. Cancel leaves the sign-in in place. Disconnect removes the sign-in. Disconnect is the white button with red text.",
+        "API Connect starts with a pasted key. A sending key can send mail. Get DNS records and Check DNS need a full access key. Remove key opens a confirmation. Cancel leaves the key in place. Remove key clears the pasted key. A saved key is not shown again. The screen says the last four characters. The address, DNS, and test steps are on this tab too.",
+        "The address fields are the sending domain, the from name, and the from address. Get DNS records, Check DNS, and Send test save them. Save address keeps them without calling Resend. Save address stays gray until a field changes.",
+        "Get DNS records is next. It loads the records. Add those records where that domain's DNS is managed. Check DNS stays off until the records have been loaded. Check DNS then asks whether they are in place, stays on that step, and says what the check found.",
+        "Send test stays off until the sign-in or the key, the saved address, and a verified domain are done. It sends one message to the email on the signed-in account. It also waits until Site information has the address, the phone, and the email. A form email sends when Resend is ready and that site information is saved. Until then, Settings, then Extensions, then Notifications, says what is still missing.",
+        "From name starts as the site name. From address starts as notifications at the sending domain. The address has to be a mailbox on that domain."
+      ]
+    }
+  ]
+}

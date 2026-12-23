@@ -1,0 +1,27 @@
+{
+  "owner": "core",
+  "id": "admin-bar",
+  "title": "Admin bar",
+  "place": "settings",
+  "order": 210,
+  "routing": [
+    [
+      "The top bar, Documentation, or Hide tool tips",
+      "Admin bar"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "ul",
+      "items": [
+        "The bar is the dark strip at the top of every page for a signed-in person. It is separate from the theme header. A person who is not signed in does not see it.",
+        "The house icon and the header logo open the signed-in home from Front door. When that role is on Site home, they open the public page at /. Admin opens the admin home: one card per group, with that group's screens listed inside the card. Other admin screens do not show a sidebar.",
+        "Admin is the menu for the admin screens that this person's role can open. Content, Contacts, People, Appearance, Analytics, and Settings are inside it when that role can open a screen in the group. A role with no admin screens does not see Admin. Where a screen goes is the rule for a new one. Each group opens its section, and the list beside it opens a screen. The ? at the right opens Help when this person can read documentation, can change tool tips, and can open Get help. Missing any one of those hides the ? menu. Documentation, Hide tool tips, and Get help are in that menu.",
+        "On a screen 800 pixels wide or narrower, the house icon stays at the left. The menu icon beside it opens Admin when this person has admin screens, then the sections, then each section's screens. When a page is open and this person can edit pages, the page menu sits to the right of that icon and holds View, Edit, Clone, Versions, Archive, and Delete. Help stays at the right when the ? menu is shown, and the user icon stays at the right. Opening one of those menus closes whichever other menu is open.",
+        "Hide tool tips removes every question mark for that person, on every page. Show tool tips brings them back. A new install shows the question marks. The choice is saved for that person. A signed-in person can change tool tips. The ? menu is where that choice sits, and it is shown only when documentation and Get help are also open for that person. Documentation stays with Content Manager and the roles above it, and with Company Administrator, Content Editor, Content Publisher, and Install Administrator. Get help stays with Admin and Staff, plus any role checked on the Get help access page.",
+        "The user icon is at the right edge. Clicking it opens that person's account page. The tabs are User Settings, API Keys, and Preferences. API Keys shows when that person can have a key or already has one. Preferences is last, after API Keys, or after User Settings when API Keys is hidden. Preferences holds Subscriptions. A subscription starts on. Mail the site has to send stays on, and that box cannot be cleared. Content, then Subscriptions, is where those kinds are added. Every signed-in person sees Preferences. That page uses the admin bar and the admin form styling. On User Settings, the picture, names, and bio are on the left. Email and password are on the right, and those columns stack at the medium width and below. A new email is saved only when both email fields match. The public name can stand in for the name on an author block. Meeting link shows on User Settings while Sales is on. The bio allows bold, italic, underline, and links. Email me a reset link sends a one-hour link to the current email. A role that can have an API key creates it on the API Keys tab. Hovering the icon shows Account and Sign out.",
+        "An organization is chosen on the record that uses it, such as a dashboard or a data table. It is not chosen from this bar."
+      ]
+    }
+  ]
+}

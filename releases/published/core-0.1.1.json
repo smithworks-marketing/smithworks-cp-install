@@ -1,0 +1,32 @@
+{
+  "id": "core-0.1.1",
+  "version": "0.1.1",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "critical",
+  "build": true,
+  "migrations": [],
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.1.1",
+      "after": "0.1.0",
+      "needs": [],
+      "summary": "Next.js is 16.5.2. This closes the server vulnerabilities found in 16.5.1. A client site receives it by deploying this build. Pages, saved content, and who can edit stay as they are.",
+      "importance": "critical",
+      "files": [
+        "package.json"
+      ],
+      "documentation": [
+        "Status"
+      ],
+      "risks": []
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {},
+  "texts": {}
+}

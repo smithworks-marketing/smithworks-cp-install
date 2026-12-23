@@ -1,0 +1,42 @@
+{
+  "owner": "core",
+  "id": "person-data",
+  "title": "Person data",
+  "place": "people",
+  "order": 35,
+  "routing": [
+    [
+      "Where a signed-in person's notes or other records are stored",
+      "Person data"
+    ],
+    [
+      "A custom module or a custom extension that saves data for one person",
+      "Person data"
+    ],
+    [
+      "The settings table and a person's records",
+      "Person data"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when a module or an extension keeps data for a signed-in person. The same rule applies on every site."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The extension that owns the feature owns the data. A note, a saved mark, or another record for one person lives in a table that belongs to that extension. Core does not keep one shared table for every site's custom records.",
+        "The table holds the person, the page or item the data belongs to, and the saved value. One person has one row for that page or item. Favorites and a page rating already use this shape.",
+        "The server uses the signed-in person. The browser does not send the person id. Only that person can read or change the row, until a later sharing rule is written in this section. Sharing later stays on that same table.",
+        "The route refuses when the owning extension is off. The route refuses when the page is unpublished. The route refuses when the person cannot view the page. Saved HTML is cleaned on the server before it is stored.",
+        "The settings table holds site settings and a short choice saved for one person. A settings key holds 64 characters. A person's notes, or any other record tied to a person and a page, stay in the extension's table.",
+        "A custom extension keeps the table definition in that extension's include folder, under migrations. The file name includes the extension id. The site build copies the include folder into the application. The site applies a new migration when it starts. A core update leaves the custom folder in place. The next build copies the table definition in again.",
+        "The table removes a person's rows when that person is deleted, and removes a page's rows when that page is deleted. A foreign key that deletes those rows with the person and with the page is the way to do that.",
+        "A module is module.json, module.html, module.css, and module.js. It has no table and no server route. module.js asks the owning extension to load and save. The route sits in that extension's include folder. A custom module follows the same rule.",
+        "A bundled extension follows the same table rule. Its migration name includes the extension id. Another module uses that extension's route. It does not keep a second copy of the same records.",
+        "Read this section before a module or an extension saves data for a signed-in person. Do not invent a second store."
+      ]
+    }
+  ]
+}

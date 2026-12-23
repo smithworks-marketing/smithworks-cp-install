@@ -1,0 +1,70 @@
+{
+  "version": "0.2.6",
+  "after": "0.2.5",
+  "published": true,
+  "tag": "v0.2.6",
+  "previousTag": "v0.2.5",
+  "releases": [
+    {
+      "id": "search-0.2.6",
+      "record": "releases/published/search-0.2.6.json",
+      "missing": false,
+      "named": [
+        "core/modules/search/docs/search.json",
+        "core/modules/search/module.html",
+        "core/modules/search/module.json"
+      ]
+    }
+  ],
+  "added": [
+    "app/admin/development/actions.ts",
+    "app/admin/development/extensions/[id]/page.tsx",
+    "app/admin/development/extensions/search/results/page.tsx",
+    "app/admin/development/page.tsx",
+    "components/DevelopmentUpdateNotice.tsx",
+    "components/SummaryButton.tsx",
+    "lib/development-core.ts",
+    "lib/development-extension.ts",
+    "lib/development-settings.ts",
+    "packages/development/docs/development.json",
+    "packages/development/extension.json",
+    "tests/development-settings.test.ts"
+  ],
+  "changed": [
+    "app/admin/layout.tsx",
+    "app/admin/status/page.tsx",
+    "components/StatusBoard.tsx",
+    "components/UpdateNotice.tsx",
+    "core/docs/status.json",
+    "core/modules/search/docs/search.json",
+    "core/modules/search/module.json",
+    "lib/status-sort.ts",
+    "packages/development/docs/publishing.json",
+    "tests/development-bench.test.ts",
+    "tests/status.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [
+    "app/admin/development/actions.ts",
+    "app/admin/development/extensions/[id]/page.tsx",
+    "app/admin/development/extensions/search/results/page.tsx",
+    "app/admin/development/page.tsx",
+    "app/admin/layout.tsx",
+    "app/admin/status/page.tsx",
+    "components/DevelopmentUpdateNotice.tsx",
+    "components/StatusBoard.tsx",
+    "components/SummaryButton.tsx",
+    "components/UpdateNotice.tsx",
+    "core/docs/status.json",
+    "lib/development-core.ts",
+    "lib/development-extension.ts",
+    "lib/development-settings.ts",
+    "lib/status-sort.ts",
+    "packages/development/docs/development.json",
+    "packages/development/docs/publishing.json",
+    "packages/development/extension.json"
+  ],
+  "namedUnchanged": [
+    "core/modules/search/module.html"
+  ]
+}

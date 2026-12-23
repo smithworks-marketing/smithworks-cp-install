@@ -1,0 +1,12 @@
+{
+  "id": "companies",
+  "name": "Organizations",
+  "summary": "Organizations and the organization in use.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/organizations"
+  ],
+  "order": 20,
+  "configureHref": "/admin/organizations"
+}

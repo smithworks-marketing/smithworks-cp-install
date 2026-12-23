@@ -1,0 +1,15 @@
+{
+  "id": "management-api",
+  "name": "Management API",
+  "summary": "API keys and draft writes.",
+  "required": false,
+  "dependsOn": [
+    "pages"
+  ],
+  "routes": [
+    "/admin/keys",
+    "/api/manage"
+  ],
+  "order": 170,
+  "configureHref": "/admin/keys"
+}

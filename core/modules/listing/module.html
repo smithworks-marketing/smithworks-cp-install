@@ -1,0 +1,22 @@
+<section class="sw-module sw-listing">
+  <div class="container">
+    {{#cards}}
+    <div class="row g-4">
+      {{#items}}
+      <div class="col-md-4">
+        <article class="sw-card">
+          <h3>{{#href}}<a href="{{href}}">{{title}}</a>{{/href}}{{^href}}{{title}}{{/href}}</h3>
+        </article>
+      </div>
+      {{/items}}
+    </div>
+    {{/cards}}
+    {{^cards}}
+    <ul>
+      {{#items}}
+      <li>{{#href}}<a href="{{href}}">{{title}}</a>{{/href}}{{^href}}{{title}}{{/href}}</li>
+      {{/items}}
+    </ul>
+    {{/cards}}
+  </div>
+</section>

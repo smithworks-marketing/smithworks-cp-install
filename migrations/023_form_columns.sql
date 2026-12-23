@@ -1,0 +1,1 @@
+ALTER TABLE forms ADD COLUMN stack_md tinyint NOT NULL DEFAULT 1;
