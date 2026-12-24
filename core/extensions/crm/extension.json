@@ -1,0 +1,10 @@
+{
+  "id": "crm",
+  "name": "CRM",
+  "summary": "Contacts gathered from forms, the lists they belong to, and their activity.",
+  "required": false,
+  "dependsOn": ["forms"],
+  "routes": ["/admin/crm"],
+  "order": 115,
+  "configureHref": "/admin/crm"
+}

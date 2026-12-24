@@ -1,0 +1,13 @@
+[
+  {
+    "key": "invitation",
+    "title": "Invitation",
+    "type": "confirmation",
+    "subject": "You are invited",
+    "instances": [
+      { "id": "invite-heading", "module": "headers", "settings": { "text": "You are invited", "level": "h1" } },
+      { "id": "invite-copy", "module": "rich-text", "settings": { "html": "<p>You are invited to {siteName}.</p><p>This link works once and expires after seven days.</p>" } },
+      { "id": "invite-button", "module": "buttons", "settings": { "label": "Accept invitation", "href": "{link}", "align": "left" } }
+    ]
+  }
+]

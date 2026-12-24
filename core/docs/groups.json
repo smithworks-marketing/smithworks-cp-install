@@ -1,0 +1,30 @@
+{
+  "owner": "core",
+  "id": "groups",
+  "title": "Teams",
+  "place": "people",
+  "order": 50,
+  "routing": [
+    [
+      "Teams, or who can open a page",
+      "Teams"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for access questions. A role includes every role below it. A role is not a team. A person has a role, and a team can have a role. People in that team receive it. A verified signed-in person is also an Authenticated User."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: People, then Teams. The table columns are Name and Role. Button: Create team. The pencil opens that team. Name and Role are on that screen. None leaves the team without a role. The roles, from the most access to the least, are Staff, Admin, User Manager, Dashboard Manager, Content Manager, Authenticated User, and Anonymous User.",
+        "Staff has every permission, including approving scripts, managing privacy, and purging records. Admin adds organizations, theme and appearance, site information, extensions, status, cache, API keys, and app analytics. User Manager adds user accounts and placing people in a lower role. Dashboard Manager adds dashboards and panels, including arranging a dashboard. Content Manager adds pages, templates, modules, menus, files, forms, announcements, and contacts, including publish. Authenticated User opens the signed-in home, search, support, and files they can use. Anonymous User opens public pages.",
+        "Staff, Admin, User Manager, Dashboard Manager, Content Manager, Authenticated User, Anonymous User, and Unverified cannot be removed. Their public names can change. Authenticated User and Anonymous User add people on their own. Unverified is signed in without a verified email and opens the same public pages as Anonymous User. Current accounts are verified, so they are Authenticated Users. Unverified stays empty until email verification exists.",
+        "Where: People, then User Accounts, then the pencil. Role sets that person's role. Teams checks the teams for page and menu access. Meeting link shows there while Sales is on. A person can assign a lower role, and cannot assign their own role or a higher one. Only Staff can assign Staff.",
+        "Choosing a logged-in page is one of those later permissions. An admin sets the signed-in home from Dashboards. When that permission exists, a person can choose a dashboard the admin has made available, or a page that person can open. The sets for that choice are not on this screen yet.",
+        "Deactivate blocks sign-in and keeps the row. The last organization administrator of an active organization cannot be deactivated. Restore returns the person to active. Delete is on a deactivated account. It removes that account. An active account has to be deactivated first. Pages that person wrote stay, and the author on those pages is cleared."
+      ]
+    }
+  ]
+}

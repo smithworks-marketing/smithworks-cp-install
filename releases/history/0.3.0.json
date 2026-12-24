@@ -1,0 +1,57 @@
+{
+  "version": "0.3.0",
+  "after": "0.2.12",
+  "published": true,
+  "tag": "v0.3.0",
+  "previousTag": "v0.2.12",
+  "releases": [
+    {
+      "id": "core-0.3.0",
+      "record": "releases/published/core-0.3.0.json",
+      "missing": false,
+      "named": [
+        "app/admin/core-update/actions.ts",
+        "app/admin/core-update/page.tsx",
+        "app/api/core-package/route.ts",
+        "app/api/core-update/route.ts",
+        "components/CoreStatus.tsx",
+        "core/docs/status.json",
+        "lib/core-backup.ts",
+        "lib/core-host.ts",
+        "lib/core-package.ts",
+        "lib/development-bench.ts"
+      ]
+    }
+  ],
+  "added": [
+    "app/api/core-package/route.ts",
+    "lib/core-host.ts",
+    "lib/core-package.ts",
+    "scripts/core-package-apply.mjs",
+    "scripts/core-restore.mjs",
+    "scripts/core-self-update.mjs",
+    "tests/core-host.test.ts",
+    "tests/core-package.test.ts"
+  ],
+  "changed": [
+    "app/admin/core-update/actions.ts",
+    "app/admin/core-update/page.tsx",
+    "app/api/core-update/route.ts",
+    "components/CoreStatus.tsx",
+    "core/docs/status.json",
+    "install/manifest.json",
+    "lib/core-backup.ts",
+    "lib/development-bench.ts",
+    "package.json",
+    "tests/core-update.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [
+    "install/manifest.json",
+    "package.json",
+    "scripts/core-package-apply.mjs",
+    "scripts/core-restore.mjs",
+    "scripts/core-self-update.mjs"
+  ],
+  "namedUnchanged": []
+}

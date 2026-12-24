@@ -1,0 +1,24 @@
+{
+  "owner": "extension:search",
+  "id": "search",
+  "title": "Search",
+  "place": "pages",
+  "order": 130,
+  "routing": [["Search pages, categories, and authors", "Search"]],
+  "parts": [
+    { "kind": "p", "text": "Use this section to find published pages." },
+    { "kind": "ul", "items": [
+      "Where: Search. Every word has to match somewhere on the page. The words do not have to sit in the same field.",
+      "Categories stack with the words. A page remains when it has every selected category. Authors opens that person's pages. Favorites lists the signed-in person's saves.",
+      "Sort lists the included order choices. Title A to Z is the start. Title Z to A, Best match, Newest, Oldest, Recently updated, Author A to Z, and Highest rated can each be included or excluded on the Search extension. Best match appears after a search. Highest rated appears when 5 Star is on and the visitor can see ratings. The chosen sort stays with the words, the categories, the author, Favorites, and Top rated. If every option is excluded, Sort stays hidden and Search uses Title A to Z.",
+      "Signed-out visitors can see an author's pages stays off until it is turned on. A role that can use Search can open an author's pages. Headlines links the name only for a visitor who can open them.",
+      "On a screen 800 pixels wide or narrower, Browse & filter sits above the results and opens the same tools. Hide filters closes them. The choice is remembered in that browser.",
+      "The Search module is placed on a template or a page. Browse & filter covers the page from the edge at every width. It does not sit in the page, and the module does not print results. Using it opens Search. A Search link in a menu or a button opens the search box. Sections, subtitles, and order are set on the Search extension.",
+      "A whole-card result keeps no underline in the resting, hover, and visited states. A title link uses the theme link color. A followed title stays that link color. Hover and active use the theme hover color and hover underline. Clear, Only favorites, All pages, Only top rated, and Reset use the theme link decoration. Hover and active use the theme hover decoration.",
+      "A Search result image loads when it is near the screen. A list thumbnail uses a small copy. A card image uses a card-sized copy.",
+      "Search boxes use the Fields border radius. The Search tab, the section panels, the result cards, and the search dialog use the Global Border Radius. A site can override those corners in custom-styles.css.",
+      "The Search tab uses the search icon.",
+      "Reset sits under the Search field. The space stays when Reset is light gray. Reset uses the link color when a filter is on. Reset clears the words, the categories, the author, the page type, Favorites, and Top rated. Sort stays."
+    ] }
+  ]
+}

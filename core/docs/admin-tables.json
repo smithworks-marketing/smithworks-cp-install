@@ -1,0 +1,29 @@
+{
+  "owner": "core",
+  "id": "admin-tables",
+  "title": "Admin tables",
+  "place": "settings",
+  "order": 180,
+  "routing": [
+    [
+      "A table row, or the pencil, trash, and box icons",
+      "Admin tables"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when a table in the admin wraps a row or uses a word button for edit or delete."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "An admin table keeps each row on one line. A cell does not use a layout that pulls it out of the row. A wide table scrolls sideways. The row under the pointer turns light gray.",
+        "Edit in a table is a pencil icon. Delete in a table is a trash icon. Archive in a table is a box icon. They sit together on the row. The pencil is blue. The trash icon is red. The box is dark. Hovering an icon shows Edit, Delete, or Archive. A screen reader hears Edit, Delete, or Archive with the row name.",
+        "The pencil opens that record. The trash icon asks first. Cancel leaves the row. Delete removes it. The box archives that row.",
+        "A table action that is not edit, delete, or archive keeps its words. Switch, Restore, Deactivate, and Reset password stay words, and they stay on the same line.",
+        "The admin bar and a dialog keep the words Edit, Archive, and Delete. This icon rule is for a table."
+      ]
+    }
+  ]
+}

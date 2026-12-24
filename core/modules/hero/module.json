@@ -1,0 +1,20 @@
+{
+  "id": "hero",
+  "name": "Hero",
+  "version": "0.1.0",
+  "defaultLayout": "text-left",
+  "layouts": [
+    {
+      "id": "text-left",
+      "name": "Text Left"
+    },
+    {
+      "id": "text-center",
+      "name": "Text Center"
+    },
+    {
+      "id": "text-right",
+      "name": "Text Right"
+    }
+  ]
+}

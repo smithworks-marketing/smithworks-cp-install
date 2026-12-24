@@ -1,0 +1,17 @@
+{
+  "owner": "extension:keep-alive",
+  "id": "keep-alive",
+  "title": "Keep Alive",
+  "place": "pages",
+  "order": 133,
+  "routing": [["Keep the screen awake while reading a public page", "Keep Alive"]],
+  "parts": [
+    { "kind": "p", "text": "Use this section when a person wants the screen to stay awake while reading a public page." },
+    { "kind": "ul", "items": [
+      "Where: Settings, then Extensions, then Keep Alive. Configure holds Enable or Disable. Access holds Use extension. Use extension starts at Anonymous User. An admin can raise that role. Staff can always use Keep Alive.",
+      "When Keep Alive is on, and the viewer can use it, a public page shows Keep screen on. The click asks the browser to keep the screen awake. While that request is held, the button says Screen stays on. Another click lets the screen sleep again.",
+      "The browser can refuse the request, and some browsers do not offer it. The button stays hidden when the browser cannot keep the screen awake. Leaving the page, or hiding the tab, lets the screen sleep. Returning to the page asks again when Keep screen on was left on.",
+      "Turning Keep Alive off hides the button. Turning it back on returns the button for a viewer who can use it."
+    ] }
+  ]
+}

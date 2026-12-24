@@ -1,0 +1,10 @@
+{
+  "id": "keep-alive",
+  "name": "Keep Alive",
+  "version": "0.1.0",
+  "summary": "A person can keep the screen awake while reading a public page.",
+  "required": false,
+  "dependsOn": [],
+  "routes": [],
+  "order": 133
+}

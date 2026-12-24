@@ -1,0 +1,133 @@
+{
+  "version": "0.2.11",
+  "after": "0.2.10",
+  "published": true,
+  "tag": "v0.2.11",
+  "previousTag": "v0.2.10",
+  "releases": [
+    {
+      "id": "ai-0.2.11",
+      "record": "releases/published/ai-0.2.11.json",
+      "missing": false,
+      "named": [
+        "core/extensions/ai/docs/ai-name.json",
+        "core/extensions/ai/docs/ai.json",
+        "core/extensions/ai/extension.json"
+      ]
+    },
+    {
+      "id": "ai-meta-descriptions-0.2.11",
+      "record": "releases/published/ai-meta-descriptions-0.2.11.json",
+      "missing": false,
+      "named": [
+        "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+        "core/extensions/ai-meta-descriptions/extension.json",
+        "core/extensions/ai-meta-descriptions/training.json"
+      ]
+    },
+    {
+      "id": "core-0.2.11",
+      "record": "releases/published/core-0.2.11.json",
+      "missing": false,
+      "named": [
+        "app/admin/ai/enablement/actions.ts",
+        "app/admin/ai/meta-descriptions/test-connection.tsx",
+        "app/admin/development/extensions/[id]/page.tsx",
+        "app/admin/extensions/[id]/page.tsx",
+        "app/admin/extensions/page.tsx",
+        "components/AiTestConnection.tsx",
+        "components/AiTrainingForm.tsx",
+        "components/CoreStatus.tsx",
+        "components/ExtensionAiSetup.tsx",
+        "components/ExtensionsIndex.tsx",
+        "components/core-build.css",
+        "core/docs/custom-files.json",
+        "core/docs/doc-files.json",
+        "core/docs/extensions.json",
+        "core/docs/module-standards.json",
+        "core/docs/status.json",
+        "core/docs/versions.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+        "core/extensions/ai-meta-descriptions/extension.json",
+        "core/extensions/ai-meta-descriptions/training.json",
+        "core/extensions/ai/docs/ai-name.json",
+        "core/extensions/ai/docs/ai.json",
+        "core/extensions/ai/extension.json",
+        "lib/ai-enablement.ts",
+        "lib/ai-meta.ts",
+        "lib/extensions.ts",
+        "packages/development/docs/development.json",
+        "packages/development/docs/publishing.json"
+      ]
+    }
+  ],
+  "added": [
+    "app/admin/ai/enablement/actions.ts",
+    "components/AiTestConnection.tsx",
+    "components/AiTrainingForm.tsx",
+    "core/docs/versions.json",
+    "core/extensions/ai-meta-descriptions/training.json",
+    "core/extensions/ai/docs/ai-name.json",
+    "lib/ai-enablement.ts",
+    "scripts/include-custom-extensions.mjs",
+    "tests/ai-enablement.test.ts",
+    "tests/core-site-boundary.test.ts"
+  ],
+  "changed": [
+    "VERSIONING.md",
+    "app/admin/ai/meta-descriptions/test-connection.tsx",
+    "app/admin/development/extensions/[id]/page.tsx",
+    "app/admin/extensions/[id]/page.tsx",
+    "app/admin/extensions/page.tsx",
+    "components/CoreStatus.tsx",
+    "components/ExtensionAiSetup.tsx",
+    "components/ExtensionsIndex.tsx",
+    "components/core-build.css",
+    "core/docs/custom-files.json",
+    "core/docs/doc-files.json",
+    "core/docs/extensions.json",
+    "core/docs/module-standards.json",
+    "core/docs/status.json",
+    "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+    "core/extensions/ai-meta-descriptions/extension.json",
+    "core/extensions/ai/docs/ai.json",
+    "core/extensions/ai/extension.json",
+    "install/manifest.json",
+    "instrumentation.node.ts",
+    "lib/ai-meta.ts",
+    "lib/extensions.ts",
+    "package.json",
+    "packages/development/docs/development.json",
+    "packages/development/docs/publishing.json",
+    "scripts/core-updater/build.mjs",
+    "tests/development-bench.test.ts"
+  ],
+  "removed": [
+    "app/admin/ai/nutrition/actions.ts",
+    "core/extensions/ai-meta-descriptions/docs/ai-name.json",
+    "lib/ai-nutrition-plan.ts",
+    "lib/ai-nutrition.ts",
+    "lib/recipe-import-boot.ts",
+    "packages/example-extension/extension.json",
+    "scripts/apply-recipe-import.ts",
+    "scripts/core-updater/switch.mjs",
+    "tests/stage-release-files.test.ts"
+  ],
+  "unnamed": [
+    "VERSIONING.md",
+    "app/admin/ai/nutrition/actions.ts",
+    "core/extensions/ai-meta-descriptions/docs/ai-name.json",
+    "install/manifest.json",
+    "instrumentation.node.ts",
+    "lib/ai-nutrition-plan.ts",
+    "lib/ai-nutrition.ts",
+    "lib/recipe-import-boot.ts",
+    "package.json",
+    "packages/example-extension/extension.json",
+    "scripts/apply-recipe-import.ts",
+    "scripts/core-updater/build.mjs",
+    "scripts/core-updater/switch.mjs",
+    "scripts/include-custom-extensions.mjs"
+  ],
+  "namedUnchanged": []
+}

@@ -1,0 +1,27 @@
+{
+  "owner": "module:search",
+  "id": "search",
+  "title": "Search module",
+  "place": "content",
+  "order": 132,
+  "routing": [
+    [
+      "The Search module on a page",
+      "Search module"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Search module. It is available while the Search extension is on. Turning Search off removes the module from pages and templates."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Place it on a template or a page. New pages copy the template at the time they are created. A template change does not add the module to pages that already exist.",
+        "Browse & filter covers the page from the edge at every width. It does not sit in the page, and the module does not print results. Using it opens Search. The tab uses the search icon.",
+        "One Search module on a page is enough. The sections, their subtitles, and their order are set on the Search extension. Reset sits under the Search field and clears the filters."
+      ]
+    }
+  ]
+}
