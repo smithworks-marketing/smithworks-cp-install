@@ -1,0 +1,14 @@
+{
+  "id": "dashboards",
+  "name": "Dashboards",
+  "summary": "Build a dashboard from panels. The customer home stays available when this is off.",
+  "required": false,
+  "dependsOn": [
+    "pages"
+  ],
+  "routes": [
+    "/admin/dashboards"
+  ],
+  "order": 140,
+  "configureHref": "/admin/dashboards"
+}

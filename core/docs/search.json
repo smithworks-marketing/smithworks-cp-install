@@ -1,0 +1,23 @@
+{
+  "owner": "core",
+  "id": "search",
+  "title": "Search and announcements",
+  "place": "content",
+  "order": 160,
+  "routing": [
+    [
+      "Finding a page or file, or a notice",
+      "Search and announcements"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "ul",
+      "items": [
+        "Where: the signed-in Search page, linked from the dashboard. It matches published page titles and file names in the organizations that person belongs to. Staff search also includes public pages.",
+        "A private file result opens through the signed-in download path.",
+        "Where: Content, then Announcements. Search filters the list. The pencil opens the studio. Content holds the title, the summary, read more, and the buttons. Schedule holds who can see it, the banner switch, and the start and end. The stage shows the banner and the panel together. Save stays gray until something changes. New announcement starts one. Fields: Title, Summary, Read more, Buttons, Surface, Show at the top of pages, Starts, Ends. The title and summary show on the banner and in the panel, with the date the notice was published. Read more is optional rich text and opens in a window. That window grows with the text and scrolls when the text is long. Buttons sit at the bottom of that window and use the theme button. The window uses the theme corner. Close is an X in a circle. Up to six. Show at the top of pages starts on. An active announcement floats over the header, 10 pixels from its top, between those times when that switch is on and the header's Show announcement switch is on. It is no wider than the theme small width. The info color at 20 percent sits on white, so the bar is solid, and that color at full strength is a 1 pixel border, with a 10 pixel corner. The message is centered, uses the lead size, and sits in 20 pixels of padding. The newest announcement shows first. Arrows move through the others. The close control is an icon and hides that one announcement until the next day in the site timezone. That choice is stored in the browser, and on the account when someone is signed in. A new build does not clear it. Seeing it on a page does not mark it read. Public is for everyone. Customer is for a signed-in person whose email is verified, and for staff. Staff is for staff only. A person whose email is not verified sees the public notices. A signed-in close is stored on that account. A signed-out close stays in that browser. Times are saved in UTC. Settings, then Site information, sets the timezone used when a date is shown. It starts at America/Boise."
+      ]
+    }
+  ]
+}

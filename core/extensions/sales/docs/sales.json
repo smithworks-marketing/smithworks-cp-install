@@ -1,0 +1,33 @@
+{
+  "owner": "extension:sales",
+  "id": "sales",
+  "title": "Sales",
+  "place": "people",
+  "order": 145,
+  "routing": [
+    [
+      "A meeting link on Account or a person",
+      "Sales"
+    ],
+    [
+      "Turning the meeting link off",
+      "Sales"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when a person stores a meeting link, or when that field should stay hidden."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Extensions, then Sales. Disable turns Sales off. Enable turns it on. Sales does not need CRM or HubSpot.",
+        "While Sales is on, Account shows Meeting link. User Accounts, then a person, shows the same field when that account can be changed. The link is one HubSpot meetings link or one Calendly link. An empty value is allowed. Save meeting link stores it.",
+        "A HubSpot booking is added to the contact when that organization is connected. Staff and Admin can edit that meeting note on the contact. A user can see the note and cannot change it. A Calendly booking is stored here and is not detected yet. Those booked meetings stay with HubSpot and Contacts.",
+        "While Sales is off, Meeting link is hidden on Account and on the person. A save of that field is refused. The stored link stays. Turning Sales on shows the stored link again.",
+        "A site that does not set meetings leaves Sales off. Install Sales from Status when that site needs the field."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "core-0.2.8",
+  "version": "0.2.8",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.2.8",
+      "after": "0.2.7",
+      "needs": [],
+      "summary": "Page not found can add and remove modules the same way a page can.",
+      "importance": "recommended",
+      "files": [
+        "app/admin/analytics/not-found/page.tsx",
+        "app/admin/appearance/actions.ts",
+        "app/not-found.tsx",
+        "app/page.tsx",
+        "components/InstanceStudio.tsx",
+        "core/docs/system-pages.json",
+        "core/templates/not-found--page.html",
+        "lib/data/seed.ts",
+        "lib/system-pages.ts"
+      ],
+      "documentation": [
+        "System pages"
+      ],
+      "risks": [
+        "Configure Page lists one Rich text module. After the update, Content lists the modules. Add a module adds one, and Remove takes one off. Drag changes the order.",
+        "A missing address shows that one Rich text module. After the update, it shows the modules saved on that page. A page that already had Rich text keeps it."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "app/admin/analytics/not-found/page.tsx": "de0e708c8bc597a9dfca4ca513462ae7b03f36e13c302d8b64161dd812843d99",
+    "app/admin/appearance/actions.ts": "cda2b9ad06c06c04f009215324f667e9e70c6cd1ee27f44bc6b891cda32994d9",
+    "app/not-found.tsx": "5668ba05164db2965797ee7db9db9cff34bc890d31c8732396b05826cb03324b",
+    "app/page.tsx": "ffe208699bf2d0851fa70de10ecbc9540809b349462506ddf327721aa30f12bc",
+    "components/InstanceStudio.tsx": "0f25a62b621611eaa0b719608665bdb25f67fea4db3655a41aeb9281c6d0104e",
+    "core/docs/system-pages.json": "30ae5348ec7c62f1a9bd8f45ff2c6ea449238ed5cc489644bdb9b669517f13da",
+    "core/templates/not-found--page.html": "10d420ffa8d08f1da739df8ff67f8ecfd1031ac37d5ed3c0b47840ab07736968",
+    "lib/data/seed.ts": "08a8bedc6f59db7aaea64d89636a679942b2699711fa95fb2d72e6b6de331aab",
+    "lib/system-pages.ts": "5b21fab6226b2f786a2753f18623fd2ddd1810fdc1840090173a711e44308c48"
+  }
+}

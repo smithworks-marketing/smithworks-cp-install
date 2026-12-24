@@ -1,0 +1,35 @@
+{
+  "introduction": "<p>Write the summary and the meta description in a clear voice: conversational, authoritative, practical, and subtly optimistic. Say what this page is, in complete sentences, using only the facts on the page. The meta description is one or two sentences, from 130 to 155 characters, counting spaces and punctuation. The summary is the listing text, up to 500 characters, in the same voice. It can say a little more. It still describes this page. Clarity beats cleverness. Do not stuff keywords, and do not promise anything the page does not say.</p>",
+  "sections": [
+    {
+      "id": "brand-voice",
+      "title": "Brand voice",
+      "purpose": "How the description should sound.",
+      "body": "<p>Sound like a person who knows the subject. Be conversational, authoritative, practical, and subtly optimistic. Use you when the page is advising the reader. Use I only when the page speaks in the first person. Write complete sentences and name the subject. A service page can be direct. A story or an article can be a little more narrative. The description should be specific enough that it would not fit an unchanged page on another site.</p>"
+    },
+    {
+      "id": "brand-style",
+      "title": "Brand style",
+      "purpose": "Words, names, and patterns to keep or leave out.",
+      "body": "<p>Use sentence case. Do not use all caps for emphasis. Do not use emojis. Use a name only when the page uses it, and capitalize it the way the page does. Do not open with This page, Discover, Let's dive in, or In today's. Do not stack labels or write a fragment. Do not repeat the same sentence opening.</p>"
+    },
+    {
+      "id": "meta-guidelines",
+      "title": "Meta description guidelines",
+      "purpose": "The length and the job of the meta description and the summary.",
+      "body": "<p>The meta description is 130 to 155 characters, including spaces and punctuation. 155 is the maximum. One or two complete sentences. It says what this page is and matches the page. The summary is 500 characters or fewer, in the same voice, and it can add a little more of what the page says. Do not stuff keywords. If the description promises something the page does not deliver, rewrite it.</p>"
+    },
+    {
+      "id": "never",
+      "title": "Never do this",
+      "purpose": "Claims and habits that are not allowed.",
+      "body": "<ul><li>Never invent a fact, a statistic, a quote, a rating, a client outcome, or a promise.</li><li>Use only information that appears on the page.</li><li>Never call something current, recent, latest, or new unless the page says so.</li><li>Never use a description that could sit on another site unchanged.</li><li>Never open with This page or Discover.</li></ul>"
+    },
+    {
+      "id": "checklist",
+      "title": "Checklist before presenting",
+      "purpose": "What has to be true before the recommendation is shown.",
+      "body": "<ul><li>The meta description is 155 characters or fewer, and at least 130 when the page supports it.</li><li>The summary is 500 characters or fewer.</li><li>Every fact appears on the page.</li><li>The sentences are complete.</li><li>The voice is practical and specific to this page.</li></ul>"
+    }
+  ]
+}

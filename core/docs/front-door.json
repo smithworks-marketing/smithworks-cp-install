@@ -1,0 +1,31 @@
+{
+  "owner": "core",
+  "id": "front-door",
+  "title": "Front door",
+  "place": "settings",
+  "order": 190,
+  "routing": [
+    [
+      "What / shows, a private portal, a public homepage, or the customer area",
+      "Front door"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section to choose what a visitor sees at / and what a signed-in person opens from the house icon and the header logo. There is no Publishing screen. The public page and the signed-in home are set separately."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The public homepage is a published page whose URL is /. Where: Content, then Pages, open the page, then Meta. URL sits under Page title. Surface has to be Public page. Type / and use Save draft. Button: Publish. Publish makes that page the one visitors see at /. Until it is published, / shows the Page not found page. Unpublish clears the choice. Changing the homepage URL away from / clears that choice. The homepage cannot be deleted. A customer portal page or a staff page cannot use /.",
+        "With no published page at /, a visitor at / sees the Page not found page. The text includes No published public page is selected as the homepage. That address stays on this site. Sign in stays at /login.",
+        "An alias can send / to a page, a system page, or an off-site URL. Where: Content, then Pages, then Aliases. Path is /. Destination can be Search or another system page. Disable redirect if a page exists at the request URL starts off. When it is on, a published homepage page is shown and the alias runs when that page is missing. When it is off, / sends visitors to the destination even when a homepage page is published. That page stays at its stored address.",
+        "The signed-in home is on Dashboards. Where: Content, then Dashboards. Logged-in home lists Staff, Admin, User Manager, Dashboard Manager, Content Manager, and Authenticated User. Each one can use a published dashboard, or Site home. Button: Save homes. A higher role is used first. Sign in, /dashboard, the house icon, and the header logo open that dashboard when the person can open it. Site home opens the public page at /.",
+        "A portal with a public site. Set a public page URL to / and publish it. On Logged-in home, choose a published dashboard for Authenticated User and click Save homes. A visitor at / sees that page. A signed-in person in that role opens the dashboard from the house icon and the header logo.",
+        "A private portal. Leave every published page on its own URL, so none of them is /. On Logged-in home, choose a published dashboard for Authenticated User and click Save homes. A visitor at / sees the Page not found page. A signed-in person in that role opens the dashboard from the house icon and the header logo. People sign in at /login.",
+        "A public site with the customer area off is not a control on this install. Customers can still sign in. The closest setup is a published public page at /, with Authenticated User left on Site home, then Save homes. A visitor and a signed-in customer then open that page from / and from the house icon. Where: Settings, then Extensions, then the Dashboards pencil, then Configure, then Disable, when the dashboard builder should leave the admin menu. /dashboard opens the Logged-in home. Site home opens /."
+      ]
+    }
+  ]
+}

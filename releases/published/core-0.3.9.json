@@ -1,0 +1,78 @@
+{
+  "id": "core-0.3.9",
+  "version": "0.3.9",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.3.9",
+      "after": "0.3.8",
+      "needs": [],
+      "summary": "Sign in opens the Logged-in home for that person. /dashboard opens that same home. A selected dashboard opens that dashboard. Site home opens the public page at /. When the public cache is on, a signed-out visit stores the rendered page. Theme CSS loads from a cacheable address. A Search result image loads when it is near the screen and uses a sized copy. In the 5 Star dialog, hover fills the stars and a click keeps that rating. Search boxes and form fields use the Fields border radius. The Search tab, Search panels, and the search dialog use Global Border Radius. Form fields use the saved height, padding, and font size.",
+      "importance": "recommended",
+      "files": [
+        "app/admin/announcements/actions.ts",
+        "app/admin/cache/page.tsx",
+        "app/admin/google-analytics/actions.ts",
+        "app/dashboard/page.tsx",
+        "app/dashboard/staff/page.tsx",
+        "app/globals.css",
+        "app/invite/[token]/actions.ts",
+        "app/login/actions.ts",
+        "app/login/page.tsx",
+        "app/theme-css/route.ts",
+        "components/SearchResults.tsx",
+        "components/SiteErrorFrame.tsx",
+        "core/css/theme.css",
+        "core/docs/dashboards.json",
+        "core/docs/front-door.json",
+        "core/docs/sign-in.json",
+        "core/docs/theme.json",
+        "core/extensions/cache/docs/cache.json",
+        "core/extensions/five-star/docs/five-star.json",
+        "core/extensions/search/docs/search.json",
+        "core/modules/five-star/docs/five-star-module.json",
+        "core/modules/five-star/module.css",
+        "install/manifest.json",
+        "lib/cache.ts",
+        "lib/data/privacy.ts",
+        "lib/data/scripts.ts",
+        "lib/five-star-boot.ts",
+        "lib/page-slug.ts",
+        "lib/public-document.ts",
+        "lib/public-html-cache.ts",
+        "lib/role-home.ts",
+        "lib/search-panel.ts",
+        "lib/visit-source.ts",
+        "middleware.ts",
+        "releases/history/0.3.9.json",
+        "themes/forged/css/theme.css"
+      ],
+      "documentation": [
+        "5 Star",
+        "5 Star module",
+        "Cache",
+        "Dashboards",
+        "Front door",
+        "Search",
+        "Sign in",
+        "Theme settings"
+      ],
+      "risks": [
+        "Sign in with a staff account. The Logged-in home selected for that role opens. Set that role to Site home, sign in again, and the public page at / opens.",
+        "Turn the public cache on. Open a public page while signed out, then open it again. The second visit uses the stored page. Sign in and open the same page. That visit is not stored.",
+        "Open a public page. The theme stylesheet loads from /theme-css. Open Search. A result image uses a sized copy and loads when it is near the screen.",
+        "Open Rate this page. The dialog stars start in the not-rated color. Hover a star and the stars through that star use the rated color. Click a star and that rating stays.",
+        "Open Search. A Search box uses the Fields border radius. The Search tab and a Search section panel use Global Border Radius. Open a public form. The fields use the saved height, padding, font size, and Fields border radius."
+      ]
+    }
+  ]
+}

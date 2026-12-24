@@ -1,0 +1,150 @@
+{
+  "core": "0.3.9",
+  "build": "0.1.0",
+  "theme": {
+    "id": "forged",
+    "version": "0.1.0"
+  },
+  "extensions": [
+    {
+      "id": "identity",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "companies",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "people",
+      "version": "0.2.7",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "permissions",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "admin",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "placement",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "themes",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "pages",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "data-tables",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "files",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "forms",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "notifications",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "resend",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "search",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "dashboards",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "cache",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "audit",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "management-api",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "masquerade",
+      "version": "0.2.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "favorites",
+      "version": "0.2.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "activity",
+      "version": "0.2.0",
+      "enabled": true,
+      "bundled": true
+    },
+    {
+      "id": "five-star",
+      "version": "0.1.0",
+      "enabled": true,
+      "bundled": true
+    }
+  ],
+  "clientPackages": [
+    {
+      "id": "development",
+      "version": "0.1.0",
+      "enabled": false,
+      "core": "0.1.0"
+    }
+  ]
+}

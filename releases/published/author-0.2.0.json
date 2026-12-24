@@ -1,0 +1,42 @@
+{
+  "id": "author-0.2.0",
+  "version": "0.2.0",
+  "level": "minor",
+  "storedLevel": "minor",
+  "importance": "recommended",
+  "build": false,
+  "migrations": [],
+  "items": [
+    {
+      "id": "author",
+      "kind": "module",
+      "version": "0.2.0",
+      "after": "0.1.0",
+      "needs": [],
+      "summary": "The author name links to that person's published pages when the author is an account.",
+      "importance": "recommended",
+      "files": [
+        "core/modules/author/docs/author.json",
+        "core/modules/author/module.html",
+        "core/modules/author/module.json"
+      ],
+      "documentation": [],
+      "risks": [
+        "Open one page that uses the Author module. The name links to that person's published pages when the author is an account. The picture, the name, and the bio stay as they are."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/modules/author/docs/author.json": "bf37dbbb8233769de45a5d3fd7bf852bbef8289546201b79439bd8d74de90dbf",
+    "core/modules/author/module.html": "87c6f9353ad61089abc89b084664d7cde158bb7f6dcbbb8c49b8ab1a3726bc1a",
+    "core/modules/author/module.json": "387b40861a63395c6e62e005de84f9129df85dfe0359f3d97f8f1656da482fe2"
+  },
+  "texts": {
+    "core/modules/author/docs/author.json": "{\n  \"owner\": \"module:author\",\n  \"id\": \"author\",\n  \"title\": \"Author\",\n  \"place\": \"content\",\n  \"order\": 120,\n  \"routing\": [\n    [\n      \"The author of a page\",\n      \"Author\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"Use this section for the Author module. It prints the person set as the page author. Shared module rules are in Module standards.\"\n    },\n    {\n      \"kind\": \"ul\",\n      \"items\": [\n        \"The layout is Default. The card shows the author's picture, the line About and the name, and the bio. The name opens the published pages by that author when the author is an account. The picture is a circle. When the account uses a public name, that name is the one shown. With no picture, the initials show.\",\n        \"A listing can turn this block on or off. The listing section is where that switch is described. This file is the only place the Author module itself is described.\"\n      ]\n    }\n  ]\n}\n",
+    "core/modules/author/module.html": "{{#default}}\n<section class=\"sw-module sw-author {{layoutClass}} {{cover}} {{heightClass}} {{moduleClass}} {{contentColorClass}}\"{{#moduleId}} id=\"{{moduleId}}\"{{/moduleId}}{{#linkContext}} data-link-color=\"{{linkContext}}\"{{/linkContext}} style=\"{{sectionStyle}}\">\n  <div class=\"sw-author-outer sw-width-{{outerWidth}}\" style=\"{{outerStyle}}\">\n    {{#overlay}}<span class=\"sw-author-overlay\" aria-hidden=\"true\"></span>{{/overlay}}\n    <div class=\"sw-author-inner sw-width-{{innerWidth}} sw-align-{{textAlign}}\" style=\"{{innerStyle}}\">\n      {{#innerOverlay}}<span class=\"sw-author-overlay\" aria-hidden=\"true\"></span>{{/innerOverlay}}\n      <div class=\"sw-author-card\">\n        {{#showImage}}\n        <div class=\"sw-author-photo\">\n          {{#image}}<img src=\"{{image}}\" alt=\"{{name}}\">{{/image}}\n          {{^image}}<span class=\"sw-author-initials\" aria-hidden=\"true\">{{initials}}</span>{{/image}}\n        </div>\n        {{/showImage}}\n        <div class=\"sw-author-copy\">\n          {{#showName}}{{#name}}<h3>About {{#nameHref}}<a href=\"{{nameHref}}\">{{name}}</a>{{/nameHref}}{{^nameHref}}{{name}}{{/nameHref}}</h3>{{/name}}{{/showName}}\n          {{#showBio}}{{#bioHtml}}<div class=\"sw-author-bio {{textStyleClass}}\">{{{bioHtml}}}</div>{{/bioHtml}}{{/showBio}}\n        </div>\n      </div>\n    </div>\n  </div>\n</section>\n{{/default}}\n",
+    "core/modules/author/module.json": "{\n  \"id\": \"author\",\n  \"name\": \"Author\",\n  \"version\": \"0.2.0\",\n  \"defaultLayout\": \"default\",\n  \"layouts\": [\n    {\n      \"id\": \"default\",\n      \"name\": \"Default\"\n    }\n  ]\n}\n"
+  }
+}
