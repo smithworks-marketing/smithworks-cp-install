@@ -1,0 +1,18 @@
+/* A client adds rules here. A theme update does not replace this file. */
+
+.public-frame .sw-header {
+  border-bottom: 3px solid #45a1d7;
+}
+
+.public-frame:not(body) > [data-preview-module].is-editing:has(.sw-headlines) .sw-headlines-inner {
+  outline: 2px solid #0072b2;
+  outline-offset: -2px;
+}
+
+@media print {
+  .sw-headlines-meta .favorite-form,
+  .sw-search,
+  .admin-bar {
+    display: none !important;
+  }
+}

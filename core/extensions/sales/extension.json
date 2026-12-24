@@ -1,0 +1,10 @@
+{
+  "id": "sales",
+  "name": "Sales",
+  "version": "0.3.6",
+  "summary": "A person can store one meeting link. Turning Sales off hides that field.",
+  "required": false,
+  "dependsOn": [],
+  "routes": [],
+  "order": 117
+}

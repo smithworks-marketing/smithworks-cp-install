@@ -1,0 +1,25 @@
+{
+  "owner": "extension:data-tables",
+  "id": "data-tables",
+  "title": "Data tables",
+  "place": "content",
+  "order": 125,
+  "routing": [
+    [
+      "A data table for an organization",
+      "Data tables"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for a table of records that belongs to one organization. A data table does not create a public page."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Content, then Data tables. Organization chooses the organization. Table name names the table. Button: Create table. Each table lists its rows. Value is one row. Button: Add row. A person who cannot read that table does not see it on a dashboard. The Data table panel is described in Dashboards."
+      ]
+    }
+  ]
+}

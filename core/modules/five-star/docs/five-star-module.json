@@ -1,0 +1,25 @@
+{
+  "owner": "module:five-star",
+  "id": "five-star-module",
+  "title": "5 Star module",
+  "place": "content",
+  "order": 133,
+  "routing": [
+    ["The 5 Star module on a page", "5 Star module"]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the 5 Star module. It is available while the 5 Star extension is on. Shared module rules are in Module standards. This module has no button repeater."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Place it on a template or a page. Display is Stars, Total, Total and comments, or Total, comments, and each rating. Stars prints the stars. Total prints the stars, the average, and the count. Total and comments adds the comments when 5 Star is set to Collect and display. Total, comments, and each rating also prints each person's stars.",
+        "A visitor who can see ratings sees the total. A visitor who can give a rating opens the dialog from Rate this page. That control is a simple link. After that person rates, the same link says Change your rating.",
+        "Commenting, who can see ratings, and who can give a rating are set on the 5 Star extension. This module chooses what it prints.",
+        "Another module can print the same page rating with the 5 Star slot. That slot uses this same total."
+      ]
+    }
+  ]
+}

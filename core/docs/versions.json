@@ -1,0 +1,39 @@
+{
+  "owner": "core",
+  "id": "versions",
+  "title": "Versions",
+  "place": "settings",
+  "order": 285,
+  "routing": [
+    [
+      "What a version number means, or when a patch, a minor, or a major is used",
+      "Versions"
+    ],
+    [
+      "The version of a custom module or a custom extension",
+      "Versions"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is what a version number means, or which number to raise."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "A version is three numbers, such as 0.2.10. The first number is the major version. The second number is the minor version. The third number is the patch version. Core 0.2.10 is major 0, minor 2, and patch 10.",
+        "Each item keeps its own version. Core, a theme, a module, and an extension can move separately. A module or an extension does not copy the core version. Confirmed compatibility is the core version that item supports. It is not a matching major number.",
+        "Raise the patch when the existing work stays compatible and the change is a fix. The next patch after 0.2.10 is 0.2.11. An eleventh patch is still a patch. The count of releases does not raise the minor version.",
+        "Raise the minor version and set the patch back to 0 when the item can do something new and the existing work still runs. The next minor after 0.2.10 is 0.3.0.",
+        "Raise the major version when a customized theme, saved content, or a client package pinned to an older core may need attention.",
+        "The kind of change decides the number. A set of compatible fixes is a patch. One compatible addition makes that release a minor. One change that needs attention to a customized theme, saved content, or a pinned client package makes that release major. If several changes ship together, the strongest change in the set decides the number.",
+        "Optional, recommended, and critical describe why to install an update. They are separate from the version number. A patch can be critical.",
+        "While the product is in testing, a change recorded as major is offered as a minor or a patch. The release record can still store major.",
+        "A custom module or a custom extension keeps its own version in module.json or extension.json. A new custom item starts at 0.1.0. That version is separate from core. A core update leaves it as it is.",
+        "A compatible fix to a custom item raises the patch. A compatible addition raises the minor version. A change that needs attention to saved content, placement, or the core version it requires raises the major version. Each custom item moves on its own.",
+        "A custom item that needs a core feature names the core version it requires. The version names the custom item. It does not copy the core version that happens to be installed."
+      ]
+    }
+  ]
+}

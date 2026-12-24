@@ -1,0 +1,43 @@
+{
+  "version": "0.2.8",
+  "after": "0.2.7",
+  "published": true,
+  "tag": "v0.2.8",
+  "previousTag": "v0.2.7",
+  "releases": [
+    {
+      "id": "core-0.2.8",
+      "record": "releases/published/core-0.2.8.json",
+      "missing": false,
+      "named": [
+        "app/admin/analytics/not-found/page.tsx",
+        "app/admin/appearance/actions.ts",
+        "app/not-found.tsx",
+        "app/page.tsx",
+        "components/InstanceStudio.tsx",
+        "core/docs/system-pages.json",
+        "core/templates/not-found--page.html",
+        "lib/data/seed.ts",
+        "lib/system-pages.ts"
+      ]
+    }
+  ],
+  "added": [
+    "tests/not-found-modules.test.ts"
+  ],
+  "changed": [
+    "app/admin/analytics/not-found/page.tsx",
+    "app/admin/appearance/actions.ts",
+    "app/not-found.tsx",
+    "app/page.tsx",
+    "components/InstanceStudio.tsx",
+    "core/docs/system-pages.json",
+    "core/templates/not-found--page.html",
+    "lib/data/seed.ts",
+    "lib/system-pages.ts",
+    "tests/data.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [],
+  "namedUnchanged": []
+}

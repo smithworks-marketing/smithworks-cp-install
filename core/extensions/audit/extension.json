@@ -1,0 +1,12 @@
+{
+  "id": "audit",
+  "name": "App Analytics",
+  "summary": "The log of admin actions. Site visits and Email are separate.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [
+    "/admin/audit"
+  ],
+  "order": 160,
+  "configureHref": "/admin/audit"
+}

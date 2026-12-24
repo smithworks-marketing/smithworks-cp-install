@@ -1,0 +1,9 @@
+{
+  "id": "placement",
+  "name": "Placement",
+  "summary": "Header and footer placement. Those fields stay on the page editor.",
+  "required": true,
+  "dependsOn": [],
+  "routes": [],
+  "order": 60
+}

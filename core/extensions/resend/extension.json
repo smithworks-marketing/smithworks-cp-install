@@ -1,0 +1,11 @@
+{
+  "id": "resend",
+  "name": "Resend",
+  "summary": "Send email through Resend. The question marks on that screen say what to enter.",
+  "required": false,
+  "dependsOn": [],
+  "routes": [
+    "/admin/resend"
+  ],
+  "order": 125
+}
