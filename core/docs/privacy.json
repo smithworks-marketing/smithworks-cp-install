@@ -1,0 +1,29 @@
+{
+  "owner": "core",
+  "id": "privacy",
+  "title": "Privacy",
+  "place": "settings",
+  "order": 300,
+  "routing": [
+    [
+      "Cookies, a privacy choice, or a request not to sell or share",
+      "Privacy"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the visitor notice about cookies and scripts. It is separate from Site scripts."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then Privacy. The screen uses the studio. The page on the right shows the notice on a sample page. XL fills the pane. LG is 1100 pixels, MD is 820, and SM is 390. The edit panel drags from 360 pixels to 650. Button: Save. Save stays gray until a setting changes. Changing it requires Manage privacy. Staff has that permission. Admin can open the screen.",
+        "Privacy notice is on shows the notice to a signed-out visitor who has not accepted. Signing in accepts the terms, so a signed-in page never shows the notice. Accept stores a cookie, and the notice stays off while that cookie is there. Use only necessary turns optional cookies and scripts off, and the notice stays until Accept.",
+        "When no choice yet can be Using the site accepts them, or Optional cookies and scripts stay off. Necessary cookies stay on. They are the sign-in session and this choice.",
+        "Header scripts and footer scripts each belong to Necessary, Preferences, Analytics, or Marketing. A content type or a page that adds code uses that same group. Necessary code still runs when the visitor has not accepted the others. Closing an announcement is remembered in the browser until the next day, whether or not optional cookies are on.",
+        "Marketing is the request not to sell or share. A browser signal that asks not to sell or share keeps Marketing off until the visitor turns it on. The policy link and the request link are optional. The request link is where someone asks for a copy, a correction, or deletion. Login, account, admin, and the editor do not print site scripts."
+      ]
+    }
+  ]
+}

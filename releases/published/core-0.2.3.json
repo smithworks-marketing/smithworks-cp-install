@@ -1,0 +1,42 @@
+{
+  "id": "core-0.2.3",
+  "version": "0.2.3",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.2.3",
+      "after": "0.2.1",
+      "needs": [],
+      "summary": "An item with an update is listed first. A column heading sorts that column.",
+      "importance": "recommended",
+      "files": [
+        "app/admin/status/page.tsx",
+        "components/StatusBoard.tsx",
+        "core/docs/status.json",
+        "lib/status-sort.ts"
+      ],
+      "documentation": [
+        "core/docs/status.json"
+      ],
+      "risks": [
+        "Open Status. An item with an update is at the top. A column heading sorts that column."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "app/admin/status/page.tsx": "7690c3392ce8e43a4a7681a25a0bda9f2c94e5ca819c415e2ae8ffb461535ee9",
+    "components/StatusBoard.tsx": "1a502874b4452f86ebceb1989b588ef7cdf3557a865b8a0680b32dd43913da2d",
+    "core/docs/status.json": "565b3700861b51d4c140545bb7a637c2ab397b9b2a3f0016c69ddb228b0258cc",
+    "lib/status-sort.ts": "d86e74c23c06817fcf02613cb13d6d1d67262cb194f6950598a97c572e2731d2"
+  },
+  "texts": {}
+}

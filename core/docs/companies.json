@@ -1,0 +1,32 @@
+{
+  "owner": "core",
+  "id": "companies",
+  "title": "Organizations",
+  "place": "people",
+  "order": 40,
+  "routing": [
+    [
+      "Which organization the admin screens use",
+      "Organizations"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is about an organization. An organization is an optional bucket of people. It does not hold permissions."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: People, then Organizations.",
+        "Create organization uses Name, Timezone, and Paid. Paid starts off. The default timezone is America/Boise. Times for schedules are stored in UTC.",
+        "The pencil edits that organization. It holds the name, the timezone, and Paid. Paid is where Staff turns email sending on for a Company Administrator of that organization.",
+        "Archive blocks that organization's customer sign-in, open invitations, and new organization activity. Restore puts the organization back. Archive does not delete the records.",
+        "Hide archived organizations starts checked. It hides archived organizations. Unchecking it shows them again. The choice is saved for that person.",
+        "Where: People, then Email sending. A paid organization sets the domain its mail comes from. Paid starts off. Staff can turn it on, and Staff can set the domain up while it is off. A Company Administrator of that organization can set it up once it is paid. A customer member cannot.",
+        "Enter the domain, the from name, and a from address on that domain. A subdomain such as mail.example.com is the better sending domain. Get DNS records, add them where that domain's DNS is managed, then Check DNS. Mail can send when that check says the domain is verified.",
+        "The DMARC record is one more TXT. Add it if the domain does not already have one. Mail can send before that record is in place. It tells inboxes to watch for fake mail and does not block anything. The site's own mail stays on the site domain."
+      ]
+    }
+  ]
+}

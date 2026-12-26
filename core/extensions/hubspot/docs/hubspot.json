@@ -1,0 +1,32 @@
+{
+  "owner": "extension:hubspot",
+  "id": "hubspot",
+  "title": "HubSpot",
+  "place": "extensions",
+  "order": 240,
+  "routing": [
+    [
+      "HubSpot, a portal connection, or contact sync",
+      "HubSpot"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is about connecting HubSpot or which contacts sync."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Settings, then HubSpot, for the site bucket. Where: People, then HubSpot, for an organization. A customer organization does not use the Settings screen. Its connection is on that organization.",
+        "The app is created in the Smithworks HubSpot portal, on Development. Client ID and Client secret are saved on Settings, then HubSpot. The redirect address on that screen is the one the app uses. The secret is not shown again.",
+        "Connect sends the owner to HubSpot to approve the portal. The first person to finish that is the owner. A Company Administrator or staff can name a new owner. That drops the connection until the new owner connects the same portal.",
+        "Contacts can be all contacts or chosen lists. All contacts includes every contact with Sync in HubSpot on. Chosen lists includes a contact only when it is on a checked list and Sync in HubSpot is on. The list checks are saved either way, and they apply only for Chosen lists. A deal stage can be saved with that choice. The stage waits until a deals board exists. Direction is this site to HubSpot, HubSpot to this site, or both. When both change, one side wins for the organization. Sync now runs the sync. It also runs about every 15 minutes while the site is running.",
+        "Built-in contact fields match HubSpot, including Street Address. Picture is not synced. Message and other extra fields use a menu of HubSpot fields that can take a value. That menu is read when the portal connects, and Rescan reads it again. Not synced leaves the field on this site. Message is added to the end of the chosen HubSpot field. This screen does not create HubSpot properties, lists, or companies. A contact is never marked as a marketing contact.",
+        "Send email and Sync in HubSpot are on the contact. Both start as Yes. Sync in HubSpot set to No leaves that contact out of both directions. Deleted here can delete the HubSpot contact or leave it. Deleted in HubSpot can delete the contact here or leave it and turn Sync in HubSpot off.",
+        "A booked HubSpot meeting is added to the contact when that organization is connected. Staff and Admin can edit that meeting note on the contact. A user can see it and cannot change it. The meeting link a person stores is Sales. Sales is the rule for that field.",
+        "Free HubSpot is the target. The screen does not create properties, so the free property limit is left for the portal."
+      ]
+    }
+  ]
+}

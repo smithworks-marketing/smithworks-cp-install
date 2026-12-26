@@ -1,0 +1,29 @@
+{
+  "owner": "module:header",
+  "id": "header",
+  "title": "Header",
+  "place": "content",
+  "order": 118,
+  "routing": [
+    [
+      "The public header module",
+      "Header"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Header module. Shared width, spacing, color, border, heading, and button rules are in Module standards. This file is the only place a Header exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "The header has a logo, one menu, and the announcement. It has no headings repeater, no text box, no buttons, and no content box, so it has no content box spacing, no content box border, no blur, and no 15 pixel gap under text.",
+        "The Layout tab starts with the layout menu, then Module outer, Module inner, and Module height. Module height is Default or Custom Height. The header does not include Full Screen. Logo region and Menu come after Module height. The layout starts as Menu right. The logo stays on the left. Menu below puts the menu on its own full row. Logo width sets the logo region on a large or extra large screen, in pixels, and a blank width follows the picture. Override MD sets a medium screen. Override SM sets a small screen, and extra small uses that same width. Off uses the large and extra large width. When the menu sits beside the logo, the menu uses the space that is left. Menu alignment is Left, Center, or Right inside that row. The hamburger is always on for an extra small or small screen. Hamburger on MD, Hamburger on LG, and Hamburger on XL turn it on for those screens. When the hamburger is on, it stays on the header row with the logo. The logo scales down when that row needs the space, and it keeps its shape. On Menu below, the open menu is the full row and the hamburger stays in the header, on the right. A theme can add a layout in the module file. Do not copy the hero layouts onto this module.",
+        "Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 16 above, 0 on the right, 16 below, and 0 on the left. The inner is the different number for this module.",
+        "The logo starts as the theme logo. Custom logo uses a library picture. The logo link is a page on this site or a URL. Choosing a page opens a list under that field. The list closes when a page is chosen or the person clicks away. A page follows that page's address. A URL is a path that starts with / or a web address that starts with https. The start is the home page. The new-tab switch, the alt text, and the height are settings. The height starts at 48. The menu select lists the saved menus, and a blank choice uses Main. Show announcement starts on.",
+        "Style holds Module outer, Module inner, and Content styles. The announcement, the logo text, and the menu follow Content styles."
+      ]
+    }
+  ]
+}

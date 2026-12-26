@@ -1,0 +1,12 @@
+{
+  "id": "files",
+  "name": "Files",
+  "summary": "The file library and new uploads. Published file addresses stay available when this is off.",
+  "required": false,
+  "dependsOn": [],
+  "routes": [
+    "/admin/files"
+  ],
+  "order": 100,
+  "configureHref": "/admin/files"
+}

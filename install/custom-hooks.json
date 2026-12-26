@@ -1,0 +1,11 @@
+[
+  "lib/hooks/destinations.ts",
+  "lib/hooks/extension-access.ts",
+  "lib/hooks/featured-image.ts",
+  "lib/hooks/module-markup.ts",
+  "lib/hooks/search-text.ts",
+  "lib/hooks/page-studio.ts",
+  "lib/hooks/editor-preview.ts",
+  "lib/hooks/rich-text-editor.ts",
+  "lib/hooks/instance-studio.ts"
+]

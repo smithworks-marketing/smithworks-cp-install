@@ -1,0 +1,30 @@
+{
+  "owner": "module:unsubscribe",
+  "id": "unsubscribe",
+  "title": "Unsubscribe",
+  "place": "appearance",
+  "order": 123,
+  "routing": [
+    [
+      "The unsubscribe page",
+      "Unsubscribe"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section for the Unsubscribe module. Shared width, spacing, color, border, and button rules are in Module standards. This file is the only place an Unsubscribe exception is written."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Appearance, then Unsubscribe. The screen is the design studio. Content holds the module. Meta holds the address. The module tabs are Content, Layout, and Style. The stage shows the same module the public page prints. The stage form is a sample: Product news, and Password reset (required). The public page lists the real subscriptions. A required subscription uses that subscription's name, then (required). This module does not add or remove a subscription.",
+        "Content has one heading, one introduction, and one button. It has no heading repeater and no button repeater. Heading starts as Email choices. Introduction starts as Choose the email you want to keep receiving. Button text starts as Save choices. The button style starts as Primary and the size starts as Default. The button saves the reader's choices.",
+        "Layout starts with one layout, named Default. Module outer uses the standard start: full width, with 0 above, 25 on the right, 0 below, and 25 on the left. Module inner starts at the theme default width, with 40 above, 0 on the right, 40 below, and 0 on the left. Module height starts at Default.",
+        "Style holds Module outer, Module inner, and Content styles. Content styles set the text color, the link colors, and the text alignment. Text alignment starts at Left.",
+        "Meta shows the URL. The address is /unsubscribe. It is reserved and cannot be changed. A reader's link is /unsubscribe/ followed by that reader's token.",
+        "Mail the site has to send stays on. That rule is in Subscriptions. Header, footer, login, and unsubscribe stay installed."
+      ]
+    }
+  ]
+}

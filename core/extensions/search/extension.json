@@ -1,0 +1,14 @@
+{
+  "id": "search",
+  "name": "Search",
+  "summary": "Search pages by every word. The Search module sits on chosen pages. A Search link opens a search box. Sections, subtitles, order, and the small-screen Browse and filter choice are set here.",
+  "required": false,
+  "dependsOn": [
+    "pages",
+    "files"
+  ],
+  "routes": [
+    "/search"
+  ],
+  "order": 130
+}

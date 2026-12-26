@@ -1,0 +1,2109 @@
+{
+  "groups": [
+    {
+      "name": "Brand Kit",
+      "fields": [
+        {
+          "id": "logoText",
+          "label": "Logo text",
+          "type": "text",
+          "default": "Smithworks CP",
+          "help": "Shown when the light-background logo is empty. This is also the alt text for both logos."
+        },
+        {
+          "id": "logoLight",
+          "label": "Logo for light backgrounds",
+          "type": "image",
+          "help": "Also used in the header."
+        },
+        {
+          "id": "logoDark",
+          "label": "Logo for dark backgrounds",
+          "type": "image"
+        },
+        {
+          "id": "iconOne",
+          "label": "Icon",
+          "type": "image",
+          "help": "Used wherever a module asks for an icon."
+        },
+        {
+          "id": "iconTwo",
+          "label": "Second icon",
+          "type": "image",
+          "help": "The favicon is this icon or the first icon."
+        },
+        {
+          "id": "faviconIcon",
+          "label": "Favicon",
+          "type": "choice",
+          "default": "one",
+          "help": "Also the default when a module uses the theme icon.",
+          "options": [
+            {
+              "value": "one",
+              "label": "First icon"
+            },
+            {
+              "value": "two",
+              "label": "Second icon"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Colors",
+      "fields": [
+        {
+          "id": "primary",
+          "label": "Primary",
+          "type": "color",
+          "default": "#005287"
+        },
+        {
+          "id": "secondary",
+          "label": "Secondary",
+          "type": "color",
+          "default": "#c93520"
+        },
+        {
+          "id": "tertiary",
+          "label": "Tertiary",
+          "type": "color",
+          "default": "#cccccc"
+        },
+        {
+          "id": "body_color",
+          "label": "Body Color",
+          "type": "color",
+          "default": "#182120"
+        },
+        {
+          "id": "headings_color",
+          "label": "Headings Color",
+          "type": "color",
+          "default": "#182120"
+        },
+        {
+          "id": "link_color",
+          "label": "Link Color",
+          "type": "color",
+          "default": "#0072b2"
+        },
+        {
+          "id": "link_hover_color",
+          "label": "Link Hover Color",
+          "type": "color",
+          "default": "#005287"
+        },
+        {
+          "id": "gradient_one",
+          "label": "Gradient One",
+          "type": "gradient",
+          "default": "linear-gradient(to bottom, #005287, #000000)"
+        },
+        {
+          "id": "gradient_two",
+          "label": "Gradient Two",
+          "type": "gradient",
+          "default": "linear-gradient(to left, #c93520, #000000)"
+        },
+        {
+          "id": "body_bg",
+          "label": "Body Bg",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "borders",
+          "label": "Borders",
+          "type": "color",
+          "default": "#e5e7ea"
+        },
+        {
+          "id": "dark",
+          "label": "Utility Colors / Dark",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "light",
+          "label": "Utility Colors / Light",
+          "type": "color",
+          "default": "#ededed"
+        },
+        {
+          "id": "danger",
+          "label": "Utility Colors / Danger",
+          "type": "color",
+          "default": "#e06666"
+        },
+        {
+          "id": "warning",
+          "label": "Utility Colors / Warning",
+          "type": "color",
+          "default": "#ffd966"
+        },
+        {
+          "id": "info",
+          "label": "Utility Colors / Info",
+          "type": "color",
+          "default": "#7ccbf8"
+        },
+        {
+          "id": "success",
+          "label": "Utility Colors / Success",
+          "type": "color",
+          "default": "#0072b2"
+        }
+      ]
+    },
+    {
+      "name": "Typography",
+      "fields": [
+        {
+          "id": "primary_font",
+          "label": "Primary Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "base_font_size",
+          "label": "Base Font Size",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "base_line_height",
+          "label": "Base Line Height",
+          "type": "number",
+          "default": "1.35"
+        },
+        {
+          "id": "base_font_responsive_typography",
+          "label": "Responsive Typography",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "base_font_minimum_font_size",
+          "label": "Base Font Minimum Font Size",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "base_font_maximum_font_size",
+          "label": "Base Font Maximum Font Size",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h1_font",
+          "label": "H1 / H1 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "h1_font_size",
+          "label": "H1 / H1 Font Size",
+          "type": "number",
+          "default": "50",
+          "suffix": "px"
+        },
+        {
+          "id": "h1_font_weight",
+          "label": "H1 / H1 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "h1_advanced_settings",
+          "label": "H1 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h1_line_height",
+          "label": "H1 / H1 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "h1_letter_spacing",
+          "label": "H1 / H1 Letter Spacing",
+          "type": "number",
+          "default": "-0.01",
+          "suffix": "em"
+        },
+        {
+          "id": "h1_margin_bottom",
+          "label": "H1 / H1 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h1_responsive_typography",
+          "label": "H1 / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h1_minimum_font_size",
+          "label": "H1 / H1 Minimum Font Size",
+          "type": "number",
+          "default": "32",
+          "suffix": "px"
+        },
+        {
+          "id": "h1_maximum_font_size",
+          "label": "H1 / H1 Maximum Font Size",
+          "type": "number",
+          "default": "50",
+          "suffix": "px"
+        },
+        {
+          "id": "h2_font",
+          "label": "H2 / H2 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "h2_font_size",
+          "label": "H2 / H2 Font Size",
+          "type": "number",
+          "default": "38",
+          "suffix": "px"
+        },
+        {
+          "id": "h2_font_weight",
+          "label": "H2 / H2 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "h2_advanced_settings",
+          "label": "H2 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h2_line_height",
+          "label": "H2 / H2 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "h2_letter_spacing",
+          "label": "H2 / H2 Letter Spacing",
+          "type": "number",
+          "default": "-0.01",
+          "suffix": "em"
+        },
+        {
+          "id": "h2_margin_bottom",
+          "label": "H2 / H2 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h2_responsive_typography",
+          "label": "H2 / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h2_minimum_font_size",
+          "label": "H2 / H2 Minimum Font Size",
+          "type": "number",
+          "default": "28",
+          "suffix": "px"
+        },
+        {
+          "id": "h2_maximum_font_size",
+          "label": "H2 / H2 Maximum Font Size",
+          "type": "number",
+          "default": "38",
+          "suffix": "px"
+        },
+        {
+          "id": "h3_font",
+          "label": "H3 / H3 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "h3_font_size",
+          "label": "H3 / H3 Font Size",
+          "type": "number",
+          "default": "32",
+          "suffix": "px"
+        },
+        {
+          "id": "h3_font_weight",
+          "label": "H3 / H3 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "h3_advanced_settings",
+          "label": "H3 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h3_line_height",
+          "label": "H3 / H3 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "h3_letter_spacing",
+          "label": "H3 / H3 Letter Spacing",
+          "type": "number",
+          "default": "-0.01",
+          "suffix": "em"
+        },
+        {
+          "id": "h3_margin_bottom",
+          "label": "H3 / H3 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h3_responsive_typography",
+          "label": "H3 / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h3_minimum_font_size",
+          "label": "H3 / H3 Minimum Font Size",
+          "type": "number",
+          "default": "24",
+          "suffix": "px"
+        },
+        {
+          "id": "h3_maximum_font_size",
+          "label": "H3 / H3 Maximum Font Size",
+          "type": "number",
+          "default": "32",
+          "suffix": "px"
+        },
+        {
+          "id": "h4_font",
+          "label": "H4 / H4 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "h4_font_size",
+          "label": "H4 / H4 Font Size",
+          "type": "number",
+          "default": "24",
+          "suffix": "px"
+        },
+        {
+          "id": "h4_font_weight",
+          "label": "H4 / H4 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "h4_advanced_settings",
+          "label": "H4 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h4_line_height",
+          "label": "H4 / H4 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "h4_letter_spacing",
+          "label": "H4 / H4 Letter Spacing",
+          "type": "number",
+          "default": "-0.010",
+          "suffix": "em"
+        },
+        {
+          "id": "h4_margin_bottom",
+          "label": "H4 / H4 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h4_responsive_typography",
+          "label": "H4 / Responsive Typography",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "h4_minimum_font_size",
+          "label": "H4 / H4 Minimum Font Size",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "h4_maximum_font_size",
+          "label": "H4 / H4 Maximum Font Size",
+          "type": "number",
+          "default": "24",
+          "suffix": "px"
+        },
+        {
+          "id": "h5_font",
+          "label": "H5 / H5 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "h5_font_size",
+          "label": "H5 / H5 Font Size",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "h5_font_weight",
+          "label": "H5 / H5 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "h5_advanced_settings",
+          "label": "H5 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h5_line_height",
+          "label": "H5 / H5 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "h5_letter_spacing",
+          "label": "H5 / H5 Letter Spacing",
+          "type": "number",
+          "default": "-0.01",
+          "suffix": "em"
+        },
+        {
+          "id": "h5_margin_bottom",
+          "label": "H5 / H5 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h5_responsive_typography",
+          "label": "H5 / Responsive Typography",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "h5_minimum_font_size",
+          "label": "H5 / H5 Minimum Font Size",
+          "type": "number",
+          "default": "18",
+          "suffix": "px"
+        },
+        {
+          "id": "h5_maximum_font_size",
+          "label": "H5 / H5 Maximum Font Size",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "h6_font",
+          "label": "H6 / H6 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "h6_font_size",
+          "label": "H6 / H6 Font Size",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h6_font_weight",
+          "label": "H6 / H6 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "h6_advanced_settings",
+          "label": "H6 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "h6_line_height",
+          "label": "H6 / H6 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "h6_letter_spacing",
+          "label": "H6 / H6 Letter Spacing",
+          "type": "number",
+          "default": "-0.01",
+          "suffix": "em"
+        },
+        {
+          "id": "h6_margin_bottom",
+          "label": "H6 / H6 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h6_responsive_typography",
+          "label": "H6 / Responsive Typography",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "h6_minimum_font_size",
+          "label": "H6 / H6 Minimum Font Size",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "h6_maximum_font_size",
+          "label": "H6 / H6 Maximum Font Size",
+          "type": "number",
+          "default": "18",
+          "suffix": "px"
+        },
+        {
+          "id": "display1_font",
+          "label": "Display 1 / Display 1 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "display1_font_size",
+          "label": "Display 1 / Display 1 Font Size",
+          "type": "number",
+          "default": "72",
+          "suffix": "px"
+        },
+        {
+          "id": "display1_font_weight",
+          "label": "Display 1 / Display 1 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "display1_advanced_settings",
+          "label": "Display 1 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display1_line_height",
+          "label": "Display 1 / Display 1 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "display1_letter_spacing",
+          "label": "Display 1 / Display 1 Letter Spacing",
+          "type": "number",
+          "default": "-0.01",
+          "suffix": "em"
+        },
+        {
+          "id": "display1_margin_bottom",
+          "label": "Display 1 / Display 1 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "display1_responsive_typography",
+          "label": "Display 1 / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display1_minimum_font_size",
+          "label": "Display 1 / Display 1 Minimum Font Size",
+          "type": "number",
+          "default": "50",
+          "suffix": "px"
+        },
+        {
+          "id": "display1_maximum_font_size",
+          "label": "Display 1 / Display 1 Maximum Font Size",
+          "type": "number",
+          "default": "72",
+          "suffix": "px"
+        },
+        {
+          "id": "display2_font",
+          "label": "Display 2 / Display 2 Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "display2_font_size",
+          "label": "Display 2 / Display 2 Font Size",
+          "type": "number",
+          "default": "60",
+          "suffix": "px"
+        },
+        {
+          "id": "display2_font_weight",
+          "label": "Display 2 / Display 2 Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "display2_advanced_settings",
+          "label": "Display 2 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display2_line_height",
+          "label": "Display 2 / Display 2 Line Height",
+          "type": "number",
+          "default": "1.2"
+        },
+        {
+          "id": "display2_letter_spacing",
+          "label": "Display 2 / Display 2 Letter Spacing",
+          "type": "number",
+          "suffix": "em",
+          "default": "-0.01"
+        },
+        {
+          "id": "display2_margin_bottom",
+          "label": "Display 2 / Display 2 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "display2_responsive_typography",
+          "label": "Display 2 / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display2_minimum_font_size",
+          "label": "Display 2 / Display 2 Minimum Font Size",
+          "type": "number",
+          "default": "44",
+          "suffix": "px"
+        },
+        {
+          "id": "display2_maximum_font_size",
+          "label": "Display 2 / Display 2 Maximum Font Size",
+          "type": "number",
+          "default": "60",
+          "suffix": "px"
+        },
+        {
+          "id": "display3_font",
+          "label": "Display 3 / Display 3 Font",
+          "type": "font",
+          "default": "sans-serif"
+        },
+        {
+          "id": "display3_font_size",
+          "label": "Display 3 / Display 3 Font Size",
+          "type": "number",
+          "default": "75",
+          "suffix": "px"
+        },
+        {
+          "id": "display3_font_weight",
+          "label": "Display 3 / Display 3 Font Weight",
+          "type": "number",
+          "default": "500"
+        },
+        {
+          "id": "display3_advanced_settings",
+          "label": "Display 3 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display3_line_height",
+          "label": "Display 3 / Display 3 Line Height",
+          "type": "number",
+          "default": "1.1"
+        },
+        {
+          "id": "display3_letter_spacing",
+          "label": "Display 3 / Display 3 Letter Spacing",
+          "type": "number",
+          "suffix": "em"
+        },
+        {
+          "id": "display3_margin_bottom",
+          "label": "Display 3 / Display 3 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "display3_responsive_typography",
+          "label": "Display 3 / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display3_minimum_font_size",
+          "label": "Display 3 / Display 3 Minimum Font Size",
+          "type": "number",
+          "default": "40",
+          "suffix": "px"
+        },
+        {
+          "id": "display3_maximum_font_size",
+          "label": "Display 3 / Display 3 Maximum Font Size",
+          "type": "number",
+          "default": "75",
+          "suffix": "px"
+        },
+        {
+          "id": "display4_font",
+          "label": "Display 4 / Display 4 Font",
+          "type": "font",
+          "default": "sans-serif"
+        },
+        {
+          "id": "display4_font_size",
+          "label": "Display 4 / Display 4 Font Size",
+          "type": "number",
+          "default": "60",
+          "suffix": "px"
+        },
+        {
+          "id": "display4_font_weight",
+          "label": "Display 4 / Display 4 Font Weight",
+          "type": "number",
+          "default": "500"
+        },
+        {
+          "id": "display4_advanced_settings",
+          "label": "Display 4 / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display4_line_height",
+          "label": "Display 4 / Display 4 Line Height",
+          "type": "number",
+          "default": "1.13"
+        },
+        {
+          "id": "display4_letter_spacing",
+          "label": "Display 4 / Display 4 Letter Spacing",
+          "type": "number",
+          "suffix": "em"
+        },
+        {
+          "id": "display4_margin_bottom",
+          "label": "Display 4 / Display 4 Margin Bottom",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "display4_responsive_typography",
+          "label": "Display 4 / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "display4_minimum_font_size",
+          "label": "Display 4 / Display 4 Minimum Font Size",
+          "type": "number",
+          "default": "38",
+          "suffix": "px"
+        },
+        {
+          "id": "display4_maximum_font_size",
+          "label": "Display 4 / Display 4 Maximum Font Size",
+          "type": "number",
+          "default": "60",
+          "suffix": "px"
+        },
+        {
+          "id": "blockquote_font",
+          "label": "Blockquote / Blockquote Font",
+          "type": "font",
+          "default": "Poppins"
+        },
+        {
+          "id": "blockquote_font_size",
+          "label": "Blockquote / Blockquote Font Size",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "blockquote_font_weight",
+          "label": "Blockquote / Blockquote Font Weight",
+          "type": "number",
+          "default": "400"
+        },
+        {
+          "id": "blockquote_advanced_settings",
+          "label": "Blockquote / Advanced settings",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "blockquote_line_height",
+          "label": "Blockquote / Blockquote Line Height",
+          "type": "number",
+          "default": "1.5"
+        },
+        {
+          "id": "blockquote_letter_spacing",
+          "label": "Blockquote / Blockquote Letter Spacing",
+          "type": "number",
+          "suffix": "em"
+        },
+        {
+          "id": "blockquote_responsive_typography",
+          "label": "Blockquote / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "blockquote_minimum_font_size",
+          "label": "Blockquote / Blockquote Minimum Font Size",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "blockquote_maximum_font_size",
+          "label": "Blockquote / Blockquote Maximum Font Size",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "lead_paragraph_font",
+          "label": "Lead Paragraph / Lead Paragraph Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "lead_paragraph_font_size",
+          "label": "Lead Paragraph / Lead Paragraph Font Size",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "lead_font_weight",
+          "label": "Lead Paragraph / Lead Font Weight",
+          "type": "number",
+          "default": "400"
+        },
+        {
+          "id": "lead_advanced_settings",
+          "label": "Lead Paragraph / Advanced settings",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "lead_line_height",
+          "label": "Lead Paragraph / Lead Line Height",
+          "type": "number",
+          "default": "1.35"
+        },
+        {
+          "id": "lead_letter_spacing",
+          "label": "Lead Paragraph / Lead Letter Spacing",
+          "type": "number",
+          "suffix": "em",
+          "default": "0"
+        },
+        {
+          "id": "p_responsive_typography",
+          "label": "Lead Paragraph / Responsive Typography",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "id": "p_minimum_font_size",
+          "label": "Lead Paragraph / Paragraph Minimum Font Size",
+          "type": "number",
+          "default": "18",
+          "suffix": "px"
+        },
+        {
+          "id": "p_maximum_font_size",
+          "label": "Lead Paragraph / Paragraph Maximum Font Size",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "small_font",
+          "label": "Small / Small Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "small_font_size",
+          "label": "Small / Small Font Size",
+          "type": "number",
+          "default": "14",
+          "suffix": "px"
+        },
+        {
+          "id": "small_weight",
+          "label": "Small / SmallWeight",
+          "type": "number",
+          "default": "400"
+        },
+        {
+          "id": "small_advanced_settings",
+          "label": "Small / Advanced settings",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "small_line_height",
+          "label": "Small / Small Line Height",
+          "type": "number",
+          "default": "1.35"
+        },
+        {
+          "id": "small_letter_spacing",
+          "label": "Small / SmallLetter Spacing",
+          "type": "number",
+          "suffix": "em",
+          "default": "0"
+        },
+        {
+          "id": "small_responsive_typography",
+          "label": "Small / Responsive Typography",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "small_minimum_font_size",
+          "label": "Small / Paragraph Minimum Font Size",
+          "type": "number",
+          "default": "13",
+          "suffix": "px"
+        },
+        {
+          "id": "small_maximum_font_size",
+          "label": "Small / Paragraph Maximum Font Size",
+          "type": "number",
+          "default": "14",
+          "suffix": "px"
+        },
+        {
+          "id": "list_custom_unordered_list",
+          "label": "Lists / Custom Unordered List",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "bullets",
+          "label": "Lists / Unordered List Bullets",
+          "type": "text"
+        },
+        {
+          "id": "list_custom_ordered_list",
+          "label": "Lists / Custom Order List",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "number_color",
+          "label": "Lists / Order List Number Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "line_height_percentage",
+          "label": "Line Height Percentage",
+          "type": "number",
+          "default": "1.4",
+          "help": "Multiplied by the font size to set the line height."
+        },
+        {
+          "id": "margin_percentage",
+          "label": "Margin Percentage",
+          "type": "number",
+          "default": "0.5",
+          "help": "Multiplied to set the space below headings."
+        }
+      ]
+    },
+    {
+      "name": "Buttons and Inputs",
+      "fields": [
+        {
+          "id": "button_font",
+          "label": "Button Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "button_font_size",
+          "label": "Button Font Size",
+          "type": "number",
+          "default": "14"
+        },
+        {
+          "id": "button_font_weight",
+          "label": "Button Font Weight",
+          "type": "number",
+          "default": "700"
+        },
+        {
+          "id": "button_advanced_settings",
+          "label": "Advanced settings",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "button_letter_spacing",
+          "label": "Button Letter Spacing",
+          "type": "number",
+          "suffix": "em"
+        },
+        {
+          "id": "button_uppercase",
+          "label": "Uppercase",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "buttons_inputs__height",
+          "label": "Height",
+          "type": "number",
+          "default": "50",
+          "suffix": "px"
+        },
+        {
+          "id": "buttons_inputs__button_l_r_padding",
+          "label": "L/R Padding",
+          "type": "number",
+          "default": "25",
+          "suffix": "px"
+        },
+        {
+          "id": "button_border_radius",
+          "label": "Border Radius",
+          "type": "number",
+          "default": "4",
+          "suffix": "px"
+        },
+        {
+          "id": "button_border_width",
+          "label": "Border Width",
+          "type": "number",
+          "default": "1",
+          "suffix": "px"
+        },
+        {
+          "id": "buttons_inputs__size_large__height",
+          "label": "Size Large / Height",
+          "type": "number",
+          "default": "56",
+          "suffix": "px"
+        },
+        {
+          "id": "buttons_inputs__size_large__font_size",
+          "label": "Size Large / Font Size",
+          "type": "number",
+          "default": "16",
+          "suffix": "px"
+        },
+        {
+          "id": "buttons_inputs__size_large__button_l_r_padding",
+          "label": "Size Large / L/R Padding",
+          "type": "number",
+          "default": "30",
+          "suffix": "px"
+        },
+        {
+          "id": "buttons_inputs__size_small__height",
+          "label": "Size Small / Height",
+          "type": "number",
+          "default": "46",
+          "suffix": "px"
+        },
+        {
+          "id": "buttons_inputs__size_small__font_size",
+          "label": "Size Small / Font Size",
+          "type": "number",
+          "default": "13",
+          "suffix": "px"
+        },
+        {
+          "id": "buttons_inputs__size_small__button_l_r_padding",
+          "label": "Size Small / L/R Padding",
+          "type": "number",
+          "default": "20",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_primary_button_color_override",
+          "label": "Primary Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "primary_button_background_color",
+          "label": "Primary Button Override / Background Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "primary_button_text_color",
+          "label": "Primary Button Override / Text Color",
+          "type": "color",
+          "default": "#000"
+        },
+        {
+          "id": "primary_button_border_color",
+          "label": "Primary Button Override / Border Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "primary_button_background_hover_color",
+          "label": "Primary Button Override / Background Hover Color",
+          "type": "color",
+          "default": "#07FD9B"
+        },
+        {
+          "id": "primary_button_text_hover_color",
+          "label": "Primary Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#000"
+        },
+        {
+          "id": "primary_button_border_hover_color",
+          "label": "Primary Button Override / Border Hover Color",
+          "type": "color",
+          "default": "#07FD9B"
+        },
+        {
+          "id": "primary_button_override__background_blur",
+          "label": "Primary Button Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_secondary_button_color_override",
+          "label": "Secondary Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "secondary_button_background_color",
+          "label": "Secondary Button Override / Background Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "secondary_button_text_color",
+          "label": "Secondary Button Override / Text Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "secondary_button_border_color",
+          "label": "Secondary Button Override / Border Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "secondary_button_background_hover_color",
+          "label": "Secondary Button Override / Background Hover Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "secondary_button_text_hover_color",
+          "label": "Secondary Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "secondary_button_border_hover_color",
+          "label": "Secondary Button Override / Border Hover Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "secondary_button_override__background_blur",
+          "label": "Secondary Button Override / Background Blur",
+          "type": "number",
+          "default": "30",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_tertiary_button_color_override",
+          "label": "Tertiary Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "tertiary_button_background_color",
+          "label": "Tertiary Button Override / Background Color",
+          "type": "color",
+          "default": "#071229"
+        },
+        {
+          "id": "tertiary_button_text_color",
+          "label": "Tertiary Button Override / Text Color",
+          "type": "color",
+          "default": "#000"
+        },
+        {
+          "id": "tertiary_button_border_color",
+          "label": "Tertiary Button Override / Border Color",
+          "type": "color",
+          "default": "#232031"
+        },
+        {
+          "id": "tertiary_button_background_hover_color",
+          "label": "Tertiary Button Override / Background Hover Color",
+          "type": "color",
+          "default": "#071229"
+        },
+        {
+          "id": "tertiary_button_text_hover_color",
+          "label": "Tertiary Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#000"
+        },
+        {
+          "id": "tertiary_button_border_hover_color",
+          "label": "Tertiary Button Override / Border Hover Color",
+          "type": "color",
+          "default": "#071229"
+        },
+        {
+          "id": "tertiary_button_override__background_blur",
+          "label": "Tertiary Button Override / Background Blur",
+          "type": "number",
+          "default": "30",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_gradient_one_override",
+          "label": "Gradient One Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "gradient_one_background_color",
+          "label": "Gradient One Button Override / Background Color",
+          "type": "gradient",
+          "default": "linear-gradient(to bottom, #0073ff, #0048ff)"
+        },
+        {
+          "id": "gradient_one_text_color",
+          "label": "Gradient One Button Override / Text Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "gradient_one_background_hover_color",
+          "label": "Gradient One Button Override / Background Hover Color",
+          "type": "gradient",
+          "default": "linear-gradient(to bottom, #338fff, #1a5aff)"
+        },
+        {
+          "id": "gradient_one_text_hover_color",
+          "label": "Gradient One Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "gradient_one_button_override__background_blur",
+          "label": "Gradient One Button Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_gradient_two_override",
+          "label": "Gradient Two Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "gradient_two_background_color",
+          "label": "Gradient Two Button Override / Background Color",
+          "type": "gradient",
+          "default": "linear-gradient(to bottom, #0073ff, #0048ff)"
+        },
+        {
+          "id": "gradient_two_text_color",
+          "label": "Gradient Two Button Override / Text Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "gradient_two_background_hover_color",
+          "label": "Gradient Two Button Override / Background Hover Color",
+          "type": "gradient",
+          "default": "linear-gradient(to bottom, #338fff, #1a5aff)"
+        },
+        {
+          "id": "gradient_two_text_hover_color",
+          "label": "Gradient Two Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "gradient_two_button_override__background_blur",
+          "label": "Gradient Two Button Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        }
+      ]
+    },
+    {
+      "name": "Forms",
+      "fields": [
+        {
+          "id": "forms__labels__text__font",
+          "label": "Labels / Text / Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "forms__labels__text__font_size",
+          "label": "Labels / Text / Font Size",
+          "type": "number",
+          "default": "14",
+          "suffix": "px"
+        },
+        {
+          "id": "forms__labels__text__color",
+          "label": "Labels / Text / Color",
+          "type": "color",
+          "default": "#182120"
+        },
+        {
+          "id": "forms__fields__text__font",
+          "label": "Fields / Text / Font",
+          "type": "font",
+          "default": "Roboto, sans-serif"
+        },
+        {
+          "id": "forms__fields__text__font_size",
+          "label": "Fields / Text / Font Size",
+          "type": "number",
+          "default": "14",
+          "suffix": "px"
+        },
+        {
+          "id": "forms__fields__text__color",
+          "label": "Fields / Text / Color",
+          "type": "color",
+          "default": "#30343b"
+        },
+        {
+          "id": "forms__fields__text__focus_color",
+          "label": "Fields / Text / Focus Color",
+          "type": "color",
+          "default": "#30343b"
+        },
+        {
+          "id": "forms__fields__placeholder__color",
+          "label": "Fields / Placeholder / Color",
+          "type": "color",
+          "default": "#C0D0DE"
+        },
+        {
+          "id": "forms__fields__background__color",
+          "label": "Fields / Background / Color",
+          "type": "color",
+          "default": "#f2f2f2"
+        },
+        {
+          "id": "border",
+          "label": "Fields / Border / Border",
+          "type": "text",
+          "default": "1px solid #C0D0DE"
+        },
+        {
+          "id": "forms__fields__border__focus_color",
+          "label": "Fields / Border / Focus Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "radius",
+          "label": "Fields / Border / Border Radius",
+          "type": "number",
+          "default": "4",
+          "suffix": "px"
+        },
+        {
+          "id": "forms__help_text__text__color",
+          "label": "Help text / Text / Color",
+          "type": "color",
+          "default": "#990100"
+        }
+      ]
+    },
+    {
+      "name": "Containers",
+      "fields": [
+        {
+          "id": "default",
+          "label": "Default",
+          "type": "number",
+          "default": "1800",
+          "suffix": "px"
+        },
+        {
+          "id": "small",
+          "label": "Small",
+          "type": "number",
+          "default": "968",
+          "suffix": "px"
+        },
+        {
+          "id": "large",
+          "label": "Large",
+          "type": "number",
+          "default": "1440",
+          "suffix": "px"
+        }
+      ]
+    },
+    {
+      "name": "Padding and Spacers",
+      "fields": [
+        {
+          "id": "sw_padding_half",
+          "label": "Padding Half",
+          "type": "number",
+          "default": "50",
+          "help": "The Small padding setting in modules.",
+          "suffix": "px"
+        },
+        {
+          "id": "sw_padding_full",
+          "label": "Padding Full",
+          "type": "number",
+          "default": "100",
+          "help": "The Large padding setting in modules.",
+          "suffix": "px"
+        },
+        {
+          "id": "sw_spacer_25",
+          "label": "Spacer 25",
+          "type": "number",
+          "default": "25",
+          "suffix": "px"
+        },
+        {
+          "id": "sw_spacer_50",
+          "label": "Spacer 50",
+          "type": "number",
+          "default": "50",
+          "suffix": "px"
+        },
+        {
+          "id": "sw_spacer_75",
+          "label": "Spacer 75",
+          "type": "number",
+          "default": "75",
+          "suffix": "px"
+        },
+        {
+          "id": "sw_spacer_100",
+          "label": "Spacer 100",
+          "type": "number",
+          "default": "100",
+          "suffix": "px"
+        }
+      ]
+    },
+    {
+      "name": "Misc",
+      "fields": [
+        {
+          "id": "featured_image",
+          "label": "Featured Image",
+          "type": "text"
+        },
+        {
+          "id": "border_radius",
+          "label": "Global Border Radius",
+          "type": "number",
+          "default": "4",
+          "suffix": "px"
+        },
+        {
+          "id": "card_bg",
+          "label": "Global Card Background Color",
+          "type": "color",
+          "default": "#fff"
+        },
+        {
+          "id": "enable_jquery",
+          "label": "Enable jQuery",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "footerText",
+          "label": "Footer",
+          "type": "text",
+          "default": "Smithworks CP"
+        }
+      ]
+    },
+    {
+      "name": "SW Theme Settings",
+      "fields": [
+        {
+          "id": "link_color_dark_bg",
+          "label": "Link Color (Dark Background)",
+          "type": "color",
+          "default": "#a6cee4",
+          "help": "Also used when a section's text color is Light or White."
+        },
+        {
+          "id": "link_hover_color_dark_bg",
+          "label": "Link Hover Color (Dark Background)",
+          "type": "color",
+          "default": "#cce3f0"
+        },
+        {
+          "id": "link_text_decoration",
+          "label": "Link Text Decoration",
+          "type": "choice",
+          "default": "none",
+          "help": "Content links only. Menu links keep their own style.",
+          "options": [
+            {
+              "value": "underline",
+              "label": "Underline"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        },
+        {
+          "id": "link_hover_text_decoration",
+          "label": "Link Hover Text Decoration",
+          "type": "choice",
+          "default": "underline",
+          "help": "Content links only. Menu links keep their own style.",
+          "options": [
+            {
+              "value": "underline",
+              "label": "Underline"
+            },
+            {
+              "value": "none",
+              "label": "None"
+            }
+          ]
+        },
+        {
+          "id": "show_button_focus_border",
+          "label": "Show Button Focus Border",
+          "type": "boolean",
+          "default": "false"
+        }
+      ]
+    },
+    {
+      "name": "SW Button Overrides",
+      "fields": [
+        {
+          "id": "enable_simple_link_override",
+          "label": "Simple Link Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__simple_link_override__font",
+          "label": "Simple Link Override / Font",
+          "type": "font",
+          "default": "sans-serif"
+        },
+        {
+          "id": "enable_outline_primary_override",
+          "label": "Outline Primary Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__outline_primary_override__background_color",
+          "label": "Outline Primary Override / Background Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__outline_primary_override__text_color",
+          "label": "Outline Primary Override / Text Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__outline_primary_override__border_color",
+          "label": "Outline Primary Override / Border Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__outline_primary_override__background_hover_color",
+          "label": "Outline Primary Override / Background Hover Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__outline_primary_override__text_hover_color",
+          "label": "Outline Primary Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_primary_override__border_hover_color",
+          "label": "Outline Primary Override / Border Hover Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__outline_primary_override__background_blur",
+          "label": "Outline Primary Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_outline_secondary_override",
+          "label": "Outline Secondary Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__outline_secondary_override__background_color",
+          "label": "Outline Secondary Override / Background Color",
+          "type": "color",
+          "default": "#6c757d"
+        },
+        {
+          "id": "sw_button_overrides__outline_secondary_override__text_color",
+          "label": "Outline Secondary Override / Text Color",
+          "type": "color",
+          "default": "#6c757d"
+        },
+        {
+          "id": "sw_button_overrides__outline_secondary_override__border_color",
+          "label": "Outline Secondary Override / Border Color",
+          "type": "color",
+          "default": "#6c757d"
+        },
+        {
+          "id": "sw_button_overrides__outline_secondary_override__background_hover_color",
+          "label": "Outline Secondary Override / Background Hover Color",
+          "type": "color",
+          "default": "#6c757d"
+        },
+        {
+          "id": "sw_button_overrides__outline_secondary_override__text_hover_color",
+          "label": "Outline Secondary Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_secondary_override__border_hover_color",
+          "label": "Outline Secondary Override / Border Hover Color",
+          "type": "color",
+          "default": "#6c757d"
+        },
+        {
+          "id": "sw_button_overrides__outline_secondary_override__background_blur",
+          "label": "Outline Secondary Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_outline_tertiary_override",
+          "label": "Outline Tertiary Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__outline_tertiary_override__background_color",
+          "label": "Outline Tertiary Override / Background Color",
+          "type": "color",
+          "default": "#494A52"
+        },
+        {
+          "id": "sw_button_overrides__outline_tertiary_override__text_color",
+          "label": "Outline Tertiary Override / Text Color",
+          "type": "color",
+          "default": "#494A52"
+        },
+        {
+          "id": "sw_button_overrides__outline_tertiary_override__border_color",
+          "label": "Outline Tertiary Override / Border Color",
+          "type": "color",
+          "default": "#494A52"
+        },
+        {
+          "id": "sw_button_overrides__outline_tertiary_override__background_hover_color",
+          "label": "Outline Tertiary Override / Background Hover Color",
+          "type": "color",
+          "default": "#494A52"
+        },
+        {
+          "id": "sw_button_overrides__outline_tertiary_override__text_hover_color",
+          "label": "Outline Tertiary Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_tertiary_override__border_hover_color",
+          "label": "Outline Tertiary Override / Border Hover Color",
+          "type": "color",
+          "default": "#494A52"
+        },
+        {
+          "id": "sw_button_overrides__outline_tertiary_override__background_blur",
+          "label": "Outline Tertiary Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_white_button_override",
+          "label": "White Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__white_button_override__background_color",
+          "label": "White Button Override / Background Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__white_button_override__text_color",
+          "label": "White Button Override / Text Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__white_button_override__border_color",
+          "label": "White Button Override / Border Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__white_button_override__background_hover_color",
+          "label": "White Button Override / Background Hover Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__white_button_override__text_hover_color",
+          "label": "White Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__white_button_override__border_hover_color",
+          "label": "White Button Override / Border Hover Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__white_button_override__background_blur",
+          "label": "White Button Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_light_button_override",
+          "label": "Light Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__light_button_override__background_color",
+          "label": "Light Button Override / Background Color",
+          "type": "color",
+          "default": "#ededed"
+        },
+        {
+          "id": "sw_button_overrides__light_button_override__text_color",
+          "label": "Light Button Override / Text Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__light_button_override__border_color",
+          "label": "Light Button Override / Border Color",
+          "type": "color",
+          "default": "#ededed"
+        },
+        {
+          "id": "sw_button_overrides__light_button_override__background_hover_color",
+          "label": "Light Button Override / Background Hover Color",
+          "type": "color",
+          "default": "#ededed"
+        },
+        {
+          "id": "sw_button_overrides__light_button_override__text_hover_color",
+          "label": "Light Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__light_button_override__border_hover_color",
+          "label": "Light Button Override / Border Hover Color",
+          "type": "color",
+          "default": "#ededed"
+        },
+        {
+          "id": "sw_button_overrides__light_button_override__background_blur",
+          "label": "Light Button Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_black_button_override",
+          "label": "Black Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__black_button_override__background_color",
+          "label": "Black Button Override / Background Color",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "id": "sw_button_overrides__black_button_override__text_color",
+          "label": "Black Button Override / Text Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__black_button_override__border_color",
+          "label": "Black Button Override / Border Color",
+          "type": "color",
+          "default": "#000000"
+        },
+        {
+          "id": "sw_button_overrides__black_button_override__background_hover_color",
+          "label": "Black Button Override / Background Hover Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__black_button_override__text_hover_color",
+          "label": "Black Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__black_button_override__border_hover_color",
+          "label": "Black Button Override / Border Hover Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__black_button_override__background_blur",
+          "label": "Black Button Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_dark_button_override",
+          "label": "Dark Button Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__dark_button_override__background_color",
+          "label": "Dark Button Override / Background Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__dark_button_override__text_color",
+          "label": "Dark Button Override / Text Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__dark_button_override__border_color",
+          "label": "Dark Button Override / Border Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__dark_button_override__background_hover_color",
+          "label": "Dark Button Override / Background Hover Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__dark_button_override__text_hover_color",
+          "label": "Dark Button Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__dark_button_override__border_hover_color",
+          "label": "Dark Button Override / Border Hover Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__dark_button_override__background_blur",
+          "label": "Dark Button Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_outline_white_override",
+          "label": "Outline White Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__outline_white_override__background_color",
+          "label": "Outline White Override / Background Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_white_override__text_color",
+          "label": "Outline White Override / Text Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_white_override__border_color",
+          "label": "Outline White Override / Border Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_white_override__background_hover_color",
+          "label": "Outline White Override / Background Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_white_override__text_hover_color",
+          "label": "Outline White Override / Text Hover Color",
+          "type": "color",
+          "default": "#0c63ff"
+        },
+        {
+          "id": "sw_button_overrides__outline_white_override__border_hover_color",
+          "label": "Outline White Override / Border Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_white_override__background_blur",
+          "label": "Outline White Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        },
+        {
+          "id": "enable_outline_dark_override",
+          "label": "Outline Dark Override",
+          "type": "boolean",
+          "default": "false"
+        },
+        {
+          "id": "sw_button_overrides__outline_dark_override__background_color",
+          "label": "Outline Dark Override / Background Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__outline_dark_override__text_color",
+          "label": "Outline Dark Override / Text Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__outline_dark_override__border_color",
+          "label": "Outline Dark Override / Border Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__outline_dark_override__background_hover_color",
+          "label": "Outline Dark Override / Background Hover Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__outline_dark_override__text_hover_color",
+          "label": "Outline Dark Override / Text Hover Color",
+          "type": "color",
+          "default": "#ffffff"
+        },
+        {
+          "id": "sw_button_overrides__outline_dark_override__border_hover_color",
+          "label": "Outline Dark Override / Border Hover Color",
+          "type": "color",
+          "default": "#333333"
+        },
+        {
+          "id": "sw_button_overrides__outline_dark_override__background_blur",
+          "label": "Outline Dark Override / Background Blur",
+          "type": "number",
+          "default": "0",
+          "suffix": "px"
+        }
+      ]
+    }
+  ]
+}

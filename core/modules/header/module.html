@@ -1,0 +1,61 @@
+<header class="sw-module sw-header {{layoutId}} {{menuAlignClass}} {{hamburgerClass}} {{cover}} {{heightClass}} {{moduleClass}} {{contentColorClass}}"{{#moduleId}} id="{{moduleId}}"{{/moduleId}}{{#linkContext}} data-link-color="{{linkContext}}"{{/linkContext}} style="{{sectionStyle}}">
+  {{#hasAnnouncements}}
+  <div class="sw-announce-plate">
+  <div class="sw-announce sw-header-announce{{#single}} is-single{{/single}}">
+    {{#announcements}}
+    <div class="sw-announce-slide">
+      <input type="radio" name="sw-announce" id="{{pickId}}"{{#first}} checked{{/first}}>
+      <p class="sw-announce-message"><strong>{{title}}</strong> {{body}}{{#more}} <label class="sw-announce-more" for="{{openId}}">Read more</label>{{/more}}</p>
+      {{#more}}
+      <input class="sw-notice-open" id="{{openId}}" type="checkbox">
+      <div class="sw-notice-modal">
+        <label class="sw-notice-backdrop" for="{{openId}}"><span class="visually-hidden">Close</span></label>
+        <div class="sw-notice-dialog" role="dialog" aria-label="{{title}}">
+          <div class="sw-notice-dialog-bar"><strong>{{title}}</strong><label class="sw-notice-close" for="{{openId}}"><span class="visually-hidden">Close</span>{{{modalCloseIcon}}}</label></div>
+          <div class="sw-notice-dialog-body">{{{detail}}}</div>
+          {{#hasButtons}}<div class="sw-notice-dialog-actions">{{#buttons}}<a class="{{styleClass}}" href="{{href}}">{{text}}</a>{{/buttons}}</div>{{/hasButtons}}
+        </div>
+      </div>
+      {{/more}}
+      {{#many}}<label class="sw-announce-prev" for="{{prevId}}"><span class="visually-hidden">Previous announcement</span>{{{prevIcon}}}</label><label class="sw-announce-next" for="{{nextId}}"><span class="visually-hidden">Next announcement</span>{{{nextIcon}}}</label>{{/many}}
+      {{#id}}<form method="post" action="/announce/dismiss"><input type="hidden" name="id" value="{{id}}"><button class="sw-announce-close" type="submit"><span class="visually-hidden">Close</span>{{{closeIcon}}}</button></form>{{/id}}
+    </div>
+    {{/announcements}}
+  </div>
+  </div>
+  {{/hasAnnouncements}}
+  <div class="sw-header-outer sw-width-{{outerWidth}}" style="{{outerStyle}}">
+    {{#overlay}}<span class="sw-header-overlay" aria-hidden="true"></span>{{/overlay}}
+    <div class="sw-header-inner sw-width-{{innerWidth}}" style="{{innerStyle}}">
+      {{#innerOverlay}}<span class="sw-header-overlay" aria-hidden="true"></span>{{/innerOverlay}}
+      <div class="sw-header-bar">
+        <a class="sw-header-logo" href="{{logoHref}}"{{#logoNewTab}} target="_blank" rel="noopener noreferrer"{{/logoNewTab}}>
+          {{#logoSrc}}<img src="{{logoSrc}}" alt="{{logoAlt}}">{{/logoSrc}}
+          {{^logoSrc}}<span class="sw-header-wordmark">{{logoAlt}}</span>{{/logoSrc}}
+        </a>
+        <input class="sw-nav-toggle" id="sw-nav-toggle" type="checkbox">
+        <label class="sw-nav-toggle-label" for="sw-nav-toggle"><span class="visually-hidden">Menu</span></label>
+        <nav class="sw-header-nav" aria-label="Public">
+          <ul class="nav">
+            {{#menu}}
+            <li class="nav-item">
+              {{#linked}}<a class="nav-link" href="{{href}}"{{#newTab}} target="_blank" rel="noopener noreferrer"{{/newTab}}{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</a>{{/linked}}
+              {{^linked}}<span class="nav-link"{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</span>{{/linked}}
+              {{#nested}}
+              <ul>
+                {{#children}}
+                <li>
+                  {{#linked}}<a class="nav-link" href="{{href}}"{{#newTab}} target="_blank" rel="noopener noreferrer"{{/newTab}}{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</a>{{/linked}}
+                  {{^linked}}<span class="nav-link"{{#name}} aria-label="{{label}}"{{/name}}>{{#iconLeft}}{{{iconLeft}}}{{/iconLeft}}{{#words}}{{label}}{{/words}}{{#iconRight}}{{{iconRight}}}{{/iconRight}}</span>{{/linked}}
+                </li>
+                {{/children}}
+              </ul>
+              {{/nested}}
+            </li>
+            {{/menu}}
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>

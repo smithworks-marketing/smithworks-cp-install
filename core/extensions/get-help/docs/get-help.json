@@ -1,0 +1,25 @@
+{
+  "owner": "extension:get-help",
+  "id": "get-help",
+  "title": "Get help",
+  "place": "extensions",
+  "order": 235,
+  "routing": [
+    [
+      "Get help, or a note to Smithworks",
+      "Get help"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when someone sends Smithworks a note from this site."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Get help opens from the ? menu, and from the button at the bottom of every page when that button is showing. Settings, then Extensions, then Get help chooses Bottom right, Bottom left, or Hidden for that button. Access on that page can open Get help for other roles. Admin and Staff are the ones who change that. There is no Configure extension permissions on Get help. The panel opens from the bottom. A menu asks for Feedback, Feature Request, or Support, then a message. The menu starts on Feedback. The hint in the message box follows that choice. The note goes to Smithworks and includes the site, the person, the company, and the page. It is not saved as a form on this site."
+      ]
+    }
+  ]
+}

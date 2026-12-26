@@ -1,0 +1,65 @@
+{
+  "version": "0.3.2",
+  "after": "0.3.1",
+  "published": true,
+  "tag": "v0.3.2",
+  "previousTag": "v0.3.1",
+  "releases": [
+    {
+      "id": "core-0.3.2",
+      "record": "releases/published/core-0.3.2.json",
+      "missing": false,
+      "named": [
+        "app/admin/core-update/actions.ts",
+        "app/admin/core-update/page.tsx",
+        "app/admin/development/actions.ts",
+        "app/admin/development/page.tsx",
+        "core/docs/status.json",
+        "lib/core-host.ts",
+        "lib/core-package.ts",
+        "lib/core-update.ts",
+        "lib/development-bench.ts",
+        "lib/extension-access.ts",
+        "lib/public-install-tag.ts",
+        "lib/theme-files.ts"
+      ]
+    }
+  ],
+  "added": [
+    "lib/public-install-tag.ts",
+    "tests/public-install-tag.test.ts"
+  ],
+  "changed": [
+    "VERSIONING.md",
+    "app/admin/core-update/actions.ts",
+    "app/admin/core-update/page.tsx",
+    "app/admin/development/actions.ts",
+    "app/admin/development/page.tsx",
+    "core/docs/status.json",
+    "install/manifest.json",
+    "lib/core-host.ts",
+    "lib/core-package.ts",
+    "lib/core-update.ts",
+    "lib/development-bench.ts",
+    "package-lock.json",
+    "package.json",
+    "scripts/core-package-apply.mjs",
+    "scripts/core-self-update.mjs",
+    "scripts/core-updater/build.mjs",
+    "tests/core-update.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [
+    "VERSIONING.md",
+    "install/manifest.json",
+    "package-lock.json",
+    "package.json",
+    "scripts/core-package-apply.mjs",
+    "scripts/core-self-update.mjs",
+    "scripts/core-updater/build.mjs"
+  ],
+  "namedUnchanged": [
+    "lib/extension-access.ts",
+    "lib/theme-files.ts"
+  ]
+}
