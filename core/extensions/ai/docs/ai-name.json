@@ -1,0 +1,36 @@
+{
+  "owner": "extension:ai",
+  "id": "ai-name",
+  "title": "AI - Name",
+  "place": "extensions",
+  "order": 301,
+  "attachesTo": "ai",
+  "routing": [
+    [
+      "How an AI - Name extension keeps its own instructions",
+      "AI"
+    ],
+    [
+      "Opening AI on a field",
+      "AI"
+    ],
+    [
+      "What an AI extension is allowed to add",
+      "AI"
+    ],
+    [
+      "The standard for an AI extension",
+      "AI - Name"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "An AI enablement extension is named AI - Name. It asks AI. It does not keep a second key. It keeps its own tested model and its own training on its Configure tab, under Extensions, then that extension. That screen is not under Development. AI prints the provider, the model, Test, and the training. The extension does not use the first model the provider returns. Test has to succeed for the saved provider and model before the recommendation buttons appear. Beside Test, a status shows whether that test has succeeded. Before it succeeds, the status says a successful test is required to enable the AI function of this extension. After the model replies, the status says the model replied and the buttons can appear on pages. That status is the standard for an AI - Name extension. The calling extension keeps its starting training. The first use copies that training into site storage. An admin edits that copy on the Configure tab. A later update of the extension does not replace an edited copy. Restore the starting training puts the shipped training back. A request sends the introduction, the index, and each section. Save stays gray until the provider or the model changes. Save training stays gray until the introduction or a section changes. Then that button turns blue."
+    },
+    {
+      "kind": "p",
+      "text": "An AI - Name extension adds the recommendation to a screen that already exists. It does not own that screen. Missing Descriptions belongs to Pages. AI - Meta Descriptions adds Generate there, and the AI label on the page. Turning that extension off leaves Missing Descriptions in place. A particular use of AI is opened from the field that stores the result. The control is a small AI label on that field's label row, beside the help mark. Every field that can take a recommendation uses that same label. It opens a dialog for that field and does not write yet. Generate writes the first recommendation. Accept appears when a recommendation is there and fills that field. Regenerate asks again. The label is not on a field that is filled from somewhere else, because the recommendation would have nowhere to go. AI - Meta Descriptions is the first use of this label."
+    }
+  ]
+}

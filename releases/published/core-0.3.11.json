@@ -1,0 +1,69 @@
+{
+  "id": "core-0.3.11",
+  "version": "0.3.11",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.3.11",
+      "after": "0.3.10",
+      "needs": [],
+      "summary": "Keep screen on shows only on an iPhone, iPad, or Android device the page can identify. The button sits on the bottom left, against the left edge and the bottom edge. Search settings choose whether Browse and filter stacks or covers from the edge on a screen 800 pixels wide or narrower. The Search module uses that choice until the module, a template, or a page overrides it. When the hamburger is on, it stays on the header row with the logo. The logo scales down when that row needs the space, and it keeps its shape. Get help starts on Feedback.",
+      "importance": "recommended",
+      "files": [
+        "app/admin/extensions/search-actions.ts",
+        "app/globals.css",
+        "app/search/page.tsx",
+        "components/Directory.tsx",
+        "components/GetHelp.tsx",
+        "components/InstanceStudio.tsx",
+        "components/KeepAlive.tsx",
+        "components/ModuleDefaultEditor.tsx",
+        "components/PageTemplate.tsx",
+        "components/SearchModuleEditor.tsx",
+        "components/SearchModuleView.tsx",
+        "components/SearchPlace.tsx",
+        "components/SearchSettingsForm.tsx",
+        "core/extensions/get-help/docs/get-help.json",
+        "core/extensions/keep-alive/docs/keep-alive.json",
+        "core/extensions/search/docs/search.json",
+        "core/extensions/search/extension.json",
+        "core/modules/header/docs/header.json",
+        "core/modules/header/module.css",
+        "core/modules/header/module.html",
+        "core/modules/search/docs/search-module.json",
+        "core/modules/search/docs/search.json",
+        "install/manifest.json",
+        "lib/page-instances.ts",
+        "lib/render-instances.ts",
+        "lib/search-panel.ts",
+        "lib/search-sections.ts",
+        "releases/history/0.3.11.json"
+      ],
+      "documentation": [
+        "Get help",
+        "Header",
+        "Keep Alive",
+        "Search",
+        "Search module"
+      ],
+      "risks": [
+        "Open a public page on an iPhone or Android phone. Keep screen on sits on the bottom left, against the left edge and the bottom edge. Click it. The button says Screen stays on. Click it again. The button says Keep screen on.",
+        "Open a public page on a computer. Keep screen on is hidden.",
+        "Open Settings, then Extensions, then Keep Alive. Disable it. The public button is gone on a phone. Enable it. The button returns.",
+        "Open Settings, then Extensions, then Search. Small screens has Stack above the results and Cover from the edge. Save Cover from the edge. Open Search on a screen 800 pixels wide or narrower. Browse and filter stays on the edge. Save Stack above the results. Browse and filter sits above the results.",
+        "Open Modules, then Search. Small screens starts on Use Search settings. A page with the Search module follows the Search small-screen choice. Set Cover from the edge on that module, save, and open the page on a screen 800 pixels wide or narrower. Browse and filter stays on the edge.",
+        "Open a public page on a screen 390 pixels wide. The hamburger stays on the same row as the logo. The logo is smaller than on a wide screen, and it keeps its shape. Open the hamburger. The menu opens under that row.",
+        "Open Get help. What is this? starts on Feedback. The left side says Feedback. Choose Support. The left side says Support."
+      ]
+    }
+  ]
+}

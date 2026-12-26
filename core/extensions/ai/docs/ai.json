@@ -1,0 +1,36 @@
+{
+  "owner": "extension:ai",
+  "id": "ai",
+  "title": "AI",
+  "place": "extensions",
+  "order": 300,
+  "routing": [
+    [
+      "Connecting another extension to AI, or a provider key",
+      "AI"
+    ],
+    [
+      "What an AI extension is allowed to add",
+      "AI"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when another extension asks a model, or the user asks where a provider key is saved."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Extensions, then AI. The keys are on Configure. Who can open it is the Access tab on that same screen. Configure extension permissions and Configure extension both start as Admin. Staff can always open it.",
+        "The screen lists Grok, OpenAI, and Anthropic. Each one has its own key. A site can connect more than one. Save stores the key for that provider. A saved key is not shown again. The screen says the last four characters. Remove key asks first and clears that key. Save stays gray until the key field changes. This screen does not call the provider.",
+        "Another extension asks this extension. One request names the calling extension, one provider, the model, the input, and resources. Resources are prevent, encourage, or require. The calling extension chooses that provider. It can send a separate request to each connected provider, including all three. This extension sends the input and the model to the named provider and returns the text. It returns the same provider, the same model, and the same resources choice. It does not switch to another provider and it does not send one request to more than one provider. It does not add a resource and it does not remove one. The calling extension keeps the instructions for the job. This extension does not store them. What prevent, encourage, and require mean for that job is defined by the calling extension.",
+        "An enablement extension keeps its own provider, its tested model, and its training on its Configure tab. Configure is on that extension's screen under Extensions. It is not under Development. The extension declares that it uses AI enablement. AI prints the provider, the model, Test, and the training. A later change to that screen, to Test, or to the way a request is sent is made in AI. Each enablement extension that asks AI then uses the change. The extension does not use the first model the provider returns. Test has to succeed for the saved provider and model before a recommendation appears. Beside Test, the status says a successful test is required to enable the AI function of this extension until the model replies. Then it says the model replied and the buttons can appear on pages. That status is the standard for an AI - Name extension. The training is an introduction and instruction sections. A request sends that introduction, the index, and each section. Save stays gray until the provider or the model changes. Save training stays gray until the introduction or a section changes. Then that button turns blue. The calling extension keeps the job. AI does not name that job.",
+        "A module asks its own extension. That extension asks this one. A module does not hold a key.",
+        "An AI extension adds AI to a screen that already exists. It does not own that screen. The lists, the fields, and the saves stay with the module or extension that owns the work. When that work does not exist yet, it is added to the owning extension, or a new extension is created for it. The AI extension then adds the recommendation. Turning the AI extension off leaves the screen in place and removes the AI label and Generate.",
+        "If this extension is off, the request fails. If the named provider has no key, the request fails. The calling extension decides what to show. List ai in dependsOn when that extension's AI job has to stay available. Leave ai off dependsOn when the extension still works and the AI job is unavailable.",
+        "Grok uses the xAI API. OpenAI and Anthropic use their own APIs. The model name is the one the caller sends. Anthropic requires a length, so this extension sends 4096 when the caller does not name one."
+      ]
+    }
+  ]
+}

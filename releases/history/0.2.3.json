@@ -1,0 +1,36 @@
+{
+  "version": "0.2.3",
+  "after": "0.2.2",
+  "published": true,
+  "tag": "v0.2.3",
+  "previousTag": "v0.2.2",
+  "releases": [
+    {
+      "id": "core-0.2.3",
+      "record": "releases/published/core-0.2.3.json",
+      "missing": false,
+      "named": [
+        "app/admin/status/page.tsx",
+        "components/StatusBoard.tsx",
+        "core/docs/status.json",
+        "lib/status-sort.ts"
+      ]
+    }
+  ],
+  "added": [
+    "lib/status-sort.ts"
+  ],
+  "changed": [
+    "components/StatusBoard.tsx",
+    "lib/status.ts",
+    "tests/status.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [
+    "lib/status.ts"
+  ],
+  "namedUnchanged": [
+    "app/admin/status/page.tsx",
+    "core/docs/status.json"
+  ]
+}

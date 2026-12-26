@@ -1,0 +1,78 @@
+{
+  "id": "core-0.3.8",
+  "version": "0.3.8",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.3.8",
+      "after": "0.3.7",
+      "needs": [],
+      "summary": "A dialog fades the background in 80 milliseconds, then grows with a slight bounce. Close shrinks the dialog, then the background fades. This applies to confirmation dialogs, editor dialogs, notices, and other dialogs that use the shared modal markup. A person who asks for reduced motion sees the dialog without that motion. When a person can rate a page, 5 Star prints Rate this page as a simple link. After that person rates, the same link says Change your rating. Search has a Sort section. Title A to Z is the start. Each sort option can be included or excluded on the Search extension. A whole-card Search result keeps no underline. A Search title link follows the theme link color, visited color, and underline settings. A missing address uses the Page not found settings, including a missing admin address. A screen that fails to load uses the Page could not load settings, including an admin screen.",
+      "importance": "recommended",
+      "files": [
+        "app/admin/analytics/not-found/page.tsx",
+        "app/admin/appearance/could-not-load/page.tsx",
+        "app/admin/extensions/search-actions.ts",
+        "app/api/could-not-load/route.ts",
+        "app/error.tsx",
+        "app/global-error.tsx",
+        "app/globals.css",
+        "app/layout.tsx",
+        "app/not-found.tsx",
+        "app/search/page.tsx",
+        "components/Directory.tsx",
+        "components/DocumentFrame.tsx",
+        "components/ModalMotionBoot.tsx",
+        "components/SavedCouldNotLoad.tsx",
+        "components/SearchModuleView.tsx",
+        "components/SearchPanel.tsx",
+        "components/SearchPlace.tsx",
+        "components/SearchSettingsForm.tsx",
+        "components/SiteErrorFrame.tsx",
+        "components/TryAgainFields.tsx",
+        "core/css/theme.css",
+        "core/docs/module-standards.json",
+        "core/docs/pages.json",
+        "core/docs/system-pages.json",
+        "core/extensions/search/docs/search.json",
+        "core/modules/five-star/docs/five-star-module.json",
+        "core/modules/five-star/module.css",
+        "install/manifest.json",
+        "lib/could-not-load-fetch.ts",
+        "lib/could-not-load.ts",
+        "lib/directory-match.ts",
+        "lib/directory.ts",
+        "lib/five-star-boot.ts",
+        "lib/modal-motion.ts",
+        "lib/search-panel.ts",
+        "lib/search-sections.ts",
+        "lib/search-sort.ts",
+        "releases/history/0.3.8.json",
+        "themes/forged/css/theme.css"
+      ],
+      "documentation": [
+        "5 Star module",
+        "Module standards",
+        "Pages",
+        "Search",
+        "System pages"
+      ],
+      "risks": [
+        "Open a confirmation or an editor dialog, and open Search on a public page. The background fades, then the dialog grows with a slight bounce. Close shrinks the dialog, then the background fades.",
+        "Open a page with 5 Star. When rating is available, Rate this page is a simple link. The link opens the rating dialog.",
+        "Open Search. Sort lists the included options, and Title A to Z is the start. Choose another included option, then change a category. The chosen sort stays. On the Search extension, exclude an option and confirm it leaves the Sort section.",
+        "Open Search. A whole-card result has no underline before or after it is visited. A title link uses the theme link color, and a visited title uses Link Visited Color. Hover follows Link Hover Text Decoration.",
+        "Open a missing public address and a missing admin address. Both show the Page not found modules, header, and footer. Open a screen that fails to load. It shows the Page could not load modules, header, footer, and Try again."
+      ]
+    }
+  ]
+}

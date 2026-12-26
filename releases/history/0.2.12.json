@@ -1,0 +1,55 @@
+{
+  "version": "0.2.12",
+  "after": "0.2.11",
+  "published": true,
+  "tag": "v0.2.12",
+  "previousTag": "v0.2.11",
+  "releases": [
+    {
+      "id": "core-0.2.12",
+      "record": "releases/published/core-0.2.12.json",
+      "missing": false,
+      "named": [
+        "app/admin/core-update/actions.ts",
+        "app/admin/core-update/page.tsx",
+        "app/error.tsx",
+        "app/global-error.tsx",
+        "app/layout.tsx",
+        "components/SessionRefresh.tsx",
+        "components/StaleBuildReload.tsx",
+        "components/StatusBoard.tsx",
+        "core/docs/doc-files.json",
+        "core/docs/sign-in.json",
+        "core/docs/status.json",
+        "lib/core-backup.ts",
+        "lib/extension-release.ts",
+        "lib/stale-build.ts"
+      ]
+    }
+  ],
+  "added": [
+    "app/error.tsx",
+    "app/global-error.tsx",
+    "components/StaleBuildReload.tsx",
+    "lib/stale-build.ts",
+    "scripts/core-updater/restore.mjs",
+    "tests/core-backup.test.ts"
+  ],
+  "changed": [
+    "app/admin/core-update/actions.ts",
+    "app/admin/core-update/page.tsx",
+    "app/layout.tsx",
+    "components/SessionRefresh.tsx",
+    "components/StatusBoard.tsx",
+    "core/docs/doc-files.json",
+    "core/docs/sign-in.json",
+    "core/docs/status.json",
+    "lib/core-backup.ts",
+    "lib/extension-release.ts"
+  ],
+  "removed": [],
+  "unnamed": [
+    "scripts/core-updater/restore.mjs"
+  ],
+  "namedUnchanged": []
+}

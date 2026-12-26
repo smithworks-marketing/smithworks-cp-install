@@ -1,0 +1,42 @@
+{
+  "id": "favorites-0.2.0",
+  "version": "0.2.0",
+  "level": "minor",
+  "storedLevel": "minor",
+  "importance": "recommended",
+  "build": false,
+  "migrations": [],
+  "items": [
+    {
+      "id": "favorites",
+      "kind": "extension",
+      "version": "0.2.0",
+      "after": "0.1.0",
+      "needs": [],
+      "summary": "A signed-in person can save a page and remove that save. Search lists that person's saves.",
+      "importance": "recommended",
+      "files": [
+        "core/extensions/favorites/docs/favorites.json",
+        "core/extensions/favorites/extension.json",
+        "core/extensions/favorites/section.ts"
+      ],
+      "documentation": [],
+      "risks": [
+        "Archiving a page removes it from other people's favorites. The author's own save can remain."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/extensions/favorites/docs/favorites.json": "50e7ed893c551e2ceb95876dbb50ab6aa19651447bec2eaa5949a344332aa3c1",
+    "core/extensions/favorites/extension.json": "ee2aa90824d7931233b547c987212d8a217ac18bc3257440ebc6fe22ad10b052",
+    "core/extensions/favorites/section.ts": "69b47ef137c55dada5379f7ad8983943237e70933385e7345bf968ccaec1f305"
+  },
+  "texts": {
+    "core/extensions/favorites/docs/favorites.json": "{\n  \"owner\": \"extension:favorites\",\n  \"id\": \"favorites\",\n  \"title\": \"Favorites\",\n  \"place\": \"pages\",\n  \"order\": 131,\n  \"routing\": [[\"Save a page, or remove that save\", \"Favorites\"]],\n  \"parts\": [\n    { \"kind\": \"p\", \"text\": \"Use this section when a signed-in person saves a page.\" },\n    { \"kind\": \"ul\", \"items\": [\n      \"Where: a published page, while signed in. Button: Save. The same button becomes Remove favorite.\",\n      \"Search lists that person's saves under Favorites. Only favorites shows just those pages. When Favorites is on, that section can be included in the Search panel. Turning Favorites off hides it. Turning it back on returns it in its saved place.\",\n      \"Archiving a page removes it from other people's favorites. The author's own save can remain.\"\n    ] }\n  ]\n}\n",
+    "core/extensions/favorites/extension.json": "{\n  \"id\": \"favorites\",\n  \"name\": \"Favorites\",\n  \"version\": \"0.2.0\",\n  \"summary\": \"A signed-in person can save a page and remove that save.\",\n  \"required\": false,\n  \"dependsOn\": [\"pages\"],\n  \"routes\": [\"/search\"],\n  \"order\": 131,\n  \"configureHref\": \"/search\"\n}\n",
+    "core/extensions/favorites/section.ts": "import { registerSearchSection } from \"@/lib/search-sections\";\n\nexport function registerFavoritesSearchSection() {\n  registerSearchSection({\n    id: \"favorites\",\n    extensionId: \"favorites\",\n    title: \"Favorites\",\n    subtitle: \"\",\n    defaultOn: true,\n  });\n}\n"
+  }
+}

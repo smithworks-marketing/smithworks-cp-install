@@ -1,0 +1,48 @@
+{
+  "id": "core-0.3.12",
+  "version": "0.3.12",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.3.12",
+      "after": "0.3.11",
+      "needs": [],
+      "summary": "Save training stays gray until the introduction or a section changes, then it turns blue. Save on that same screen stays gray until the provider or the model changes. A save on a module or an extension, core or custom, follows that same standard. Generate keeps a meta description only when it is 155 characters or fewer.",
+      "importance": "recommended",
+      "files": [
+        "components/AiTrainingForm.tsx",
+        "components/MetaTrainingForm.tsx",
+        "core/docs/custom-files.json",
+        "core/docs/module-standards.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+        "core/extensions/ai/docs/ai-name.json",
+        "core/extensions/ai/docs/ai.json",
+        "install/manifest.json",
+        "lib/ai-meta-instructions.ts",
+        "lib/ai-meta.ts",
+        "releases/history/0.3.12.json"
+      ],
+      "documentation": [
+        "AI",
+        "AI - Meta Descriptions",
+        "AI - Name",
+        "Module standards",
+        "Site custom files"
+      ],
+      "risks": [
+        "Open Extensions, then AI - Meta Descriptions, then Configure. Save and Save training are gray. Change the introduction. Save training turns blue. Change the introduction back. Save training turns gray again.",
+        "Open the manual, then Module standards. The Save section says a save on a module or an extension stays gray until something that save stores has changed, then it turns blue.",
+        "Open a page, then Generate on Meta description. The dialog keeps a recommendation only when it is 155 characters or fewer. If a reply is still over 155 after Generate asks again, the dialog says the meta description has to be 155 characters or fewer."
+      ]
+    }
+  ]
+}

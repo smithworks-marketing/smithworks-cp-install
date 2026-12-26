@@ -1,0 +1,46 @@
+{
+  "id": "ai-0.2.11",
+  "version": "0.2.11",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "optional",
+  "build": false,
+  "migrations": [],
+  "items": [
+    {
+      "id": "ai",
+      "kind": "extension",
+      "version": "0.2.11",
+      "after": "0.2.10",
+      "needs": [],
+      "summary": "AI prints the model, Test, and training for an extension that asks it. The AI - Name standard belongs to AI.",
+      "importance": "optional",
+      "files": [
+        "core/extensions/ai/extension.json",
+        "core/extensions/ai/docs/ai.json",
+        "core/extensions/ai/docs/ai-name.json"
+      ],
+      "documentation": [
+        "AI",
+        "AI - Name"
+      ],
+      "risks": [
+        "An AI - Name extension declares AI enablement. AI prints that extension's provider, model, Test, and training.",
+        "The calling extension keeps its own job. AI does not name that job."
+      ]
+    }
+  ],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "digests": {
+    "core/extensions/ai/extension.json": "32e14bc22e76cfb4c021431d170b509860a05982008eef5eb635d3555f842d63",
+    "core/extensions/ai/docs/ai.json": "6c58acef845f760523140cf54f9b30caee12d472b46f1397724bbd2c1f86f065",
+    "core/extensions/ai/docs/ai-name.json": "d749466c6ea675dfaa089a7264667c16851b5a2481dd763153f21fce9d0d851e"
+  },
+  "texts": {
+    "core/extensions/ai/extension.json": "{\n  \"id\": \"ai\",\n  \"name\": \"AI\",\n  \"version\": \"0.2.11\",\n  \"summary\": \"Save a provider key so another extension can ask a model. An AI - Name extension asks AI to print its model and training.\",\n  \"required\": false,\n  \"dependsOn\": [],\n  \"routes\": [\"/admin/ai\"],\n  \"order\": 130\n}\n",
+    "core/extensions/ai/docs/ai.json": "{\n  \"owner\": \"extension:ai\",\n  \"id\": \"ai\",\n  \"title\": \"AI\",\n  \"place\": \"extensions\",\n  \"order\": 300,\n  \"routing\": [\n    [\n      \"Connecting another extension to AI, or a provider key\",\n      \"AI\"\n    ],\n    [\n      \"What an AI extension is allowed to add\",\n      \"AI\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"Use this section when another extension asks a model, or the user asks where a provider key is saved.\"\n    },\n    {\n      \"kind\": \"ul\",\n      \"items\": [\n        \"Where: Extensions, then AI. The keys are on Configure. Who can open it is the Access tab on that same screen. Configure extension permissions and Configure extension both start as Admin. Staff can always open it.\",\n        \"The screen lists Grok, OpenAI, and Anthropic. Each one has its own key. A site can connect more than one. Save stores the key for that provider. A saved key is not shown again. The screen says the last four characters. Remove key asks first and clears that key. Save stays gray until the key field changes. This screen does not call the provider.\",\n        \"Another extension asks this extension. One request names the calling extension, one provider, the model, the input, and resources. Resources are prevent, encourage, or require. The calling extension chooses that provider. It can send a separate request to each connected provider, including all three. This extension sends the input and the model to the named provider and returns the text. It returns the same provider, the same model, and the same resources choice. It does not switch to another provider and it does not send one request to more than one provider. It does not add a resource and it does not remove one. The calling extension keeps the instructions for the job. This extension does not store them. What prevent, encourage, and require mean for that job is defined by the calling extension.\",\n        \"An enablement extension keeps its own provider, its tested model, and its training on its Configure tab. Configure is on that extension's screen under Extensions. It is not under Development. The extension declares that it uses AI enablement. AI prints the provider, the model, Test, and the training. A later change to that screen, to Test, or to the way a request is sent is made in AI. Each enablement extension that asks AI then uses the change. The extension does not use the first model the provider returns. Test has to succeed for the saved provider and model before a recommendation appears. Beside Test, the status says a successful test is required to enable the AI function of this extension until the model replies. Then it says the model replied and the buttons can appear on pages. That status is the standard for an AI - Name extension. The training is an introduction and instruction sections. A request sends that introduction, the index, and each section. The calling extension keeps the job. AI does not name that job.\",\n        \"A module asks its own extension. That extension asks this one. A module does not hold a key.\",\n        \"An AI extension adds AI to a screen that already exists. It does not own that screen. The lists, the fields, and the saves stay with the module or extension that owns the work. When that work does not exist yet, it is added to the owning extension, or a new extension is created for it. The AI extension then adds the recommendation. Turning the AI extension off leaves the screen in place and removes the AI label and Generate.\",\n        \"If this extension is off, the request fails. If the named provider has no key, the request fails. The calling extension decides what to show. List ai in dependsOn when that extension's AI job has to stay available. Leave ai off dependsOn when the extension still works and the AI job is unavailable.\",\n        \"Grok uses the xAI API. OpenAI and Anthropic use their own APIs. The model name is the one the caller sends. Anthropic requires a length, so this extension sends 4096 when the caller does not name one.\"\n      ]\n    }\n  ]\n}\n",
+    "core/extensions/ai/docs/ai-name.json": "{\n  \"owner\": \"extension:ai\",\n  \"id\": \"ai-name\",\n  \"title\": \"AI - Name\",\n  \"place\": \"extensions\",\n  \"order\": 301,\n  \"attachesTo\": \"ai\",\n  \"routing\": [\n    [\n      \"How an AI - Name extension keeps its own instructions\",\n      \"AI\"\n    ],\n    [\n      \"Opening AI on a field\",\n      \"AI\"\n    ],\n    [\n      \"What an AI extension is allowed to add\",\n      \"AI\"\n    ],\n    [\n      \"The standard for an AI extension\",\n      \"AI - Name\"\n    ]\n  ],\n  \"parts\": [\n    {\n      \"kind\": \"p\",\n      \"text\": \"An AI enablement extension is named AI - Name. It asks AI. It does not keep a second key. It keeps its own tested model and its own training on its Configure tab, under Extensions, then that extension. That screen is not under Development. AI prints the provider, the model, Test, and the training. The extension does not use the first model the provider returns. Test has to succeed for the saved provider and model before the recommendation buttons appear. Beside Test, a status shows whether that test has succeeded. Before it succeeds, the status says a successful test is required to enable the AI function of this extension. After the model replies, the status says the model replied and the buttons can appear on pages. That status is the standard for an AI - Name extension. The calling extension keeps its starting training. The first use copies that training into site storage. An admin edits that copy on the Configure tab. A later update of the extension does not replace an edited copy. Restore the starting training puts the shipped training back. A request sends the introduction, the index, and each section.\"\n    },\n    {\n      \"kind\": \"p\",\n      \"text\": \"An AI - Name extension adds the recommendation to a screen that already exists. It does not own that screen. Missing Descriptions belongs to Pages. AI - Meta Descriptions adds Generate there, and the AI label on the page. Turning that extension off leaves Missing Descriptions in place. A particular use of AI is opened from the field that stores the result. The control is a small AI label on that field's label row, beside the help mark. Every field that can take a recommendation uses that same label. It opens a dialog for that field and does not write yet. Generate writes the first recommendation. Accept appears when a recommendation is there and fills that field. Regenerate asks again. The label is not on a field that is filled from somewhere else, because the recommendation would have nowhere to go. AI - Meta Descriptions is the first use of this label.\"\n    }\n  ]\n}\n"
+  }
+}

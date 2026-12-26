@@ -1,0 +1,48 @@
+{
+  "owner": "core",
+  "id": "custom-files",
+  "title": "Site custom files",
+  "place": "settings",
+  "order": 290,
+  "routing": [
+    [
+      "A custom module, theme file, or extension after an update",
+      "Site custom files"
+    ],
+    [
+      "The version of a custom module or a custom extension",
+      "Versions"
+    ],
+    [
+      "Where a custom module's styles and script stay",
+      "Site custom files"
+    ],
+    [
+      "Where a custom extension keeps a signed-in person's records",
+      "Person data"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when a module, a stylesheet, or an extension belongs to this site and should stay in place when core is updated."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "A site's own modules, theme files, and extensions live outside the application. A new site starts with empty modules, themes, and extensions folders. Update core replaces the published application and leaves those folders in place.",
+        "A module is drawn from the site folder first. The theme copy is next. The core copy is last. A custom module keeps its styles in that module's module.css and its script in that module's module.js. The site stylesheet is custom-styles.css. That site stylesheet is the one the public page uses. The stylesheet shipped with the theme stays the empty comment. A style that belongs to one module stays in that module's module.css.",
+        "Daily and manual backups include the site modules, the site theme files, and the site extensions. A weekly backup uses the same copy. Restore puts those three folders back. It also restores the database and the uploaded files. It does not replace the published application.",
+        "A backup saved before the site folder existed does not remove a site folder that is there now.",
+        "A custom module or a custom extension keeps its own version in module.json or extension.json. A new custom item starts at 0.1.0. That version is separate from core. A core update leaves it as it is. Versions is the rule for raising that number.",
+        "A custom extension that asks AI declares AI enablement in its extension.json and keeps its starting training in its own folder. AI prints the model, Test, and the training on that extension's Configure tab. The job stays with the custom extension. Files that job needs in the application sit in that extension's include folder. The site build copies those files in. A core update leaves the custom folder in place.",
+        "A custom extension does not replace a core file. A core update keeps the core file. The custom change uses a named hook. The named hooks are lib/hooks/destinations.ts, lib/hooks/extension-access.ts, lib/hooks/featured-image.ts, lib/hooks/module-markup.ts, lib/hooks/search-text.ts, lib/hooks/page-studio.ts, lib/hooks/editor-preview.ts, lib/hooks/rich-text-editor.ts, and lib/hooks/instance-studio.ts. The site build copies a new include path into the application. The site build stops when an include path is a core file, unless that path is one of those named hooks. One include path belongs to one extension. The site build stops when two extensions ship the same include path.",
+        "A custom module can be placed on a page. Core keeps that module's saved settings. The page draws the module from module.html. A custom extension can draw that module through lib/hooks/module-markup.ts and can add that module's text to Search through lib/hooks/search-text.ts.",
+        "A custom extension that keeps data for a signed-in person owns that table. The table definition sits in that extension's include folder, under migrations. The file name includes the extension id. The site build copies those files in. A custom module asks that extension to load and save. Person data is the rule.",
+        "A site's own template stays in that site's folder. A custom module's styles stay in that module's module.css. The site stylesheet stays in that site's folder. A core update does not install them on another site.",
+        "A picture an author places uses the picture frame in Module standards. A custom module calls that frame. It does not copy the picture styles into its own stylesheet.",
+        "A save on a custom module or a custom extension follows Module standards. Save stays gray until something that save stores has changed, then it turns blue."
+      ]
+    }
+  ]
+}

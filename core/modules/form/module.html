@@ -1,0 +1,69 @@
+{{#default}}
+<section class="sw-module sw-form {{layoutClass}} {{cover}} {{heightClass}} {{moduleClass}} {{contentColorClass}}"{{#moduleId}} id="{{moduleId}}"{{/moduleId}}{{#linkContext}} data-link-color="{{linkContext}}"{{/linkContext}} style="{{sectionStyle}}">
+  <div class="sw-form-outer sw-width-{{outerWidth}}" style="{{outerStyle}}">
+    {{#overlay}}<span class="sw-form-overlay" aria-hidden="true"></span>{{/overlay}}
+    <div class="sw-form-inner sw-width-{{innerWidth}}" style="{{innerStyle}}">
+      {{#innerOverlay}}<span class="sw-form-overlay" aria-hidden="true"></span>{{/innerOverlay}}
+      <div class="sw-form-box{{#columnBlurClass}} {{columnBlurClass}}{{/columnBlurClass}}" style="{{boxStyle}}">
+      {{#copy}}
+      <div class="sw-form-copy sw-align-{{textAlign}}">
+      {{#headings}}
+      {{#h1}}<h1 class="{{class}}" style="{{style}}">{{text}}</h1>{{/h1}}
+      {{#h2}}<h2 class="{{class}}" style="{{style}}">{{text}}</h2>{{/h2}}
+      {{#h3}}<h3 class="{{class}}" style="{{style}}">{{text}}</h3>{{/h3}}
+      {{#h4}}<h4 class="{{class}}" style="{{style}}">{{text}}</h4>{{/h4}}
+      {{#h5}}<h5 class="{{class}}" style="{{style}}">{{text}}</h5>{{/h5}}
+      {{#h6}}<h6 class="{{class}}" style="{{style}}">{{text}}</h6>{{/h6}}
+      {{#p}}<p class="{{class}}" style="{{style}}">{{text}}</p>{{/p}}
+      {{/headings}}
+      {{#textHtml}}<div class="sw-form-text {{textStyleClass}}{{#textBoxClass}} {{textBoxClass}}{{/textBoxClass}}">{{{textHtml}}}</div>{{/textHtml}}
+      </div>
+      {{/copy}}
+      {{#sent}}<div class="sw-form-sent" id="form-{{formId}}" role="status">{{{successHtml}}}</div>{{/sent}}
+      {{^sent}}
+      {{#error}}<p class="sw-form-error">{{error}}</p>{{/error}}
+      {{#formId}}
+      <form class="sw-form" id="form-{{formId}}" method="post" action="/forms" data-success="{{successHtml}}">
+        <input name="formId" type="hidden" value="{{formId}}">
+        <input name="returnTo" type="hidden" value="{{returnTo}}">
+        {{#sections}}
+        <div class="sw-form-section{{#lg}} is-lg-2{{/lg}}{{#md}} is-md-2{{/md}}{{#sm}} is-sm-2{{/sm}}">
+        {{#fields}}
+        {{#choice}}
+        <fieldset>
+          <legend class="form-label" id="{{id}}-label">{{label}}</legend>
+          {{#options}}
+          <div class="form-check">
+            <input class="form-check-input" id="{{id}}" name="{{name}}" type="{{type}}" value="{{value}}"{{#required}} required{{/required}}{{#helpId}} aria-describedby="{{helpId}}"{{/helpId}}>
+            <label class="form-check-label" for="{{id}}">{{label}}</label>
+          </div>
+          {{/options}}
+          {{#help}}<div class="form-text" id="{{helpId}}">{{help}}</div>{{/help}}
+        </fieldset>
+        {{/choice}}
+        {{^choice}}
+        <div>
+          <label class="form-label" for="{{id}}">{{label}}</label>
+          {{#textarea}}<textarea class="form-control" id="{{id}}" name="{{name}}" placeholder="{{placeholder}}"{{#required}} required{{/required}}{{#helpId}} aria-describedby="{{helpId}}"{{/helpId}}></textarea>{{/textarea}}
+          {{#select}}
+          <select class="form-select" id="{{id}}" name="{{name}}"{{#required}} required{{/required}}{{#helpId}} aria-describedby="{{helpId}}"{{/helpId}}>
+            <option value="">Choose</option>
+            {{#options}}<option value="{{value}}">{{label}}</option>{{/options}}
+          </select>
+          {{/select}}
+          {{#input}}<input class="form-control" id="{{id}}" name="{{name}}" type="{{type}}" placeholder="{{placeholder}}"{{#required}} required{{/required}}{{#helpId}} aria-describedby="{{helpId}}"{{/helpId}}>{{/input}}
+          {{#help}}<div class="form-text" id="{{helpId}}">{{help}}</div>{{/help}}
+        </div>
+        {{/choice}}
+        {{/fields}}
+        </div>
+        {{/sections}}
+        <div class="sw-form-actions sw-align-{{buttonAlign}}"><button class="btn btn-primary" type="submit">Send</button></div>
+      </form>
+      {{/formId}}
+      {{/sent}}
+      </div>
+    </div>
+  </div>
+</section>
+{{/default}}

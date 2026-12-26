@@ -1,0 +1,27 @@
+{
+  "owner": "extension:notifications",
+  "id": "subscriptions",
+  "title": "Subscriptions",
+  "place": "content",
+  "order": 132,
+  "routing": [
+    [
+      "An email a person can turn off",
+      "Subscriptions"
+    ]
+  ],
+  "parts": [
+    {
+      "kind": "p",
+      "text": "Use this section when the question is which email a person can turn off. A subscription is one kind of email. It is not a contact list."
+    },
+    {
+      "kind": "ul",
+      "items": [
+        "Where: Content, then Subscriptions. This page stays closed until Resend is ready. Ready means a key or a connection, a from name, a from address, and a verified domain. Until then the page says to open Resend. Add subscription asks for a name and creates that kind. A new kind starts with everyone opted in. Password reset is listed here and says This email can't be turned off. Its name can be saved. It cannot be deleted, and the box on the account cannot be cleared.",
+        "Each email chooses its subscription on Meta in that email. That choice is required. It is not the email type. The type stays Confirmation or Notification. One email uses one subscription. Save on this page stores the name. Delete asks first. Delete removes that choice from accounts. An email that used it needs a subscription again before it can be saved.",
+        "Where: the user icon, then Preferences. Each subscription is a checkbox and starts checked. Mail the site has to send uses that subscription's name, then (required). That box stays checked and cannot be cleared. Save stores that person's choices. Unchecked mail is not sent to that email address. Required mail is still sent."
+      ]
+    }
+  ]
+}

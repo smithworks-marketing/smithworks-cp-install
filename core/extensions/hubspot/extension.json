@@ -1,0 +1,10 @@
+{
+  "id": "hubspot",
+  "name": "HubSpot",
+  "summary": "Connect an organization to its HubSpot portal and sync contacts.",
+  "required": false,
+  "dependsOn": ["crm"],
+  "routes": ["/admin/hubspot"],
+  "order": 118,
+  "configureHref": "/admin/hubspot"
+}

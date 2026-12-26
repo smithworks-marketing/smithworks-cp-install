@@ -1,0 +1,75 @@
+{
+  "id": "core-0.3.10",
+  "version": "0.3.10",
+  "level": "patch",
+  "storedLevel": "patch",
+  "importance": "recommended",
+  "build": true,
+  "migrations": [],
+  "runtime": {
+    "next": "16.5.2"
+  },
+  "items": [
+    {
+      "id": "core",
+      "kind": "core",
+      "version": "0.3.10",
+      "after": "0.3.9",
+      "needs": [],
+      "summary": "A followed link keeps the theme link color. Hover and active use the theme hover color. The theme screen no longer has a separate visited link color. A required subscription on Preferences and Unsubscribe uses that subscription's name. The Search tab uses the search icon. Reset sits under the Search field and clears the filters. Search panel links use the theme link decoration. Keep Alive lets a person keep the screen awake on a public page. An admin can turn Keep Alive off, or choose the lowest role that can use it.",
+      "importance": "recommended",
+      "files": [
+        "app/account/page.tsx",
+        "app/admin/extensions/actions.ts",
+        "app/globals.css",
+        "app/layout.tsx",
+        "app/unsubscribe/[token]/page.tsx",
+        "components/Directory.tsx",
+        "components/ExtensionAccessForm.tsx",
+        "components/KeepAlive.tsx",
+        "components/SearchPanel.tsx",
+        "components/SearchPlace.tsx",
+        "components/SearchTabIcon.tsx",
+        "core/css/theme.css",
+        "core/docs/theme.json",
+        "core/extensions/keep-alive/docs/keep-alive.json",
+        "core/extensions/keep-alive/extension.json",
+        "core/extensions/notifications/docs/subscriptions.json",
+        "core/extensions/search/docs/search.json",
+        "core/icons/search.svg",
+        "core/modules/search/docs/search-module.json",
+        "core/modules/search/docs/search.json",
+        "core/modules/unsubscribe/docs/unsubscribe.json",
+        "install/manifest.json",
+        "lib/data/subscriptions.ts",
+        "lib/development-settings.ts",
+        "lib/extension-access.ts",
+        "lib/extension-state.ts",
+        "lib/keep-alive.ts",
+        "lib/unsubscribe-render.ts",
+        "releases/history/0.3.10.json",
+        "themes/forged/css/theme.css",
+        "themes/forged/fields.json"
+      ],
+      "documentation": [
+        "Keep Alive",
+        "Search",
+        "Search module",
+        "Subscriptions",
+        "Theme settings",
+        "Unsubscribe"
+      ],
+      "risks": [
+        "Open a public page with a content link. The link uses Link Color. Open that link, then return. The followed link still uses Link Color. Hover the link, and press it. Both use Link Hover Color.",
+        "Open Appearance, then Theme, then Colors. Link Color and Link Hover Color are there. A separate visited link color is not.",
+        "Open Search. A title link uses Link Color. A followed title stays that color. Hover and active use Link Hover Color.",
+        "Open Search. The Search tab shows the search icon.",
+        "Open Search. Reset sits under the Search field in light gray. Choose a category. Reset uses Link Color. Reset clears the filters and leaves Sort.",
+        "Open Search. Clear, Only favorites, and Reset use the theme link decoration. Hover one of those links. It uses the theme hover decoration.",
+        "Open the user icon, then Preferences. Invitation and Password reset each use that name, then (required). Those boxes stay checked.",
+        "Open a public page. Keep screen on is there. Click it. The button says Screen stays on. Click it again. The button says Keep screen on.",
+        "Open Settings, then Extensions, then Keep Alive. Disable it. The public button is gone. Enable it. The button returns. Access can set Use extension to Anonymous User or a higher role."
+      ]
+    }
+  ]
+}

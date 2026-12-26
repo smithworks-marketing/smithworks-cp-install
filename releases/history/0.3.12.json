@@ -1,0 +1,45 @@
+{
+  "version": "0.3.12",
+  "after": "0.3.11",
+  "published": false,
+  "tag": "v0.3.12",
+  "previousTag": "v0.3.11",
+  "releases": [
+    {
+      "id": "core-0.3.12",
+      "record": "releases/held/core-0.3.12.json",
+      "missing": false,
+      "named": [
+        "components/AiTrainingForm.tsx",
+        "components/MetaTrainingForm.tsx",
+        "core/docs/custom-files.json",
+        "core/docs/module-standards.json",
+        "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+        "core/extensions/ai/docs/ai-name.json",
+        "core/extensions/ai/docs/ai.json",
+        "install/manifest.json",
+        "lib/ai-meta-instructions.ts",
+        "lib/ai-meta.ts",
+        "releases/history/0.3.12.json"
+      ]
+    }
+  ],
+  "added": [],
+  "changed": [
+    "components/AiTrainingForm.tsx",
+    "components/MetaTrainingForm.tsx",
+    "core/docs/custom-files.json",
+    "core/docs/module-standards.json",
+    "core/extensions/ai-meta-descriptions/docs/ai-meta-descriptions.json",
+    "core/extensions/ai/docs/ai-name.json",
+    "core/extensions/ai/docs/ai.json",
+    "install/manifest.json",
+    "lib/ai-meta-instructions.ts",
+    "lib/ai-meta.ts",
+    "tests/ai-enablement.test.ts",
+    "tests/ai-meta.test.ts"
+  ],
+  "removed": [],
+  "unnamed": [],
+  "namedUnchanged": []
+}
